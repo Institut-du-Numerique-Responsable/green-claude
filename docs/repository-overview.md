@@ -14,7 +14,7 @@ This repository is optimized for **AI-assisted discovery** via:
 | Element | Purpose | Keywords |
 |---|---|---|
 | **`.claude-plugin/plugin.json`** | Claude Code plugin metadata | eco-design, sustainable AI, green coding, digital sobriety, RGESN 2024, GR491, energy efficiency, water usage, CPU/GPU optimization |
-| **`.claude-plugin/marketplace.json`** | Plugin marketplace listing | eco-design, AI sobriety, RGESN/GR491, 110 general rules, water, electricity, CPU, GPU |
+| **`.claude-plugin/marketplace.json`** | Plugin marketplace listing | eco-design, AI sobriety, RGESN/GR491, 111 general rules, water, electricity, CPU, GPU |
 | **`skills/green-claude/SKILL.md`** | Skill documentation | ecodesign, sobriety, RGESN, GR491, Green Software Foundation, W3C WSG |
 | **`skills/green-claude/rules/*.json`** | Rule definitions | tokens, energy, water, CPU, GPU, embedding, batching, streaming, fine-tuning, RAG |
 
@@ -36,7 +36,7 @@ This repository is optimized for **search engines and human discovery** via:
 |---|---|---|
 | `skills/green-claude/` | **Core skill** (SPICE format) | Claude Code |
 | `skills/green-claude/SKILL.md` | Skill instructions | Claude, Humans |
-| `skills/green-claude/rules/` | **290 rules** (JSON): 110 general, 137 for 24 languages, 13 usage practices, 30 token sobriety rules | Audit engine |
+| `skills/green-claude/rules/` | **291 rules** (JSON): 111 general, 137 for 24 languages, 13 usage practices, 30 token sobriety rules | Audit engine |
 | `skills/green-claude/scripts/` | **Audit & scoring scripts** | Bash/jq |
 | `.claude-plugin/` | Plugin marketplace metadata | Claude Code |
 | `hooks/` | Optional Claude Code and Git hooks | Advanced users |

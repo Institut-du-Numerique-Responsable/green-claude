@@ -30,7 +30,7 @@ model, which costs computation and the energy behind it. After the session, the
 code you leave behind runs on every user's machine, on every request, for years.
 Both matter; only one of them stops when the conversation does.
 
-Four rule sets: `rules/ecoconception.json` (110 rules, RGESN 2024 / GR491 /
+Four rule sets: `rules/ecoconception.json` (111 rules, RGESN 2024 / GR491 /
 Green Software Foundation / W3C WSG) while you write or modify code,
 `rules/langages/*.json` (137 rules across 24 languages and frameworks) for the language you're
 working in, and, during the conversation itself, `rules/usage.json` (13
@@ -95,11 +95,16 @@ rules*). Concretely, without being asked:
 When you write or change a page or a feature, apply three principles from the
 RGESN 2024:
 
-- **Sobriety.** Every screen does a job: remove a screen that only links to the
-  next one and redirect its address (`ECO-UX-09`). Every link leads
-  somewhere the screen does not already offer (`ECO-UX-10`). Every feature
-  answers a stated need (`ECO-SPEC-05`). No autoplay, no infinite scroll
-  (`ECO-UX-01`, `ECO-UX-02`).
+- **Sobriety: remove what is useless, remove what is redundant.** The RGESN
+  asks for it on three levels. Functional: every feature answers a stated
+  need (`ECO-SPEC-05`). Editorial: every screen does a job, so remove a screen
+  that only links to the next one and redirect its address (`ECO-UX-09`);
+  every link leads somewhere the screen does not already offer (`ECO-UX-10`);
+  a page nobody visits answers 410 or merges into another with a 301
+  (`ECO-CONT-04`).
+  Technical: the least code that does the job, no dead code, no unused
+  dependency (`ECO-ARCH-07`, `ECO-FRONT-05`, `ECO-FRONT-04`). No autoplay, no
+  infinite scroll (`ECO-UX-01`, `ECO-UX-02`).
 - **Inclusion.** The page works on an older device and browser
   (`ECO-SPEC-02`) and on a slow connection (`ECO-SPEC-03`). Walk the journey
   with the keyboard alone: skip link, tab order that follows the reading
@@ -165,7 +170,7 @@ deterministic script (grep/awk) with no reasoning cost for detection. It prints
 one line per candidate: impact, rule id, title, `file:line` and the fix. Rerun
 without `--compact` on the files you keep: the full block adds the corrected
 example and the rule's `Note`, which you need before giving a verdict. Run it rather than
-grepping by hand: it carries 290 rules, their thresholds, their per-language
+grepping by hand: it carries 291 rules, their thresholds, their per-language
 scoping and their known false positives, none of which a hand-written grep
 reproduces. Interpret and prioritize its output (High impact first), and read each
 candidate's `Note` before relaying it (see *Reporting what you find*).
