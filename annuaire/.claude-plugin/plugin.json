@@ -1,0 +1,35 @@
+{
+  "name": "green-claude",
+  "description": "Éco-conception de services numériques (RGESN 2024 / GR491 / Green Software Foundation) appliquée pendant que Claude écrit ou revoit du code. Édition annuaire, règles en texte ; l'édition complète avec audit déterministe et hooks : https://github.com/Institut-du-Numerique-Responsable/green-claude",
+  "keywords": [
+    "eco-design",
+    "sustainable AI",
+    "green coding",
+    "digital sobriety",
+    "low-carbon software",
+    "responsible AI",
+    "RGESN 2024",
+    "GR491",
+    "energy efficiency",
+    "water usage",
+    "CPU optimization",
+    "GPU optimization",
+    "frugal AI",
+    "green IT",
+    "green IT by design",
+    "responsible digital",
+    "numérique responsable"
+  ],
+  "version": "1.7.0",
+  "author": {
+    "name": "Institut du Numérique Responsable",
+    "url": "https://institutnr.org"
+  },
+  "homepage": "https://institut-du-numerique-responsable.github.io/green-claude/",
+  "repository": "https://github.com/Institut-du-Numerique-Responsable/green-claude",
+  "license": "Apache-2.0 AND CC-BY-4.0",
+  "icon": ".claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.md",
+  "supportUrl": "https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/SUPPORT.md",
+  "privacyPolicyUrl": "https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/PRIVACY.md"
+}

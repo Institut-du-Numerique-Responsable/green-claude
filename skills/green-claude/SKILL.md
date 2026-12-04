@@ -30,6 +30,7 @@ model, which costs computation and the energy behind it. After the session, the
 code you leave behind runs on every user's machine, on every request, for years.
 Both matter; only one of them stops when the conversation does.
 
+<!-- full:rulesets -->
 Four rule sets: `rules/ecoconception.json` (131 rules, RGESN 2024 / GR491 /
 Green Software Foundation / W3C WSG) while you write or modify code,
 `rules/langages/*.json` (137 rules across 24 languages and frameworks) for the language you're
@@ -40,14 +41,17 @@ Do not read these JSON files whole. They carry the regexes, examples and notes
 the audit script needs, which is several times the context of the rules
 themselves. `eco-audit.sh --rules` prints what you need, one line per rule (see
 *Language-specific rules*).
+<!-- /full:rulesets -->
 
 ## Quick reference
 
+<!-- full:quickref -->
 | Mode | Trigger | Action |
 |---|---|---|
 | Proactive (default) | Always, as soon as you write or modify code | Apply the relevant families from `ecoconception.json`, unprompted; load them with `eco-audit.sh --rules <family>` |
 | Audit | "eco-design audit", "check the sobriety", `--eco-check` | `bash "$SKILL_DIR/scripts/eco-audit.sh" --compact file1 file2 ...` (see *Finding the scripts*) |
 | Browse | `/green-claude` (`/green-claude:green-claude` when installed as a plugin) | Full checklist of the 9 RGESN families plus Hosting for AI, 13 responsible-use practices and 30 token sobriety rules: `eco-audit.sh --rules all` |
+<!-- /full:quickref -->
 
 ## Before you write anything
 
@@ -115,11 +119,13 @@ RGESN 2024:
   as signing up (`ECO-UX-11`). Load third-party services on demand, after
   assessing them (`ECO-UX-04`, `ECO-SPEC-04`).
 
+<!-- full:rgesn -->
 Each of the 78 RGESN 2024 criteria maps to at least one rule.
 `references/rgesn-2024.md` holds the criteria and the criterion-to-rule table.
 When a decision falls in a family (hosting, AI training, content formats…),
 read that family's section of the file, not the whole file: `grep -n "^## 8\."`
 gives its line.
+<!-- /full:rgesn -->
 
 When a rule conflicts with an explicit user request (performance, deadline,
 readability), state the trade-off in one sentence, propose the lighter option,
@@ -144,6 +150,7 @@ batching, hardware and the grid mix each move the result more than the token
 count does. Reduce because the computation is real; measure before you put a
 number on it.
 
+<!-- full:scripts -->
 ## Finding the scripts
 
 Every command below starts from this skill's own directory, the one whose path
@@ -184,6 +191,7 @@ candidate's `Note` before relaying it (see *Reporting what you find*).
 Rules with no detectable pattern ("measure before optimizing", "environmental
 criteria in user stories"...) are process rules, listed via
 `bash "$SKILL_DIR/scripts/eco-audit.sh" --list-rules` rather than searched by grep.
+<!-- /full:scripts -->
 
 ## Language-specific rules
 
@@ -192,6 +200,7 @@ cannot name, such as ORM N+1 queries, cursor-based pagination,
 `parallelStream()` or a convenience `clone()`. A generic "avoid redundant
 queries" never tells you to use `select_related`; the Python file does.
 
+<!-- full:langs -->
 **Load the rules for the language you are about to write, before writing it.**
 Give the script the file you are working on, and it resolves the language from
 the extension, with the same table the audit uses:
@@ -213,6 +222,7 @@ languages. If the script cannot run (`jq` missing), read the one file you need
 in `rules/langages/` rather than all of them.
 
 `eco-audit.sh --list-langs` lists the covered languages and their globs.
+<!-- /full:langs -->
 
 ## Reporting what you find
 
@@ -255,9 +265,11 @@ pseudo-clefts, binary antitheses).
 
 ## Token sobriety
 
+<!-- full:tokens -->
 `rules/tokens.json` holds the 30 NR-TOK rules of the Institut du Numérique
 Responsable. Print them with `eco-audit.sh --rules tokens` when a session
-starts on real work. Always apply the mandatory ones:
+starts on real work.
+<!-- /full:tokens --> Always apply the mandatory ones:
 
 - NR-TOK-007: start from the files the task names, never the whole repository.
 - NR-TOK-011: a summary keeps errors verbatim, and negations, numbers, units,
@@ -304,11 +316,14 @@ Installed as a plugin, the command is `/green-claude:green-claude`.
 Checklist of the 9 RGESN families plus Hosting for AI, the 13 responsible-use practices and the 30
 token sobriety rules, with each rule's
 title and recommendation. Useful for a design review before any code is written.
+<!-- full:browse -->
 Print it with `bash "$SKILL_DIR/scripts/eco-audit.sh" --rules all` rather than
 reading the JSON files.
+<!-- /full:browse -->
 
 ## Guaranteed application
 
+<!-- full:hooks -->
 Loading this skill remains the model's decision: it happens often, not every
 time. For a check that depends on no one, the repository ships
 `hooks/green-claude-audit.sh`, a `PostToolUse` hook on `Write|Edit|MultiEdit`.
@@ -316,6 +331,7 @@ Installing the plugin does not wire it: `install.sh` offers to, or the user adds
 it to `settings.json`. Once wired, Claude Code runs it after every code file
 written and hands you back the patterns it found. It only audits what the write added, and stays silent when it finds
 nothing.
+<!-- /full:hooks -->
 
 ## What this skill does NOT do
 

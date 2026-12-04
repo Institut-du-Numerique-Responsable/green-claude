@@ -1,0 +1,5 @@
+## Hosting for AI
+[High] ECO-HOST-01 Size the accelerator to the workload — Measure utilisation and latency on the actual workload before choosing the class. Inference-oriented parts (L4, L40S, T4, Inferentia) often serve the same traffic for less power; training-class parts earn their cost when the job actually saturates them.
+[High] ECO-HOST-02 Justify accelerator capacity with a utilisation measurement — Record utilisation, memory headroom and queue depth over a representative period, then resize. Scale to zero where the traffic allows it, and prefer several small instances to one idle large one when the workload divides.
+[Medium] ECO-HOST-03 Place an AI workload where the grid is cleanest, with a source — Compare regions on published grid intensity for the period you will actually run, cite the source and its date, and weigh it against latency, residency and cost. Defer what can wait to a cleaner window. See ECO-HEB-09 for the general case and ECO-HEB-08 for the timing.
+[Medium] ECO-HOST-04 Use CPU for small models — For models < 1B parameters, prefer CPU inference using GGML or ONNX Runtime. CPU reduces power for small workloads.
