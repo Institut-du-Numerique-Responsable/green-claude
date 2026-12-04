@@ -31,5 +31,6 @@
   "icon": ".claude-plugin/icon.png",
   "documentationUrl": "https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.md",
   "supportUrl": "https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/SUPPORT.md",
-  "privacyPolicyUrl": "https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/PRIVACY.md"
+  "privacyPolicyUrl": "https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/PRIVACY.md",
+  "displayName": "Green Code for Claude"
 }

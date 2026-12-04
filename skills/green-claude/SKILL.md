@@ -15,7 +15,7 @@ license: CC-BY-4.0 (content); Apache-2.0 (scripts); see LICENSE
 user-invocable: true
 ---
 
-# Green Claude
+# Green Code for Claude
 
 **What this skill is for.** Deliver code that consumes as little as possible:
 the fewest tokens during the session, the least CPU time and memory at runtime,
