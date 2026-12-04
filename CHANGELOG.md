@@ -8,13 +8,19 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- Chacun des 78 critères du RGESN 2024 a maintenant au moins une règle. `references/rgesn-2024.md` transcrit les critères (licence CC BY-SA 4.0 du RGESN) avec la table critère par règle, et `scripts/rgesn-crosswalk.py --check` fait échouer la CI si un critère perd sa règle. Le mode proactif renvoie à ce fichier, famille par famille.
+- 20 règles pour les critères qui n'en avaient pas : cibles et besoins (1.2), chiffrement (1.7), API matérielles ouvertes (1.10), affichage adaptatif (2.5), fournisseurs (2.8), protocoles (3.3), saisie temporisée (4.9), format de saisie (4.10), poids et format d'envoi (4.11), notifications (4.13), suivi des usages (4.15), écoute seule (5.5), formats de document (5.7), budget par écran (6.1), capteurs (6.6), domaines (6.7), traitement en arrière-plan (7.3), consensus (7.4), données chaudes et froides (8.8), réentraînement (9.5).
 - Règle ECO-UX-09 « Remove intermediate screens that add nothing » (famille 4 UX/UI, WSG 2.4) : un écran qui ne contient que des liens vers l'écran suivant coûte une requête, un rendu et un clic de plus à chaque visite. La règle demande de mener l'utilisateur droit à l'écran utile et de rediriger l'ancienne adresse.
 - Règle ECO-UX-10 « One link per destination on a screen » (famille 4 UX/UI, WSG 2.5) : un lien qui répète l'en-tête, le menu ou le pied de page ajoute du balisage, un arrêt de tabulation et un choix à lire.
 - Règle ECO-UX-11 « No deceptive or manipulative pattern » (famille 4 UX/UI, WSG 2.6) : case de consentement précochée, refus culpabilisant, fausse urgence, résiliation enfouie.
 - Règle ECO-CONT-04 « Prune pages and content nobody uses » (famille 5 Contenus) : auditer l'audience, supprimer en 410, fusionner en 301 ou archiver hors ligne, retirer les liens internes et régénérer le sitemap, dater chaque nouvelle page pour la réviser.
 - `SKILL.md`, mode proactif : quand Claude écrit ou modifie une page ou une fonctionnalité, il applique trois principes du RGESN 2024. Sobriété : supprimer l'inutile et le redondant, à trois niveaux, fonctionnel (fonctionnalité justifiée), éditorial (écran utile, lien utile, page visitée) et technique (code minimal, ni code mort ni dépendance inutile). Inclusion : appareils anciens, connexion lente, parcours au clavier. Éthique : données minimales, aucune interface trompeuse, services tiers évalués et chargés à la demande.
 - ECO-UX-08 : la recommandation détaille le parcours au clavier (lien d'évitement, ordre de tabulation, `aria-current="page"`, focus dans le premier champ d'une page à formulaire unique).
-- Le référentiel passe de 107 à 111 règles transverses, 291 au total.
+- Le référentiel passe de 107 à 131 règles transverses, 311 au total.
+
+### Corrigé
+
+- Renvois RGESN : 81 règles pointent un critère précis, au lieu de 38. Six renvois faux sont corrigés : ECO-BACK-05, 06, 07, 09, 10 et 11 citaient des critères (7.1, 7.2, 9.1) qui traitent d'autre chose. ECO-HEB-01 couvre aussi la gestion des équipements, le PUE, le WUE et la chaleur des serveurs (8.2, 8.3, 8.4, 8.7).
 
 ## [1.6.2] - 2026-12-04
 
