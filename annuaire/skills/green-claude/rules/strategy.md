@@ -1,0 +1,13 @@
+## 1. Strategy
+[High] ECO-STRAT-01 Measure before optimising — Audit the service (EcoIndex, GreenFrame, Scaphandre), set numeric targets, and keep those measurements as the before/after baseline.
+[Medium] ECO-STRAT-02 Collect data deliberately — Collect only the data you actually use, define retention periods, and purge what has gone stale.
+[Medium] ECO-STRAT-03 Standard, open and interoperable technologies — Prefer open standards: ODF, CSV, JSON, Markdown, HTML, all readable anywhere, including on older hardware.
+[Medium] ECO-STRAT-04 Appoint a digital sobriety advocate — Appoint a person or a small group as advocate, with a mandate to track the sobriety targets and arbitrate the trade-offs.
+[Medium] ECO-STRAT-05 Train and raise awareness in the team — Plan an initial awareness session and regular check-ins; share the measurements and the progress to keep attention on the subject.
+[Low] ECO-STRAT-06 Tell users the environmental impact of their choices — Show the weight or the quality before a costly action (download size, default video resolution) and leave the choice to the user.
+[Medium] ECO-STRAT-07 Plan the end of life from the start — Give every feature, dataset and environment an owner and a review date. When usage evidence says it is dead, plan the retirement: data export, retention obligations, dependency check, then removal. Get the right authority before deleting production data or shutting a service down.
+[Medium] ECO-STRAT-08 State the functional unit and the boundary — Before claiming any improvement, write down the functional unit, the baseline, the boundary of what was measured, and what was excluded for lack of data. Compare equivalent quality and service levels, or say that you could not.
+[Medium] ECO-STRAT-09 Check the rebound before claiming a win — Report resources per successful task and the total over a stated period, side by side. Watch growth in usage, retries and migration cost, and flag the unknowns rather than treating a lower unit cost as proof of a lower footprint.
+[High] ECO-STRAT-10 Know who the service is for and what they need — Before building, name the primary and secondary users, their needs and their context, from interviews, observation or usage statistics. Check that no existing service already answers the need.
+[Low] ECO-STRAT-11 Size encryption to the risk — Choose the encryption level from a risk analysis of the data and the threats, and document the choice. Keep current standards (TLS 1.3, AES-GCM) rather than adding layers.
+[Low] ECO-STRAT-12 Open, documented interfaces to the hardware — Publish and document the API the service uses to drive hardware (connected object, peripheral), so another application can take over.

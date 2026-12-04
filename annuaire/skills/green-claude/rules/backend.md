@@ -1,0 +1,16 @@
+## 7. Backend
+[High] ECO-BACK-01 Optimise SQL queries — Select only the columns you need, index the filtered columns, and avoid functions in WHERE clauses and N+1 queries.
+[High] ECO-BACK-02 Use connection pools — Configure a connection pool (pg-pool, HikariCP, mysql2/promise).
+[High] ECO-BACK-03 Keep algorithmic complexity under control — Use suitable structures (hash maps, sets) to bring the complexity back to O(n).
+[High] ECO-BACK-04 Paginate and cache heavy results — Paginate lists on the API side, cache results that are costly and stable, and avoid long synchronous processing.
+[High] ECO-BACK-05 Bound every loop, queue, retry and pool — Give every loop, retry policy, queue, cache and worker pool a documented upper bound or an explicit termination condition. Test the bound with a worst-case input rather than assuming it holds.
+[High] ECO-BACK-06 Timeout and retry cap on every remote call — Set a timeout on every outbound call, cap the number of retries, and back off between them. Verify with a mocked counter that the cap actually holds.
+[High] ECO-BACK-07 Release resources on the error paths too — Close what you open in a construct that runs on every exit: with, try-with-resources, defer, using, RAII, or a finally block. Prove it with a repeated-run or leak test rather than by reading the happy path.
+[Medium] ECO-BACK-08 Sober production logging — Log through the project's logger with a level, not through a print. Keep production levels sober, sample what is high-volume, and leave high-cardinality payloads out.
+[High] ECO-BACK-09 Default and maximum page size — Give every collection endpoint a default page size and a maximum it will not exceed, use cursor or keyset pagination, and return only the fields the caller needs. Test the maximum.
+[High] ECO-BACK-10 Parameterised queries, reused plans — Bind the values as parameters instead of interpolating them, and let the driver reuse the prepared plan. Verify both the injection resistance and the query count in an integration test.
+[High] ECO-BACK-11 Bound scans, indexes and item growth in NoSQL — Model the access patterns before choosing partition keys and indexes. Bound scans and fan-out reads, set a TTL on what expires, and archive or delete rather than relying on an unbounded table. Test hot partitions and item growth with realistic volumes.
+[High] ECO-BACK-12 Make pipelines incremental and restartable — Process only what changed, checkpoint between stages so a failure resumes rather than restarts, and drop conversions that produce the same information in another shape. Define retention, partitioning and freshness budgets, and watch resources per unit of useful output.
+[Medium] ECO-BACK-13 Do not store the same derived data twice — Keep one source of truth per fact. Where a derived copy genuinely pays for itself, measure that trade-off, document the refresh strategy, and say which copy loses in a disagreement.
+[Medium] ECO-BACK-14 Tell the user when work continues in the background — Show that processing has started, its progress when it lasts, and its result. Make the action idempotent so a repeated request does not run twice.
+[High] ECO-BACK-15 Choose a low-energy consensus mechanism — When a distributed ledger is justified at all, prefer a low-energy consensus (proof of stake, permissioned consensus) and document the choice.

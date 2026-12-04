@@ -52,6 +52,9 @@ jobs:
       - name: Vérifier que chaque critère RGESN a une règle
         run: python3 scripts/rgesn-crosswalk.py --check
 
+      - name: Vérifier que l'édition annuaire est à jour
+        run: python3 scripts/build-directory-edition.py --check
+
       - name: Lancer la suite de tests
         run: bash skills/green-claude/scripts/test-eco-audit.sh
 
