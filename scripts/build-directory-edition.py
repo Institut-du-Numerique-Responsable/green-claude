@@ -12,6 +12,7 @@ and no script, hook, HTML or video.
   python3 scripts/build-directory-edition.py --check  # fail if out of date
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -34,7 +35,8 @@ FORBIDDEN = re.compile(r"eco-audit|SKILL_DIR|\$HOME|curl|wget |API_KEY")
 
 def rules(name: str) -> str:
     out = subprocess.run(["bash", str(SRC / "scripts" / "eco-audit.sh"), "--rules", name],
-                         check=True, capture_output=True, text=True).stdout
+                         check=True, capture_output=True, text=True,
+                         env={k: v for k, v in os.environ.items() if not k.startswith("GREEN_CLAUDE")}).stdout
     return out.rstrip() + "\n"
 
 

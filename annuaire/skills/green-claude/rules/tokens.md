@@ -34,4 +34,10 @@
 [Recommended] NR-TOK-029 Count the whole run — Include retries, errors, fixes and rework. A short reply that needs a second attempt costs more than a complete one.
 [Mandatory] NR-TOK-030 Report what was applied — After a task that ran tools or changed files, end with the report below. Skip it for a plain question. Never invent a metric.
 ## Session report (NR-TOK-030)
-Off: GREEN_CLAUDE_LEAN disables it. Do not write the report.
+### Token sobriety
+- Rules: the NR-TOK ids applied.
+- Optimizations: the concrete actions.
+- Measures: input, output and cache tokens, model calls, saving; "unavailable" when the client does not report them.
+- Quality: tests run and their results.
+- Limits: missing metrics, residual risks, trade-offs.
+A saving percentage needs a comparable baseline. Fewer tokens, lower cost and lower environmental impact are three separate claims.
