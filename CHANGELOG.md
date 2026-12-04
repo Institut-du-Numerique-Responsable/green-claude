@@ -6,6 +6,10 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Ajouté
+
+- Règle ECO-UX-09 « Remove intermediate screens that add nothing » (famille 4 UX/UI, WSG 2.4) : un écran qui ne contient que des liens vers l'écran suivant coûte une requête, un rendu et un clic de plus à chaque visite. Mène l'utilisateur droit à l'écran utile et redirige l'ancienne adresse. Le référentiel passe à 108 règles transverses, 288 au total.
+
 ## [1.6.2] - 2026-12-04
 
 ### Ajouté
