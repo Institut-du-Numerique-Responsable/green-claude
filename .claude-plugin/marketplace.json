@@ -9,7 +9,7 @@
     {
       "name": "green-claude",
       "source": "./",
-      "description": "Applies 288 eco-design rules (RGESN 2024, GR491, W3C WSG, Green Software Foundation) while Claude Code writes or reviews code: 108 general rules, 137 for 24 languages and frameworks, 13 responsible-use practices, 30 token sobriety rules. Deterministic local audit with file:line, optional hooks, lean mode. Apache-2.0 (code), CC BY 4.0 (rules).",
+      "description": "Applies 290 eco-design rules (RGESN 2024, GR491, W3C WSG, Green Software Foundation) while Claude Code writes or reviews code: 110 general rules, 137 for 24 languages and frameworks, 13 responsible-use practices, 30 token sobriety rules. Deterministic local audit with file:line, optional hooks, lean mode. Apache-2.0 (code), CC BY 4.0 (rules).",
       "category": "sustainability",
       "tags": [
         "eco-design",
