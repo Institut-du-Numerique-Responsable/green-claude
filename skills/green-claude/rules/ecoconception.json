@@ -1,7 +1,7 @@
 {
   "metadata": {
     "name": "Ecodesign of digital services — RGESN 2024 / GR491 / GSF",
-    "description": "107 ecodesign rules covering the 9 families of the RGESN 2024, plus a Hosting for AI category (Référentiel Général d'Écoconception de Services Numériques, 78 criteria). Every rule carries an RGESN reference (rgesn_ref field) and a GR491 family (gr491_famille field); that reference points at the exact criterion for families 1 to 4 and at the family alone for the others, see coverage_note.",
+    "description": "108 ecodesign rules covering the 9 families of the RGESN 2024, plus a Hosting for AI category (Référentiel Général d'Écoconception de Services Numériques, 78 criteria). Every rule carries an RGESN reference (rgesn_ref field) and a GR491 family (gr491_famille field); that reference points at the exact criterion for families 1 to 4 and at the family alone for the others, see coverage_note.",
     "version": "3.0.0",
     "sources": [
       "https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/",
@@ -9,8 +9,8 @@
       "https://greensoftware.foundation/",
       "https://github.com/Institut-du-Numerique-Responsable/green-codex"
     ],
-    "coverage_note": "The RGESN 2024 has 78 criteria across 9 families; the GR491 has 61 recommendations and 516 criteria across 8 families. This file selects 107 actionable rules without reproducing the full referential: every RGESN family is represented, and rgesn_ref points at the official criterion for further reading. An rgesn_ref shaped 'N.x' means the rule belongs to family N without matching a single criterion.",
-    "count": 107,
+    "coverage_note": "The RGESN 2024 has 78 criteria across 9 families; the GR491 has 61 recommendations and 516 criteria across 8 families. This file selects 108 actionable rules without reproducing the full referential: every RGESN family is represented, and rgesn_ref points at the official criterion for further reading. An rgesn_ref shaped 'N.x' means the rule belongs to family N without matching a single criterion.",
+    "count": 108,
     "type": "code_audit",
     "type_note": "Rules with 'patterns' are found in code by the audit (grep). Rules with 'detector' use a dedicated multi-line detector (scripts/detect-*.awk) where line-by-line grep is not enough. Rules with neither are design or process rules: they serve as a checklist through --list-rules.",
     "three_u_note": "The three_u field marks which of the three conditions of a sober digital service a rule serves, as framed by the Institut du Numerique Responsable: useful (it answers a real need, and that need calls for something digital), usable (by everyone, on modest hardware and constrained networks), used (someone actually uses it, and what nobody uses gets retired). The three hold together: a useful service nobody can use goes unused, and a used service that is not useful consumes for nothing. It is the design-review lens to apply before any code exists; rgesn_ref stays the pointer to the official criterion.",
@@ -799,6 +799,30 @@
             "rgaa",
             "html",
             "3u"
+          ]
+        },
+        {
+          "id": "ECO-UX-09",
+          "title": "Remove intermediate screens that add nothing",
+          "description": "A screen whose only content is links to the next screen (a landing page with two buttons, a welcome page before the form, a confirmation of a choice the user already made) costs one extra request, one extra render and one extra click on every visit, for no information.",
+          "impact": "Medium",
+          "patterns": [],
+          "recommendation": "Send the user straight to the screen that does the job. If the intermediate screen holds a choice, move that choice into the destination screen (a sign-in form that also links to registration), then redirect the old address so existing links keep working.",
+          "example": {
+            "bad": "/home shows only two buttons: \"Sign in\" and \"Create an account\".",
+            "good": "/home redirects to /sign-in, which holds the form and a \"Create an account\" link."
+          },
+          "rgesn_ref": "4.x",
+          "gr491_famille": "UX/UI",
+          "source_note": "WSG (W3C Web Sustainability Guidelines) — UX Design > 2.4 \"Design efficient and streamlined user journeys\".",
+          "three_u": [
+            "usable"
+          ],
+          "tags": [
+            "journey",
+            "navigation",
+            "redirect",
+            "landing-page"
           ]
         }
       ]
