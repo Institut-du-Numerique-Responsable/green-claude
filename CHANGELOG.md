@@ -6,10 +6,20 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-04
+
 ### Ajouté
 
 - Le marketplace `green-claude` liste aussi Perf Sentinel (`/plugin install perf-sentinel@green-claude`), avec catégorie, tags et description à jour (287 règles) pour chaque plugin.
 - Champs de l’annuaire des plugins d’Anthropic dans `plugin.json` : icône carrée 1024 px (`.claude-plugin/icon.png`), `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, URL de l’auteur. Nouveau `PRIVACY.md` : le plugin ne collecte aucune donnée et ses scripts ne font aucun appel réseau.
+
+### Corrigé
+
+- `SKILL.md` : `ecoconception.json` compte 10 catégories, les 9 familles du RGESN plus « Hébergement pour l'IA ». Le skill en annonçait 9.
+- `SKILL.md` : la recherche de secours du dossier du skill trouve maintenant une installation par plugin (`~/.claude/plugins/cache/…`, version la plus récente, puis `marketplaces/`). Elle teste `-f` au lieu de `-x`, car certains empaqueteurs retirent le bit exécutable et le skill lance ses scripts avec `bash`.
+- `SKILL.md` : la section « Guaranteed application » précise que l'installation du plugin ne branche pas le hook `PostToolUse`. `install.sh` le propose, ou l'utilisateur l'ajoute à `settings.json`.
+- `SKILL.md` : installé comme plugin, le mode parcours s'appelle `/green-claude:green-claude`. Guillemet en trop retiré.
+- `ecoconception.json` : la description et `coverage_note` annoncent 107 règles, au lieu de 83 et 52.
 
 ## [1.6.1] - 2026-11-26
 
@@ -197,7 +207,8 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 - Règles d'écoconception alignées sur le RGESN 2024 et le GR491.
 - Site GitHub Pages et documentation initiale.
 
-[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.1...HEAD
+[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.2...HEAD
+[1.6.2]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.4.0...v1.5.0
