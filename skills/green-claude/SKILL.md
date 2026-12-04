@@ -92,11 +92,11 @@ rules*). Concretely, without being asked:
 - Load and import only what is used (no whole library for one function).
 - Compress and correctly size images and assets.
 
-When you write or change a page or a feature, apply three principles drawn
-from the RGESN 2024, the same way:
+When you write or change a page or a feature, apply three principles from the
+RGESN 2024:
 
-- **Sobriety.** Every screen does a job: a screen that only links to the next
-  one goes, and its address redirects (`ECO-UX-09`). Every link leads
+- **Sobriety.** Every screen does a job: remove a screen that only links to the
+  next one and redirect its address (`ECO-UX-09`). Every link leads
   somewhere the screen does not already offer (`ECO-UX-10`). Every feature
   answers a stated need (`ECO-SPEC-05`). No autoplay, no infinite scroll
   (`ECO-UX-01`, `ECO-UX-02`).

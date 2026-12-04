@@ -828,7 +828,7 @@
         {
           "id": "ECO-UX-10",
           "title": "One link per destination on a screen",
-          "description": "A link that repeats what the header or the menu already offers on the same screen (\"Back to the site\" under a header that links to the site, a \"How does it work?\" link next to a Help entry) adds markup, one more tab stop for every keyboard user, and one more choice to read before acting. It carries no information the screen did not already give.",
+          "description": "A link that repeats what the header or the menu already offers on the same screen (\"Back to the site\" under a header that links to the site, a \"How does it work?\" link next to a Help entry) adds markup, one more tab stop for every keyboard user, and one more choice to read before acting.",
           "impact": "Low",
           "patterns": [],
           "recommendation": "Before adding a link, check whether the header, the menu or the footer already leads to the same place. Keep the link that sits where the user needs it and remove the other. Keep footer links that the law requires (legal notice, accessibility statement) even when the header repeats them.",
@@ -852,7 +852,7 @@
         {
           "id": "ECO-UX-11",
           "title": "No deceptive or manipulative pattern",
-          "description": "A pre-ticked consent box, a refusal button hidden or worded to shame (\"No, I prefer to pay more\"), a fake countdown, a cancellation buried three screens deep: each one pushes the user into a choice they did not make. They collect data, notifications and sessions nobody wanted, and they spend the trust the service depends on.",
+          "description": "A pre-ticked consent box, a refusal button hidden or worded to shame (\"No, I prefer to pay more\"), a fake countdown, a cancellation buried three screens deep: with each one, you decide in the user's place. You end up storing data, sending notifications and keeping sessions they never asked for.",
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Give refusing the same weight as accepting: same size, same number of clicks, neutral wording. Leave every consent box unticked. Make cancelling or unsubscribing as short as signing up. Show urgency only when it is real.",
