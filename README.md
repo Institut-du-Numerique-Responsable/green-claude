@@ -13,7 +13,7 @@
 
 The project brings responsible digital, or green IT, *by design*: Claude applies the rules while it writes the code, when the choices are made and still cost nothing to change. An audit after launch finds the same defects when fixing them costs far more. Many of these rules are plain farmer's common sense, which software has often lost along the way: you don't take the tractor out to plant three radishes (a whole library for a single function), and you don't walk back to the well for every bucket (one SQL query per row displayed).
 
-A project by the [Institut du Numérique Responsable](https://institutnr.org): **111 general rules, 137 rules for 24 languages and frameworks, 13 responsible-use practices and 30 token sobriety rules**. The approach is presented on the INR website (in French): [Écoconcevoir avec un assistant de code](https://institutnr.org/ecoconcevoir-avec-un-assistant-de-code).
+A project by the [Institut du Numérique Responsable](https://institutnr.org): **131 general rules, 137 rules for 24 languages and frameworks, 13 responsible-use practices and 30 token sobriety rules**. The approach is presented on the INR website (in French): [Écoconcevoir avec un assistant de code](https://institutnr.org/ecoconcevoir-avec-un-assistant-de-code).
 
 The skill guides the model when loaded; its application is not guaranteed on every response. The audit flags candidates for review, without certifying RGESN compliance or measuring energy savings. Optional hooks run the audit after supported code-writing operations.
 
@@ -119,23 +119,23 @@ The skill can help Claude avoid these patterns while writing; use the audit to c
 
 ---
 
-## The rules: 111 rules aligned with the 9 RGESN 2024 families
+## The rules: 131 rules aligned with the 9 RGESN 2024 families
 
 [`skills/green-claude/rules/ecoconception.json`](skills/green-claude/rules/ecoconception.json) covers all **9 families** of [RGESN 2024](https://www.arcep.fr/mes-demarches-et-services/entreprises/fiches-pratiques/referentiel-general-ecoconception-services-numeriques.html) (78 official criteria) **plus a new "Hosting for AI" category**. Every rule carries an RGESN reference (`rgesn_ref`) and a [GR491](https://gr491.isit-europe.org/) family (`gr491_famille`).
 
-How precise that reference currently is: **38 rules** point at specific criteria (e.g. `4.8`), **67 rules** only point at their family (`1.x` to `9.x`) because that mapping has not been done yet, and two rules follow the Green Software Foundation rather than the RGESN. Refining those family-level references is open work — the field states what it knows, never more.
+How precise that reference is: **81 rules** point at specific criteria (e.g. `4.8`), **48 rules** point at their family only (`1.x` to `9.x`) because they span several criteria or go beyond the RGESN, and two rules follow the Green Software Foundation. Every one of the 78 RGESN criteria maps to at least one rule: [`references/rgesn-2024.md`](skills/green-claude/references/rgesn-2024.md) transcribes the RGESN (CC BY-SA 4.0) with the criterion-to-rule table, and `scripts/rgesn-crosswalk.py --check` fails in CI if a criterion loses its rule.
 
 | RGESN family | Rules | Examples |
 |---|---|---|
-| 1. Strategy | 9 | Measure before optimizing, reasoned data collection, open formats, sustainability advocate, awareness training, user transparency |
-| 2. Specifications | 5 | Compatibility with old devices, low bandwidth, third-party services impact |
-| 3. Architecture | 12 | Low-tech first, resources matched to load, sober test environments, tested and maintainable code |
-| 4. UX/UI | 11 | No autoplay or infinite scroll, native components, limited fonts, most sober medium, prefers-reduced-motion, no empty intermediate screen, redundant link or deceptive pattern |
-| 5. Content | 4 | Optimized images, SVG, fonts, pruning unused pages |
-| 6. Frontend | 14 | No heavy libraries, lazy loading, minification, dependencies, no dead code, no implicit globals, no synchronous XHR, lean DOM, no duplicate IDs, limited `!important`, no duplicate CSS, no legacy IE hacks, deferred scripts |
-| 7. Backend | 13 | Optimized SQL, connection pools, complexity, pagination + cache, N+1 queries |
-| 8. Hosting | 12 | Sober hosting, HTTP compression, HTTP cache, HTTPS/TLS, broken links |
-| 9. **Algorithms (incl. AI)** | 27 | **Justify AI use, right-size the model, measure, sober alternatives, quantification, batching, streaming** |
+| 1. Strategy | 12 | Measure before optimizing, reasoned data collection, open formats, sustainability advocate, awareness training, user transparency, target users and needs, sized encryption, open hardware APIs |
+| 2. Specifications | 7 | Compatibility with old devices, low bandwidth, third-party services impact, responsive layout, supplier requirements |
+| 3. Architecture | 13 | Low-tech first, resources matched to load, sober test environments, tested and maintainable code, protocol evolution |
+| 4. UX/UI | 16 | No autoplay or infinite scroll, native components, limited fonts, most sober medium, prefers-reduced-motion, no empty intermediate screen, redundant link or deceptive pattern, debounced input, input and upload formats stated upfront, opt-in notifications, usage control |
+| 5. Content | 6 | Optimized images, SVG, fonts, pruning unused pages, audio-only mode, document formats |
+| 6. Frontend | 17 | No heavy libraries, lazy loading, minification, dependencies, no dead code, no implicit globals, no synchronous XHR, lean DOM, no duplicate IDs, limited `!important`, no duplicate CSS, no legacy IE hacks, deferred scripts, weight and request budget, sensors on demand, few domains |
+| 7. Backend | 15 | Optimized SQL, connection pools, complexity, pagination + cache, N+1 queries, background-work feedback, low-energy consensus |
+| 8. Hosting | 13 | Sober hosting, HTTP compression, HTTP cache, HTTPS/TLS, broken links, hot and cold data apart |
+| 9. **Algorithms (incl. AI)** | 28 | **Justify AI use, right-size the model, measure, sober alternatives, quantification, batching, streaming**, **retrain on drift** |
 | 10. **Hosting for AI** | 4 | **Inference-optimized GPUs, green datacenters, CPU inference, model sizing** |
 
 Rules with no detectable pattern (process, governance) are skipped by the audit and serve as a checklist in `/green-claude`.
@@ -144,7 +144,7 @@ Rules with no detectable pattern (process, governance) are skipped by the audit 
 
 ## Language rules: 137 rules loaded on demand
 
-The 111 rules above hold whatever the language. They set the goal without saying how to reach it in Python or in Java: "avoid N+1 queries" doesn't choose between `select_related`, `JOIN FETCH`, `Include` and `with()`.
+The 131 rules above hold whatever the language. They set the goal without saying how to reach it in Python or in Java: "avoid N+1 queries" doesn't choose between `select_related`, `JOIN FETCH`, `Include` and `with()`.
 
 [`skills/green-claude/rules/langages/`](skills/green-claude/rules/langages/) goes one level down, with one file per language, applied **only to files of that language**:
 

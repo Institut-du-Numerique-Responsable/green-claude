@@ -30,7 +30,7 @@ model, which costs computation and the energy behind it. After the session, the
 code you leave behind runs on every user's machine, on every request, for years.
 Both matter; only one of them stops when the conversation does.
 
-Four rule sets: `rules/ecoconception.json` (111 rules, RGESN 2024 / GR491 /
+Four rule sets: `rules/ecoconception.json` (131 rules, RGESN 2024 / GR491 /
 Green Software Foundation / W3C WSG) while you write or modify code,
 `rules/langages/*.json` (137 rules across 24 languages and frameworks) for the language you're
 working in, and, during the conversation itself, `rules/usage.json` (13
@@ -115,6 +115,12 @@ RGESN 2024:
   as signing up (`ECO-UX-11`). Load third-party services on demand, after
   assessing them (`ECO-UX-04`, `ECO-SPEC-04`).
 
+Each of the 78 RGESN 2024 criteria maps to at least one rule.
+`references/rgesn-2024.md` holds the criteria and the criterion-to-rule table.
+When a decision falls in a family (hosting, AI training, content formats…),
+read that family's section of the file, not the whole file: `grep -n "^## 8\."`
+gives its line.
+
 When a rule conflicts with an explicit user request (performance, deadline,
 readability), state the trade-off in one sentence, propose the lighter option,
 and **deliver what was asked**. A user who requested two-second polling with
@@ -170,7 +176,7 @@ deterministic script (grep/awk) with no reasoning cost for detection. It prints
 one line per candidate: impact, rule id, title, `file:line` and the fix. Rerun
 without `--compact` on the files you keep: the full block adds the corrected
 example and the rule's `Note`, which you need before giving a verdict. Run it rather than
-grepping by hand: it carries 291 rules, their thresholds, their per-language
+grepping by hand: it carries 311 rules, their thresholds, their per-language
 scoping and their known false positives, none of which a hand-written grep
 reproduces. Interpret and prioritize its output (High impact first), and read each
 candidate's `Note` before relaying it (see *Reporting what you find*).

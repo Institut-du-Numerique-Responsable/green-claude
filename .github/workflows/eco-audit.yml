@@ -49,6 +49,9 @@ jobs:
           bash scripts/test-community-files.sh
           bash scripts/check-community-files.sh
 
+      - name: Vérifier que chaque critère RGESN a une règle
+        run: python3 scripts/rgesn-crosswalk.py --check
+
       - name: Lancer la suite de tests
         run: bash skills/green-claude/scripts/test-eco-audit.sh
 

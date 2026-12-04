@@ -16,6 +16,10 @@ and indicate your modifications when sharing adapted material.
 Preserve rule-level source_note and attribution_note fields. Rules adapted
 from Green Codex credit Institut du Numérique Responsable under CC BY 4.0;
 their identifiers and adaptations are recorded in those fields.
+references/rgesn-2024.md transcribes the 78 criteria of the RGESN 2024
+(Arcep and Arcom, with ADEME, DINUM, CNIL and Inria, May 2024) under
+CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); that file keeps
+the RGESN license, the rest of the project does not take it on.
 References to RGESN, GR491, Green Software Foundation, W3C and YellowLabTools
 do not relicense those sources or imply their endorsement.
 Graphify (MIT) and stop-slop (MIT) are independent tools cited as examples.

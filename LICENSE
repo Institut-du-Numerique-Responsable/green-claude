@@ -22,6 +22,8 @@ MIT notice is preserved in skills/green-claude/LICENSES/MIT-legacy.txt; it is no
 default license for new project work.
 
 Third-party material and explicitly marked source attributions retain their
-applicable terms. These licenses grant no trademark rights in project names
+applicable terms. skills/green-claude/references/rgesn-2024.md transcribes the
+RGESN 2024 (Arcep, Arcom) and stays under its license, CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/). These licenses grant no trademark rights in project names
 or logos. Previously published MIT versions remain available under MIT;
 this change does not revoke permissions already granted.

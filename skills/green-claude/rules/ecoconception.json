@@ -1,7 +1,7 @@
 {
   "metadata": {
     "name": "Ecodesign of digital services — RGESN 2024 / GR491 / GSF",
-    "description": "111 ecodesign rules covering the 9 families of the RGESN 2024, plus a Hosting for AI category (Référentiel Général d'Écoconception de Services Numériques, 78 criteria). Every rule carries an RGESN reference (rgesn_ref field) and a GR491 family (gr491_famille field); that reference points at the exact criterion for families 1 to 4 and at the family alone for the others, see coverage_note.",
+    "description": "131 ecodesign rules covering the 9 families of the RGESN 2024, plus a Hosting for AI category (Référentiel Général d'Écoconception de Services Numériques, 78 criteria). Every rule carries an RGESN reference (rgesn_ref field) and a GR491 family (gr491_famille field); that reference points at the exact criterion for families 1 to 4 and at the family alone for the others, see coverage_note.",
     "version": "3.0.0",
     "sources": [
       "https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/",
@@ -9,8 +9,8 @@
       "https://greensoftware.foundation/",
       "https://github.com/Institut-du-Numerique-Responsable/green-codex"
     ],
-    "coverage_note": "The RGESN 2024 has 78 criteria across 9 families; the GR491 has 61 recommendations and 516 criteria across 8 families. This file selects 111 actionable rules without reproducing the full referential: every RGESN family is represented, and rgesn_ref points at the official criterion for further reading. An rgesn_ref shaped 'N.x' means the rule belongs to family N without matching a single criterion.",
-    "count": 111,
+    "coverage_note": "The RGESN 2024 has 78 criteria across 9 families; the GR491 has 61 recommendations and 516 criteria across 8 families. This file selects 131 actionable rules without reproducing the full referential: every RGESN family is represented, and rgesn_ref points at the official criterion for further reading. An rgesn_ref shaped 'N.x' means the rule belongs to family N without matching a single criterion.",
+    "count": 131,
     "type": "code_audit",
     "type_note": "Rules with 'patterns' are found in code by the audit (grep). Rules with 'detector' use a dedicated multi-line detector (scripts/detect-*.awk) where line-by-line grep is not enough. Rules with neither are design or process rules: they serve as a checklist through --list-rules.",
     "three_u_note": "The three_u field marks which of the three conditions of a sober digital service a rule serves, as framed by the Institut du Numerique Responsable: useful (it answers a real need, and that need calls for something digital), usable (by everyone, on modest hardware and constrained networks), used (someone actually uses it, and what nobody uses gets retired). The three hold together: a useful service nobody can use goes unused, and a used service that is not useful consumes for nothing. It is the design-review lens to apply before any code exists; rgesn_ref stays the pointer to the official criterion.",
@@ -95,7 +95,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Appoint a person or a small group as advocate, with a mandate to track the sobriety targets and arbitrate the trade-offs.",
-          "rgesn_ref": "1.x",
+          "rgesn_ref": "1.3",
           "gr491_famille": "Stratégie",
           "source_note": "WSG (W3C Web Sustainability Guidelines) — Business Strategy and Product Management > \"Assign a sustainability advocate\".",
           "tags": [
@@ -127,7 +127,7 @@
           "impact": "Low",
           "patterns": [],
           "recommendation": "Show the weight or the quality before a costly action (download size, default video resolution) and leave the choice to the user.",
-          "rgesn_ref": "1.x",
+          "rgesn_ref": "4.12",
           "gr491_famille": "Stratégie",
           "source_note": "WSG (W3C Web Sustainability Guidelines) — Business Strategy and Product Management > \"Communicate the environmental impact of user choices\".",
           "tags": [
@@ -194,6 +194,53 @@
             "rebound",
             "measurement",
             "totals"
+          ]
+        },
+        {
+          "id": "ECO-STRAT-10",
+          "title": "Know who the service is for and what they need",
+          "description": "Without a clear picture of the target users and their real needs, a team guesses, and guessing inflates scope: features nobody asked for, content nobody reads, capacity sized for imagined traffic.",
+          "impact": "High",
+          "patterns": [],
+          "recommendation": "Before building, name the primary and secondary users, their needs and their context, from interviews, observation or usage statistics. Check that no existing service already answers the need.",
+          "rgesn_ref": "1.2",
+          "gr491_famille": "Stratégie",
+          "three_u": [
+            "useful"
+          ],
+          "tags": [
+            "users",
+            "needs",
+            "scope"
+          ]
+        },
+        {
+          "id": "ECO-STRAT-11",
+          "title": "Size encryption to the risk",
+          "description": "Encryption costs computation on every request and every stored byte. Too weak exposes the data; stacking layers or choosing an oversized algorithm burns resources without reducing the risk further.",
+          "impact": "Low",
+          "patterns": [],
+          "recommendation": "Choose the encryption level from a risk analysis of the data and the threats, and document the choice. Keep current standards (TLS 1.3, AES-GCM) rather than adding layers.",
+          "rgesn_ref": "1.7",
+          "gr491_famille": "Stratégie",
+          "tags": [
+            "security",
+            "encryption"
+          ]
+        },
+        {
+          "id": "ECO-STRAT-12",
+          "title": "Open, documented interfaces to the hardware",
+          "description": "A device whose software talks to it through a closed protocol dies with that software. Open and documented APIs let others keep the device working after the vendor stops.",
+          "impact": "Low",
+          "patterns": [],
+          "recommendation": "Publish and document the API the service uses to drive hardware (connected object, peripheral), so another application can take over.",
+          "rgesn_ref": "1.10",
+          "gr491_famille": "Stratégie",
+          "tags": [
+            "api",
+            "hardware",
+            "lifespan"
           ]
         }
       ]
@@ -284,6 +331,37 @@
           ],
           "three_u": [
             "useful"
+          ]
+        },
+        {
+          "id": "ECO-SPEC-06",
+          "title": "Adapt to every display size",
+          "description": "A layout built for one screen size forces the user to zoom, scroll sideways or switch to another device, and pushes them toward newer, larger screens.",
+          "impact": "Medium",
+          "patterns": [],
+          "recommendation": "Build a responsive layout that works from 320 px wide to large screens, without horizontal scrolling, and serve images sized to the display.",
+          "rgesn_ref": "2.5",
+          "gr491_famille": "Spécifications",
+          "three_u": [
+            "usable"
+          ],
+          "tags": [
+            "responsive",
+            "devices"
+          ]
+        },
+        {
+          "id": "ECO-SPEC-07",
+          "title": "Require suppliers to reduce their impacts",
+          "description": "Hosting, third-party services and subcontracted development carry a large share of a service's footprint, out of the team's direct reach.",
+          "impact": "Medium",
+          "patterns": [],
+          "recommendation": "Put environmental requirements in contracts and calls for tender: measured impacts, a reduction plan, and the right to ask for figures.",
+          "rgesn_ref": "2.8",
+          "gr491_famille": "Spécifications",
+          "tags": [
+            "procurement",
+            "suppliers"
           ]
         }
       ]
@@ -593,6 +671,21 @@
             "readability",
             "commits"
           ]
+        },
+        {
+          "id": "ECO-ARCH-13",
+          "title": "Support the evolution of protocols",
+          "description": "A service locked to an old protocol version cannot benefit from the more efficient ones (HTTP/2 and HTTP/3 multiplexing, TLS 1.3 handshakes) and ages faster.",
+          "impact": "Low",
+          "patterns": [],
+          "recommendation": "Choose components that support current protocols and can follow their evolution without a rewrite: HTTP/2 or HTTP/3, TLS 1.3, IPv6.",
+          "rgesn_ref": "3.3",
+          "gr491_famille": "Architecture",
+          "tags": [
+            "protocols",
+            "http",
+            "lifespan"
+          ]
         }
       ]
     },
@@ -812,7 +905,7 @@
             "bad": "/home shows only two buttons: \"Sign in\" and \"Create an account\".",
             "good": "/home redirects to /sign-in, which holds the form and a \"Create an account\" link."
           },
-          "rgesn_ref": "4.x",
+          "rgesn_ref": "4.3",
           "gr491_famille": "UX/UI",
           "source_note": "WSG (W3C Web Sustainability Guidelines) — UX Design > 2.4 \"Design efficient and streamlined user journeys\".",
           "three_u": [
@@ -836,7 +929,7 @@
             "bad": "<header>…<a href=\"/help\">Help</a></header> <main>… <a href=\"/help\">How does it work?</a></main>",
             "good": "<header>…<a href=\"/help\">Help</a></header> <main>… (no second link to /help)</main>"
           },
-          "rgesn_ref": "4.x",
+          "rgesn_ref": "4.3",
           "gr491_famille": "UX/UI",
           "source_note": "WSG (W3C Web Sustainability Guidelines) — UX Design > 2.5 \"Design to assist and not to distract\".",
           "three_u": [
@@ -860,7 +953,7 @@
             "bad": "<input type=\"checkbox\" name=\"newsletter\" checked> I agree to receive offers",
             "good": "<input type=\"checkbox\" name=\"newsletter\"> I agree to receive offers"
           },
-          "rgesn_ref": "4.x",
+          "rgesn_ref": "4.14",
           "gr491_famille": "UX/UI",
           "source_note": "WSG (W3C Web Sustainability Guidelines) — UX Design > 2.6 \"Avoid being manipulative or deceptive\".",
           "three_u": [
@@ -872,6 +965,93 @@
             "dark-patterns",
             "consent",
             "attention"
+          ]
+        },
+        {
+          "id": "ECO-UX-12",
+          "title": "Limit server requests while the user types",
+          "description": "A search or autocomplete field that queries the server on every keystroke sends ten requests for a ten-letter word, most of them answered for nothing.",
+          "impact": "Medium",
+          "patterns": [],
+          "recommendation": "Wait for a pause in typing (debounce of about 300 ms) and a minimum number of characters before querying, and cache the answers already received.",
+          "rgesn_ref": "4.9",
+          "gr491_famille": "UX/UI",
+          "three_u": [
+            "usable"
+          ],
+          "tags": [
+            "forms",
+            "autocomplete",
+            "requests"
+          ]
+        },
+        {
+          "id": "ECO-UX-13",
+          "title": "State the expected input format before submission",
+          "description": "A form that reveals its format rules only after a server round trip makes the user submit, fail and resubmit, each time with a full request and render.",
+          "impact": "Medium",
+          "patterns": [],
+          "recommendation": "Show the expected format next to the field and validate it in the browser with native attributes (type, required, pattern, maxlength) before sending.",
+          "rgesn_ref": "4.10",
+          "gr491_famille": "UX/UI",
+          "three_u": [
+            "usable"
+          ],
+          "tags": [
+            "forms",
+            "validation"
+          ]
+        },
+        {
+          "id": "ECO-UX-14",
+          "title": "State the expected file weight and format before upload",
+          "description": "An upload refused after transfer has already moved every byte over the network, for nothing.",
+          "impact": "Medium",
+          "patterns": [],
+          "recommendation": "Display the accepted formats and the maximum size before the user picks a file, and check both in the browser (accept attribute, file size) before sending.",
+          "rgesn_ref": "4.11",
+          "gr491_famille": "UX/UI",
+          "three_u": [
+            "usable"
+          ],
+          "tags": [
+            "forms",
+            "upload"
+          ]
+        },
+        {
+          "id": "ECO-UX-15",
+          "title": "Few notifications, chosen by the user",
+          "description": "Each notification wakes a device, draws the user back into the service and spends their attention. Sent by default and in bulk, notifications serve the service, not the user.",
+          "impact": "Medium",
+          "patterns": [],
+          "recommendation": "Send notifications only after the user opts in, only for what they asked for, and let them choose the channel and the frequency or turn them off in one step.",
+          "rgesn_ref": "4.13",
+          "gr491_famille": "UX/UI",
+          "three_u": [
+            "useful"
+          ],
+          "tags": [
+            "notifications",
+            "attention",
+            "ethics"
+          ]
+        },
+        {
+          "id": "ECO-UX-16",
+          "title": "Let users track and reduce their own usage",
+          "description": "Users cannot moderate a usage they cannot see.",
+          "impact": "Low",
+          "patterns": [],
+          "recommendation": "Give users a view of their usage (time spent, data stored, data transferred) and simple ways to reduce it: delete old content, lower video quality, pause features.",
+          "rgesn_ref": "4.15",
+          "gr491_famille": "UX/UI",
+          "three_u": [
+            "used"
+          ],
+          "tags": [
+            "usage",
+            "control"
           ]
         }
       ]
@@ -913,7 +1093,7 @@
             "bad": "<img src=\"photo.jpg\" width=\"1600\">",
             "good": "<img src=\"photo.webp\" width=\"400\" height=\"300\" alt=\"…\" srcset=\"photo.webp 400w, photo@2x.webp 800w\">"
           },
-          "rgesn_ref": "5.x",
+          "rgesn_ref": "5.1, 5.2, 6.4",
           "gr491_famille": "Contenus",
           "tags": [
             "images",
@@ -949,7 +1129,7 @@
             "good": "<video src=\"demo.mp4\" preload=\"none\" poster=\"demo.webp\" controls></video>"
           },
           "note": "A referenced media file is a candidate, not a defect: the pattern cannot see its resolution, its bitrate, or whether the page already offers alternatives. It marks where those questions are worth asking.",
-          "rgesn_ref": "5.x",
+          "rgesn_ref": "5.3, 5.4, 5.6",
           "gr491_famille": "Contenus",
           "three_u": [
             "useful"
@@ -970,7 +1150,7 @@
             "icon.*\\.png"
           ],
           "recommendation": "Use inline SVG or an SVG sprite; avoid a full icon font for three pictograms.",
-          "rgesn_ref": "5.x",
+          "rgesn_ref": "5.1",
           "gr491_famille": "Contenus",
           "tags": [
             "icons",
@@ -990,7 +1170,7 @@
             "good": "/events/2023-workshop answers 410, the footer link is gone and sitemap.xml no longer lists it."
           },
           "note": "No static audit can see traffic: this rule needs the analytics data.",
-          "rgesn_ref": "5.x",
+          "rgesn_ref": "5.8",
           "gr491_famille": "Contenus",
           "three_u": [
             "useful",
@@ -1002,6 +1182,37 @@
             "seo",
             "sitemap",
             "governance"
+          ]
+        },
+        {
+          "id": "ECO-CONT-05",
+          "title": "Offer an audio-only mode for video",
+          "description": "A user who listens to a video without watching it (a talk, a podcast filmed for the web) still downloads the whole picture stream.",
+          "impact": "Low",
+          "patterns": [],
+          "recommendation": "Offer an audio-only mode or an audio file for content where the picture adds little.",
+          "rgesn_ref": "5.5",
+          "gr491_famille": "Contenus",
+          "tags": [
+            "video",
+            "audio"
+          ]
+        },
+        {
+          "id": "ECO-CONT-06",
+          "title": "Choose the document format that fits the use",
+          "description": "A PDF of 5 MB to read three paragraphs, or a scanned image of a text, transfers far more than the content needs and cannot be read on a small screen or by a screen reader.",
+          "impact": "Medium",
+          "patterns": [],
+          "recommendation": "Publish text as HTML first. When a downloadable document is needed, choose the lightest suitable format, compress it, and show its format and weight next to the link.",
+          "rgesn_ref": "5.7",
+          "gr491_famille": "Contenus",
+          "three_u": [
+            "usable"
+          ],
+          "tags": [
+            "documents",
+            "pdf"
           ]
         }
       ]
@@ -1041,7 +1252,7 @@
           "impact": "High",
           "patterns": [],
           "recommendation": "Use loading=\"lazy\" on images and iframes, and code splitting (dynamic import) for routes and components.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "6.5",
           "gr491_famille": "Front-end",
           "tags": [
             "loading",
@@ -1056,7 +1267,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Enable minification in the build (esbuild, Terser, CSSNano): it is free and it applies every time.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "6.3",
           "gr491_famille": "Front-end",
           "tags": [
             "build",
@@ -1293,7 +1504,7 @@
           "detector": "blocking_scripts",
           "detector_note": "scripts/detect-blocking-scripts.awk recognises a <script ...> tag written on a single line, which is almost always the case; a tag spread over several lines is not followed. Scripts with type=\"module\" are excluded, since the HTML specification defers them by default.",
           "recommendation": "Add async (a script independent of the DOM and of execution order) or defer (a script that must run after parsing, in order), whichever fits.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "6.5",
           "gr491_famille": "Front-end",
           "source_note": "WSG (W3C Web Sustainability Guidelines) — Web Development > \"Defer the loading of non-critical resources\" > \"Asynchronous code\".",
           "tags": [
@@ -1341,6 +1552,49 @@
             "lazy-loading",
             "lcp",
             "performance"
+          ]
+        },
+        {
+          "id": "ECO-FRONT-15",
+          "title": "Set a weight and request budget per screen",
+          "description": "Without a limit, each feature adds a script, a font or an image, and the page grows release after release without anyone deciding it should.",
+          "impact": "High",
+          "patterns": [],
+          "recommendation": "Set a maximum weight and a maximum number of requests per screen, check them in continuous integration, and treat going over as a defect.",
+          "rgesn_ref": "6.1",
+          "gr491_famille": "Front-end",
+          "tags": [
+            "budget",
+            "performance"
+          ]
+        },
+        {
+          "id": "ECO-FRONT-16",
+          "title": "Use device sensors only when the service needs them",
+          "description": "Location, camera, microphone or motion sensors left on drain the battery and collect data the feature does not need.",
+          "impact": "Medium",
+          "patterns": [],
+          "recommendation": "Request a sensor only when the user triggers the feature that needs it, at the lowest precision that works, and stop it as soon as the task ends.",
+          "rgesn_ref": "6.6",
+          "gr491_famille": "Front-end",
+          "tags": [
+            "sensors",
+            "battery",
+            "privacy"
+          ]
+        },
+        {
+          "id": "ECO-FRONT-17",
+          "title": "Serve static resources from as few domains as possible",
+          "description": "Each extra domain costs a DNS lookup, a TCP connection and a TLS handshake before the first byte arrives.",
+          "impact": "Low",
+          "patterns": [],
+          "recommendation": "Host the static resources you publish on the main domain or a single dedicated one, rather than spreading them across several.",
+          "rgesn_ref": "6.7",
+          "gr491_famille": "Front-end",
+          "tags": [
+            "domains",
+            "network"
           ]
         }
       ]
@@ -1451,7 +1705,7 @@
           "impact": "High",
           "patterns": [],
           "recommendation": "Paginate lists on the API side, cache results that are costly and stable, and avoid long synchronous processing.",
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "7.1",
           "gr491_famille": "Back-end",
           "tags": [
             "pagination",
@@ -1503,7 +1757,7 @@
             "good": "for attempt in range(5):\n    r = call()\n    if r.ok: break\n    time.sleep(2 ** attempt)"
           },
           "note": "An infinite loop is legitimate in an event loop or a daemon, which is why a file containing a break, a return or a throw stays silent. The pattern marks the place to check that something can end the loop, not a defect on its own.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "7.x",
           "gr491_famille": "Backend",
           "source_note": "Adapted from the Green Codex rule CODE-EFF-001 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -1561,7 +1815,7 @@
             "good": "session.get(url, timeout=5)"
           },
           "note": "The rule goes quiet as soon as the file mentions a timeout, a signal or a deadline anywhere. Where a file makes several calls, check that each one carries its own.",
-          "rgesn_ref": "7.2",
+          "rgesn_ref": "7.x",
           "gr491_famille": "Backend",
           "source_note": "Adapted from the Green Codex rule CODE-EFF-002 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -1578,7 +1832,7 @@
           "patterns": [],
           "recommendation": "Close what you open in a construct that runs on every exit: with, try-with-resources, defer, using, RAII, or a finally block. Prove it with a repeated-run or leak test rather than by reading the happy path.",
           "note": "No pattern here: whether a resource is released on every path cannot be read line by line, and the language files carry the forms that can (defer in Go, with in Python, try-with-resources in Java). This one is a review question.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "7.x",
           "gr491_famille": "Backend",
           "source_note": "Adapted from the Green Codex rule CODE-EFF-005 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -1681,7 +1935,7 @@
             "good": "items = db.query(Item).filter(Item.id > cursor).limit(min(page_size, 200)).all()"
           },
           "note": "The patterns catch a page size in the thousands, which is the visible end of the problem. An endpoint with no limit at all cannot be seen line by line and stays a review question.",
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "7.x",
           "gr491_famille": "Backend",
           "source_note": "Adapted from the Green Codex rule API-EFF-001 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -1729,7 +1983,7 @@
             "good": "cur.execute(\"SELECT id FROM t WHERE u = %s\", (uid,))"
           },
           "note": "String concatenation or interpolation next to a SQL keyword is the signal. A bound parameter written %s or ? inside execute() is the correct form and is not flagged. A query assembled from a constant fragment can still match, so read the line before acting.",
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "7.x",
           "gr491_famille": "Backend",
           "source_note": "Adapted from the Green Codex rule DB-EFF-010 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -1777,7 +2031,7 @@
             "good": "table.query(KeyConditionExpression=Key('pk').eq(pk), Limit=100)"
           },
           "note": "A scan or an empty-filter find is the signal. Both are legitimate in a one-off migration script, so what matters is whether this one sits on a request path.",
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "7.x",
           "gr491_famille": "Backend",
           "source_note": "Adapted from the Green Codex rule ARCH-NOSQL-002 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -1813,7 +2067,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Keep one source of truth per fact. Where a derived copy genuinely pays for itself, measure that trade-off, document the refresh strategy, and say which copy loses in a disagreement.",
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "8.9",
           "gr491_famille": "Backend",
           "three_u": [
             "used"
@@ -1823,6 +2077,37 @@
             "storage",
             "duplication",
             "consistency"
+          ]
+        },
+        {
+          "id": "ECO-BACK-14",
+          "title": "Tell the user when work continues in the background",
+          "description": "A user who sees nothing happening repeats the action: they click again, reload, resubmit, and the server does the work twice.",
+          "impact": "Medium",
+          "patterns": [],
+          "recommendation": "Show that processing has started, its progress when it lasts, and its result. Make the action idempotent so a repeated request does not run twice.",
+          "rgesn_ref": "7.3",
+          "gr491_famille": "Back-end",
+          "three_u": [
+            "usable"
+          ],
+          "tags": [
+            "feedback",
+            "background"
+          ]
+        },
+        {
+          "id": "ECO-BACK-15",
+          "title": "Choose a low-energy consensus mechanism",
+          "description": "Proof of work turns electricity into security by design: its consumption grows with the value it protects.",
+          "impact": "High",
+          "patterns": [],
+          "recommendation": "When a distributed ledger is justified at all, prefer a low-energy consensus (proof of stake, permissioned consensus) and document the choice.",
+          "rgesn_ref": "7.4",
+          "gr491_famille": "Back-end",
+          "tags": [
+            "blockchain",
+            "consensus"
           ]
         }
       ]
@@ -1837,8 +2122,8 @@
           "description": "Data centre electricity is a major share of a service's usage footprint.",
           "impact": "High",
           "patterns": [],
-          "recommendation": "Favour hosts that are transparent about their PUE and energy mix (ISO 50001/14001 certification, the Green Web Foundation directory), with data centres close to your audience.",
-          "rgesn_ref": "8.x",
+          "recommendation": "Favour hosts that are transparent about their PUE and energy mix (ISO 50001/14001 certification, the Green Web Foundation directory), with data centres close to your audience. Ask the host for its figures and keep them: an environmental policy, how it manages servers through their life (repair, reuse, recycling), its PUE, its WUE, and whether it reuses the heat its servers produce.",
+          "rgesn_ref": "8.1, 8.2, 8.3, 8.4, 8.7",
           "gr491_famille": "Hébergement",
           "tags": [
             "hosting",
@@ -1853,7 +2138,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Enable Brotli, or GZIP failing that, on the web server or the reverse proxy.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "6.3",
           "gr491_famille": "Hébergement",
           "tags": [
             "server",
@@ -1868,7 +2153,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Set Cache-Control with long durations for versioned assets, plus ETag/Last-Modified for the rest.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "6.2",
           "gr491_famille": "Hébergement",
           "tags": [
             "cache",
@@ -2007,7 +2292,7 @@
           "patterns": [],
           "recommendation": "Identify the jobs with a deadline loose enough to move, and schedule them against grid carbon intensity where the data exists for your region. Record the schedule and a safe fallback, and never delay interactive or safety-critical work.",
           "note": "No pattern: whether a job can wait is a property of the business deadline, not of the code. This is a question to raise when a scheduled job appears, and the answer belongs in the job's documentation.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "8.10",
           "gr491_famille": "Hébergement",
           "three_u": [
             "used"
@@ -2026,7 +2311,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Weigh carbon intensity alongside latency, data residency, availability and cost when placing a workload, and cite a current provider or grid source for any renewable claim. Never assume a region runs on clean power because its marketing says so.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "8.5, 8.6",
           "gr491_famille": "Hébergement",
           "three_u": [
             "used"
@@ -2129,7 +2414,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Set retention per data class and purpose, delete or archive on schedule, and sample traces rather than keeping all of them. Alert on growth and on a deviation from your own baseline, not on a percentage borrowed from someone else's system.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "7.2",
           "gr491_famille": "Hébergement",
           "three_u": [
             "used"
@@ -2139,6 +2424,20 @@
             "observability",
             "logs",
             "retention"
+          ]
+        },
+        {
+          "id": "ECO-HEB-13",
+          "title": "Store hot and cold data apart",
+          "description": "Keeping rarely read data on the same fast, always-on storage as live data powers and replicates it at full cost.",
+          "impact": "Medium",
+          "patterns": [],
+          "recommendation": "Move data that is rarely accessed to cold storage (archive tier, offline media) with a retrieval delay the users accept.",
+          "rgesn_ref": "8.8",
+          "gr491_famille": "Hébergement",
+          "tags": [
+            "storage",
+            "archive"
           ]
         }
       ]
@@ -2172,7 +2471,7 @@
           "impact": "High",
           "patterns": [],
           "recommendation": "Pick the smallest model that does the job well for the task at hand, and adjust the reasoning effort level accordingly (for example /effort in Claude Code).",
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.2",
           "gr491_famille": "Back-end",
           "tags": [
             "ai",
@@ -2239,7 +2538,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Deduplicate and prune the dataset, keep the context to what the task needs, and cache stable prompts and outputs where privacy allows. Re-run the quality and privacy checks after any reduction, since removing data can remove signal.",
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.4",
           "gr491_famille": "Backend",
           "three_u": [
             "useful"
@@ -2441,7 +2740,7 @@
             "bad": "model = 'mistral-7b-instruct-v0.1'",
             "good": "model = 'mistral-7b-instruct-v0.1-int4'"
           },
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.6",
           "gr491_famille": "Backend",
           "tags": [
             "ai",
@@ -2490,7 +2789,7 @@
             "bad": "inference(model, prompt, batch_size=1)",
             "good": "inference(model, prompts, batch_size=32)"
           },
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.7",
           "gr491_famille": "Backend",
           "tags": [
             "ai",
@@ -2547,7 +2846,7 @@
             "ts"
           ],
           "recommendation": "Cache embeddings of frequent documents using FAISS or Milvus. Recompute only when the document changes.",
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.7",
           "gr491_famille": "Backend",
           "tags": [
             "ai",
@@ -2570,7 +2869,7 @@
           "impact": "High",
           "patterns": [],
           "recommendation": "Enable prompt caching (cache_prompt=True) to avoid recomputing identical prompts.",
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.7",
           "gr491_famille": "Backend",
           "tags": [
             "ai",
@@ -2608,7 +2907,7 @@
             "bad": "model = 'bert-base-uncased'",
             "good": "model = 'distilbert-base-uncased'"
           },
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.6",
           "gr491_famille": "Backend",
           "tags": [
             "ai",
@@ -2624,7 +2923,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Move tokenization, decoding, and post-processing to CPU to free GPU resources.",
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.7",
           "gr491_famille": "Backend",
           "tags": [
             "ai",
@@ -2758,7 +3057,7 @@
             "ts"
           ],
           "recommendation": "Avoid fine-tuning if: (1) a pre-trained model covers the task, (2) base performance is >90% of target. Prefer RAG for knowledge updates.",
-          "rgesn_ref": "3.1",
+          "rgesn_ref": "9.1, 9.3",
           "gr491_famille": "Architecture",
           "tags": [
             "ai",
@@ -2782,7 +3081,7 @@
           "impact": "High",
           "patterns": [],
           "recommendation": "Reduce dataset size by: (1) deduplicating, (2) filtering irrelevant examples, (3) sampling.",
-          "rgesn_ref": "3.1",
+          "rgesn_ref": "9.4",
           "gr491_famille": "Architecture",
           "tags": [
             "ai",
@@ -2801,7 +3100,7 @@
           "impact": "High",
           "patterns": [],
           "recommendation": "For adding knowledge, use RAG (Retrieval-Augmented Generation) instead of fine-tuning. It's cheaper, faster, and dynamically updatable.",
-          "rgesn_ref": "3.1",
+          "rgesn_ref": "9.1, 9.3",
           "gr491_famille": "Architecture",
           "tags": [
             "ai",
@@ -2811,6 +3110,21 @@
           ],
           "three_u": [
             "useful"
+          ]
+        },
+        {
+          "id": "ECO-ALGO-28",
+          "title": "Retrain a model only when its results drift",
+          "description": "Retraining on a fixed calendar repeats the most expensive phase of a model's life whether or not its predictions have degraded.",
+          "impact": "Medium",
+          "patterns": [],
+          "recommendation": "Monitor the quality of predictions in production and retrain when it drifts past a threshold, or when the data changes enough to justify it.",
+          "rgesn_ref": "9.5",
+          "gr491_famille": "Back-end",
+          "tags": [
+            "ai",
+            "training",
+            "drift"
           ]
         }
       ]
@@ -2890,7 +3204,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Compare regions on published grid intensity for the period you will actually run, cite the source and its date, and weigh it against latency, residency and cost. Defer what can wait to a cleaner window. See ECO-HEB-09 for the general case and ECO-HEB-08 for the timing.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "8.5, 8.6",
           "gr491_famille": "Hébergement",
           "tags": [
             "datacenter",

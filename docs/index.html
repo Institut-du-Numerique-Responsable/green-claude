@@ -28,7 +28,7 @@
   <meta property="og:image:alt" content="Green Claude : un prompt de terminal dont le curseur devient une pousse verte">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Green Claude : sobriété numérique pour Claude Code">
-  <meta name="twitter:description" content="Plugin open source pour Claude Code : 291 règles d'écoconception (RGESN 2024, GR491, W3C WSG), audit déterministe ligne à ligne et mode économe en tokens.">
+  <meta name="twitter:description" content="Plugin open source pour Claude Code : 311 règles d'écoconception (RGESN 2024, GR491, W3C WSG), audit déterministe ligne à ligne et mode économe en tokens.">
   <meta name="twitter:image" content="https://institut-du-numerique-responsable.github.io/green-claude/assets/logo.jpg">
   <meta name="twitter:image:alt" content="Green Claude : un prompt de terminal dont le curseur devient une pousse verte">
   <!-- Le logo complet servait d'icône : 10 Ko de JPEG pour un rendu 32x32.
@@ -45,7 +45,7 @@
   "@type": "SoftwareSourceCode",
   "@id": "https://institut-du-numerique-responsable.github.io/green-claude/#software",
   "name": "Green Claude",
-  "description": "Skill open source pour Claude Code : règles d'éco-conception RGESN/GR491, audit déterministe et pratiques d'usage responsable. 291 règles : 111 transverses, 137 pour 24 langages et frameworks, 13 pratiques d'usage, 30 règles de sobriété des tokens.",
+  "description": "Skill open source pour Claude Code : règles d'éco-conception RGESN/GR491, audit déterministe et pratiques d'usage responsable. 311 règles : 131 transverses, 137 pour 24 langages et frameworks, 13 pratiques d'usage, 30 règles de sobriété des tokens.",
   "version": "1.6.2",
   "url": "https://institut-du-numerique-responsable.github.io/green-claude/",
   "codeRepository": "https://github.com/Institut-du-Numerique-Responsable/green-claude",
@@ -443,7 +443,7 @@
       <div class="duo">
         <div>
           <h3>Pendant que Claude travaille</h3>
-          <p>111 règles d'éco-conception alignées sur les 9 familles du RGESN 2024 : 38 règles renvoient à des critères précis, 71 à une famille et 2 à la Green Software Foundation. Claude les applique de lui-même, sans qu'on le lui demande à chaque fois.</p>
+          <p>131 règles d'éco-conception alignées sur les 9 familles du RGESN 2024 : 81 règles renvoient à des critères précis, 48 à une famille et 2 à la Green Software Foundation ; chacun des 78 critères a au moins une règle. Claude les applique de lui-même, sans qu'on le lui demande à chaque fois.</p>
         </div>
         <div>
           <h3>Sur demande, un audit</h3>
@@ -495,7 +495,7 @@ cd green-claude && ./install.sh</code></pre>
       <h2 id="contenu-titre">Ce que contient le projet</h2>
       <ul>
         <li>Un skill Claude Code qui s'invoque tout seul dès qu'il s'agit d'écrire ou de revoir du code.</li>
-        <li>111 règles d'éco-conception couvrant les 9 familles du <a href="https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/">RGESN 2024</a>, dont l'Algorithmie et l'IA frugale, reliées au <a href="https://gr491.isit-europe.org/">GR491</a>, avec des règles complémentaires sourcées du <a href="https://w3c.github.io/sustainableweb-wsg/">W3C Web Sustainability Guidelines</a> et des seuils repris de <a href="https://github.com/YellowLabTools/YellowLabTools">YellowLabTools</a>.</li>
+        <li>131 règles d'éco-conception couvrant les 9 familles du <a href="https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/">RGESN 2024</a>, dont l'Algorithmie et l'IA frugale, reliées au <a href="https://gr491.isit-europe.org/">GR491</a>, avec des règles complémentaires sourcées du <a href="https://w3c.github.io/sustainableweb-wsg/">W3C Web Sustainability Guidelines</a> et des seuils repris de <a href="https://github.com/YellowLabTools/YellowLabTools">YellowLabTools</a>.</li>
         <li>137 règles propres à un langage ou un framework, chargées seulement quand un fichier de ce langage est en jeu.</li>
         <li>13 pratiques d'usage responsable maintenues par le projet, sans attribution personnelle non vérifiée.</li>
         <li>30 règles de sobriété des tokens de l'INR (NR-TOK) pour les agents IA : réponses, contexte, opérations, choix du modèle, mesure et bilan de session.</li>
@@ -536,7 +536,7 @@ cd green-claude && ./install.sh</code></pre>
 
     <section aria-labelledby="skill-titre">
       <h2 id="skill-titre">Pourquoi un skill plutôt qu'une checklist</h2>
-      <p>Une checklist RGESN en PDF dépend de la mémoire de qui l'a lue une fois, et personne ne la rouvre avant chaque ligne de code. Un skill Claude Code se charge à chaque session sans rappel, sélectionne les règles pertinentes pour ce qui s'écrit à l'instant au lieu d'imposer les 291 règles à chaque échange, et vérifie le code déjà produit via un script déterministe.</p>
+      <p>Une checklist RGESN en PDF dépend de la mémoire de qui l'a lue une fois, et personne ne la rouvre avant chaque ligne de code. Un skill Claude Code se charge à chaque session sans rappel, sélectionne les règles pertinentes pour ce qui s'écrit à l'instant au lieu d'imposer les 311 règles à chaque échange, et vérifie le code déjà produit via un script déterministe.</p>
       <p>Charger un skill reste une décision du modèle. Pour les équipes qui veulent une vérification qui ne dépende de personne, le hook d'audit s'exécute après chaque écriture de fichier de code et renvoie ses trouvailles à Claude, qui corrige avant de continuer.</p>
     </section>
 
