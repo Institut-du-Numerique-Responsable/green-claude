@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "skills" / "green-claude"
 OUT = ROOT / "annuaire"
 REPO = "https://github.com/Institut-du-Numerique-Responsable/green-claude"
+DISPLAY_NAME = "Green Code for Claude"  # the directory refuses "Claude" + a generic word
 FAMILIES = ["strategy", "specifications", "architecture", "ux", "content",
             "frontend", "backend", "hosting", "algorithms", "hosting for ai"]
 ALLOWED = {".md", ".txt", ".json", ".yaml", ".yml", ".png"}
@@ -110,7 +111,7 @@ def skill_md(repl: dict) -> str:
     text, n = re.subn(r"<!-- full:(\w+) -->\n(.*?)\n<!-- /full:\1 -->", swap, text, flags=re.S)
     if n != 8:
         sys.exit(f"SKILL.md: expected 8 full: blocks, found {n}")
-    return text
+    return text.replace("\n# Green Claude\n", f"\n# {DISPLAY_NAME}\n", 1)
 
 
 def build(dest: Path) -> None:
@@ -135,6 +136,7 @@ def build(dest: Path) -> None:
         skill_md(replacements(n_eco, n_lang, len(lang_files), n_usage, n_tok)), encoding="utf-8")
 
     manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    manifest["displayName"] = DISPLAY_NAME
     manifest["description"] = (
         "Éco-conception de services numériques (RGESN 2024 / GR491 / Green Software Foundation) "
         "appliquée pendant que Claude écrit ou revoit du code. Édition annuaire, règles en texte ; "
@@ -143,7 +145,7 @@ def build(dest: Path) -> None:
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copy(ROOT / ".claude-plugin" / "icon.png", dest / ".claude-plugin" / "icon.png")
     shutil.copy(ROOT / "LICENSE", dest / "LICENSE")
-    (dest / "README.md").write_text(f"""# Green Claude, édition annuaire
+    (dest / "README.md").write_text(f"""# {DISPLAY_NAME}, édition annuaire
 
 Version générée par `scripts/build-directory-edition.py` à partir de
 `skills/green-claude/` pour l'annuaire de plugins d'Anthropic. Ne modifiez pas
