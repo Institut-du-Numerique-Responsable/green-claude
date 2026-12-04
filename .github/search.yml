@@ -94,7 +94,7 @@ standards:
 
 # Features for feature-based search
 features:
-  - eco-design rules: 110
+  - eco-design rules: 111
   - ai specific rules: 23
   - language rules: 127
   - supported languages and frameworks: 24

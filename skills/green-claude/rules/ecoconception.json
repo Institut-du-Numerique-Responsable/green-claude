@@ -1,7 +1,7 @@
 {
   "metadata": {
     "name": "Ecodesign of digital services — RGESN 2024 / GR491 / GSF",
-    "description": "110 ecodesign rules covering the 9 families of the RGESN 2024, plus a Hosting for AI category (Référentiel Général d'Écoconception de Services Numériques, 78 criteria). Every rule carries an RGESN reference (rgesn_ref field) and a GR491 family (gr491_famille field); that reference points at the exact criterion for families 1 to 4 and at the family alone for the others, see coverage_note.",
+    "description": "111 ecodesign rules covering the 9 families of the RGESN 2024, plus a Hosting for AI category (Référentiel Général d'Écoconception de Services Numériques, 78 criteria). Every rule carries an RGESN reference (rgesn_ref field) and a GR491 family (gr491_famille field); that reference points at the exact criterion for families 1 to 4 and at the family alone for the others, see coverage_note.",
     "version": "3.0.0",
     "sources": [
       "https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/",
@@ -9,8 +9,8 @@
       "https://greensoftware.foundation/",
       "https://github.com/Institut-du-Numerique-Responsable/green-codex"
     ],
-    "coverage_note": "The RGESN 2024 has 78 criteria across 9 families; the GR491 has 61 recommendations and 516 criteria across 8 families. This file selects 110 actionable rules without reproducing the full referential: every RGESN family is represented, and rgesn_ref points at the official criterion for further reading. An rgesn_ref shaped 'N.x' means the rule belongs to family N without matching a single criterion.",
-    "count": 110,
+    "coverage_note": "The RGESN 2024 has 78 criteria across 9 families; the GR491 has 61 recommendations and 516 criteria across 8 families. This file selects 111 actionable rules without reproducing the full referential: every RGESN family is represented, and rgesn_ref points at the official criterion for further reading. An rgesn_ref shaped 'N.x' means the rule belongs to family N without matching a single criterion.",
+    "count": 111,
     "type": "code_audit",
     "type_note": "Rules with 'patterns' are found in code by the audit (grep). Rules with 'detector' use a dedicated multi-line detector (scripts/detect-*.awk) where line-by-line grep is not enough. Rules with neither are design or process rules: they serve as a checklist through --list-rules.",
     "three_u_note": "The three_u field marks which of the three conditions of a sober digital service a rule serves, as framed by the Institut du Numerique Responsable: useful (it answers a real need, and that need calls for something digital), usable (by everyone, on modest hardware and constrained networks), used (someone actually uses it, and what nobody uses gets retired). The three hold together: a useful service nobody can use goes unused, and a used service that is not useful consumes for nothing. It is the design-review lens to apply before any code exists; rgesn_ref stays the pointer to the official criterion.",
@@ -878,7 +878,7 @@
     },
     "contenus": {
       "name": "5. Content",
-      "description": "RGESN family 5: images, video, documents. Most of the transferred weight.",
+      "description": "RGESN family 5: images, video, documents and the pages that carry them. Most of the transferred weight.",
       "rules": [
         {
           "id": "ECO-CONT-01",
@@ -976,6 +976,32 @@
             "icons",
             "svg",
             "weight"
+          ]
+        },
+        {
+          "id": "ECO-CONT-04",
+          "title": "Prune pages and content nobody uses",
+          "description": "A page nobody visits still gets crawled, indexed, rebuilt, backed up and maintained. Outdated events, test pages, duplicates and thin pages on the same topic add weight to the site, noise to search results and work to every redesign.",
+          "impact": "Medium",
+          "patterns": [],
+          "recommendation": "1. Audit: cross the analytics (Matomo, Search Console) with the site tree to find orphan pages, pages with no visit in 6 to 12 months, and pages with a very high bounce rate. 2. Sort: delete an outdated page with no value and answer HTTP 410; merge thin pages on the same topic into one page and redirect the old URLs with a 301; unpublish a page the law or the archive requires you to keep and store it offline, on cold storage. 3. Remove every internal link to the deleted pages (menus, footers, related articles) and regenerate sitemap.xml. 4. Give every new page an expiry or review date when you create it.",
+          "example": {
+            "bad": "/events/2023-workshop stays online, linked from the footer and listed in sitemap.xml.",
+            "good": "/events/2023-workshop answers 410, the footer link is gone and sitemap.xml no longer lists it."
+          },
+          "note": "No static audit can see traffic: this rule needs the analytics data.",
+          "rgesn_ref": "5.x",
+          "gr491_famille": "Contenus",
+          "three_u": [
+            "useful",
+            "used"
+          ],
+          "tags": [
+            "content",
+            "pruning",
+            "seo",
+            "sitemap",
+            "governance"
           ]
         }
       ]
