@@ -11,6 +11,14 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 - Le marketplace `green-claude` liste aussi Perf Sentinel (`/plugin install perf-sentinel@green-claude`), avec catégorie, tags et description à jour (287 règles) pour chaque plugin.
 - Champs de l’annuaire des plugins d’Anthropic dans `plugin.json` : icône carrée 1024 px (`.claude-plugin/icon.png`), `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, URL de l’auteur. Nouveau `PRIVACY.md` : le plugin ne collecte aucune donnée et ses scripts ne font aucun appel réseau.
 
+### Corrigé
+
+- `SKILL.md` : `ecoconception.json` compte 10 catégories, les 9 familles du RGESN plus « Hébergement pour l'IA ». Le skill en annonçait 9.
+- `SKILL.md` : la recherche de secours du dossier du skill trouve maintenant une installation par plugin (`~/.claude/plugins/cache/…`, version la plus récente, puis `marketplaces/`). Elle teste `-f` au lieu de `-x`, car certains empaqueteurs retirent le bit exécutable et le skill lance ses scripts avec `bash`.
+- `SKILL.md` : la section « Guaranteed application » précise que l'installation du plugin ne branche pas le hook `PostToolUse`. `install.sh` le propose, ou l'utilisateur l'ajoute à `settings.json`.
+- `SKILL.md` : installé comme plugin, le mode parcours s'appelle `/green-claude:green-claude`. Guillemet en trop retiré.
+- `ecoconception.json` : la description et `coverage_note` annoncent 107 règles, au lieu de 83 et 52.
+
 ## [1.6.1] - 2026-11-26
 
 ### Ajouté

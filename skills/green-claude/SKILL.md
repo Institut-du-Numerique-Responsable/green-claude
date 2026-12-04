@@ -47,7 +47,7 @@ themselves. `eco-audit.sh --rules` prints what you need, one line per rule (see
 |---|---|---|
 | Proactive (default) | Always, as soon as you write or modify code | Apply the relevant families from `ecoconception.json`, unprompted; load them with `eco-audit.sh --rules <family>` |
 | Audit | "eco-design audit", "check the sobriety", `--eco-check` | `bash "$SKILL_DIR/scripts/eco-audit.sh" --compact file1 file2 ...` (see *Finding the scripts*) |
-| Browse | `/green-claude` | Full checklist of the 9 RGESN families, 13 responsible-use practices and 30 token sobriety rules: `eco-audit.sh --rules all` |
+| Browse | `/green-claude` (`/green-claude:green-claude` when installed as a plugin) | Full checklist of the 9 RGESN families plus Hosting for AI, 13 responsible-use practices and 30 token sobriety rules: `eco-audit.sh --rules all` |
 
 ## Before you write anything
 
@@ -80,8 +80,9 @@ the order matters: raise it once, take the answer, deliver.
 
 ## Proactive mode
 
-Keep the 9 families of `ecoconception.json` in mind (strategy, specifications,
-architecture, UX, content, frontend, backend, hosting, algorithms), and load the
+Keep the 10 categories of `ecoconception.json` in mind (the 9 RGESN families:
+strategy, specifications, architecture, UX, content, frontend, backend, hosting,
+algorithms; plus hosting for AI), and load the
 rules for the language you are about to write (see *Language-specific
 rules*). Concretely, without being asked:
 
@@ -117,7 +118,7 @@ number on it.
 ## Finding the scripts
 
 Every command below starts from this skill's own directory, the one whose path
-was given to you when the skill loaded ("Base directory for this skill: ..."").
+was given to you when the skill loaded ("Base directory for this skill: ...").
 Set it once and reuse it, so no command ever contains a guessed path:
 
 ```bash
@@ -128,10 +129,11 @@ If that path was not given to you, resolve it before running anything, in this
 order, and stop at the first hit:
 
 ```bash
-SKILL_DIR="$(ls -d "$HOME"/.claude/skills/green-claude \
-                    "$HOME"/.claude/plugins/*/skills/green-claude \
-                    ./skills/green-claude 2>/dev/null | head -1)"
-[ -x "$SKILL_DIR/scripts/eco-audit.sh" ] || echo "Green Claude: scripts not found"
+SKILL_DIR="$( { ls -d "$HOME"/.claude/skills/green-claude 2>/dev/null
+               ls -d "$HOME"/.claude/plugins/cache/*/green-claude/*/skills/green-claude 2>/dev/null | sort -V | tail -1
+               ls -d "$HOME"/.claude/plugins/marketplaces/*/skills/green-claude ./skills/green-claude 2>/dev/null
+             } | head -1)"
+[ -f "$SKILL_DIR/scripts/eco-audit.sh" ] || echo "Green Claude: scripts not found"
 ```
 
 A path that does not resolve is worth saying out loud. Inventing one produces a
@@ -268,7 +270,9 @@ user write it: a decision recorded on their behalf is a decision they never made
 
 ## Browse mode (`/green-claude`)
 
-Checklist of the 9 RGESN families, the 13 responsible-use practices and the 30
+Installed as a plugin, the command is `/green-claude:green-claude`.
+
+Checklist of the 9 RGESN families plus Hosting for AI, the 13 responsible-use practices and the 30
 token sobriety rules, with each rule's
 title and recommendation. Useful for a design review before any code is written.
 Print it with `bash "$SKILL_DIR/scripts/eco-audit.sh" --rules all` rather than
@@ -278,9 +282,10 @@ reading the JSON files.
 
 Loading this skill remains the model's decision: it happens often, not every
 time. For a check that depends on no one, the repository ships
-`hooks/green-claude-audit.sh`, wired as `PostToolUse` on `Write|Edit|MultiEdit`.
-Claude Code runs it after every code file written and hands you back the patterns
-it found. It only audits what the write added, and stays silent when it finds
+`hooks/green-claude-audit.sh`, a `PostToolUse` hook on `Write|Edit|MultiEdit`.
+Installing the plugin does not wire it: `install.sh` offers to, or the user adds
+it to `settings.json`. Once wired, Claude Code runs it after every code file
+written and hands you back the patterns it found. It only audits what the write added, and stays silent when it finds
 nothing.
 
 ## What this skill does NOT do
