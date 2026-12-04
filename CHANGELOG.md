@@ -6,6 +6,8 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-04
+
 ### Ajouté
 
 - Le marketplace `green-claude` liste aussi Perf Sentinel (`/plugin install perf-sentinel@green-claude`), avec catégorie, tags et description à jour (287 règles) pour chaque plugin.
@@ -205,7 +207,8 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 - Règles d'écoconception alignées sur le RGESN 2024 et le GR491.
 - Site GitHub Pages et documentation initiale.
 
-[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.1...HEAD
+[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.2...HEAD
+[1.6.2]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.4.0...v1.5.0
