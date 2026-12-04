@@ -6,6 +6,8 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-04
+
 ### Ajouté
 
 - Chacun des 78 critères du RGESN 2024 a maintenant au moins une règle. `references/rgesn-2024.md` transcrit les critères (licence CC BY-SA 4.0 du RGESN) avec la table critère par règle, et `scripts/rgesn-crosswalk.py --check` fait échouer la CI si un critère perd sa règle. Le mode proactif renvoie à ce fichier, famille par famille.
@@ -223,7 +225,8 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 - Règles d'écoconception alignées sur le RGESN 2024 et le GR491.
 - Site GitHub Pages et documentation initiale.
 
-[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.2...HEAD
+[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.2...v1.7.0
 [1.6.2]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.5.0...v1.6.0
