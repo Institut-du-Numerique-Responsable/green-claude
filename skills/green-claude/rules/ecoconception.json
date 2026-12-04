@@ -1,7 +1,7 @@
 {
   "metadata": {
     "name": "Ecodesign of digital services — RGESN 2024 / GR491 / GSF",
-    "description": "108 ecodesign rules covering the 9 families of the RGESN 2024, plus a Hosting for AI category (Référentiel Général d'Écoconception de Services Numériques, 78 criteria). Every rule carries an RGESN reference (rgesn_ref field) and a GR491 family (gr491_famille field); that reference points at the exact criterion for families 1 to 4 and at the family alone for the others, see coverage_note.",
+    "description": "109 ecodesign rules covering the 9 families of the RGESN 2024, plus a Hosting for AI category (Référentiel Général d'Écoconception de Services Numériques, 78 criteria). Every rule carries an RGESN reference (rgesn_ref field) and a GR491 family (gr491_famille field); that reference points at the exact criterion for families 1 to 4 and at the family alone for the others, see coverage_note.",
     "version": "3.0.0",
     "sources": [
       "https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/",
@@ -9,8 +9,8 @@
       "https://greensoftware.foundation/",
       "https://github.com/Institut-du-Numerique-Responsable/green-codex"
     ],
-    "coverage_note": "The RGESN 2024 has 78 criteria across 9 families; the GR491 has 61 recommendations and 516 criteria across 8 families. This file selects 108 actionable rules without reproducing the full referential: every RGESN family is represented, and rgesn_ref points at the official criterion for further reading. An rgesn_ref shaped 'N.x' means the rule belongs to family N without matching a single criterion.",
-    "count": 108,
+    "coverage_note": "The RGESN 2024 has 78 criteria across 9 families; the GR491 has 61 recommendations and 516 criteria across 8 families. This file selects 109 actionable rules without reproducing the full referential: every RGESN family is represented, and rgesn_ref points at the official criterion for further reading. An rgesn_ref shaped 'N.x' means the rule belongs to family N without matching a single criterion.",
+    "count": 109,
     "type": "code_audit",
     "type_note": "Rules with 'patterns' are found in code by the audit (grep). Rules with 'detector' use a dedicated multi-line detector (scripts/detect-*.awk) where line-by-line grep is not enough. Rules with neither are design or process rules: they serve as a checklist through --list-rules.",
     "three_u_note": "The three_u field marks which of the three conditions of a sober digital service a rule serves, as framed by the Institut du Numerique Responsable: useful (it answers a real need, and that need calls for something digital), usable (by everyone, on modest hardware and constrained networks), used (someone actually uses it, and what nobody uses gets retired). The three hold together: a useful service nobody can use goes unused, and a used service that is not useful consumes for nothing. It is the design-review lens to apply before any code exists; rgesn_ref stays the pointer to the official criterion.",
@@ -783,7 +783,7 @@
             "jsx",
             "tsx"
           ],
-          "recommendation": "Reach for the native element before the ARIA workaround (button, a, label, details). Give every informative image an alt, every control a visible focus, and every field a label. Check the journey you changed with a keyboard alone, then with a screen reader.",
+          "recommendation": "Reach for the native element before the ARIA workaround (button, a, label, details). Give every informative image an alt, every control a visible focus, and every field a label. Walk the journey you changed with the keyboard alone: a skip link reaches the content, the tab order follows the reading order, the current page carries aria-current=\"page\", and a page with a single form puts the focus in its first field. Then check it with a screen reader.",
           "example": {
             "bad": "<div onclick=\"submit()\">Envoyer</div>",
             "good": "<button type=\"submit\">Envoyer</button>"
@@ -823,6 +823,30 @@
             "navigation",
             "redirect",
             "landing-page"
+          ]
+        },
+        {
+          "id": "ECO-UX-10",
+          "title": "One link per destination on a screen",
+          "description": "A link that repeats what the header or the menu already offers on the same screen (\"Back to the site\" under a header that links to the site, a \"How does it work?\" link next to a Help entry) adds markup, one more tab stop for every keyboard user, and one more choice to read before acting. It carries no information the screen did not already give.",
+          "impact": "Low",
+          "patterns": [],
+          "recommendation": "Before adding a link, check whether the header, the menu or the footer already leads to the same place. Keep the link that sits where the user needs it and remove the other. Keep footer links that the law requires (legal notice, accessibility statement) even when the header repeats them.",
+          "example": {
+            "bad": "<header>…<a href=\"/help\">Help</a></header> <main>… <a href=\"/help\">How does it work?</a></main>",
+            "good": "<header>…<a href=\"/help\">Help</a></header> <main>… (no second link to /help)</main>"
+          },
+          "rgesn_ref": "4.x",
+          "gr491_famille": "UX/UI",
+          "source_note": "WSG (W3C Web Sustainability Guidelines) — UX Design > 2.5 \"Design to assist and not to distract\".",
+          "three_u": [
+            "usable"
+          ],
+          "tags": [
+            "journey",
+            "navigation",
+            "keyboard",
+            "links"
           ]
         }
       ]

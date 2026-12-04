@@ -8,6 +8,9 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- Règle ECO-UX-10 « One link per destination on a screen » (famille 4 UX/UI, WSG 2.5) : un lien qui répète l'en-tête, le menu ou le pied de page ajoute du balisage, un arrêt de tabulation et un choix à lire, sans rien apprendre. Le référentiel passe à 109 règles transverses, 289 au total.
+- `SKILL.md`, mode proactif : quand Claude écrit ou modifie une page, il revoit aussi le parcours (écran utile, lien utile, parcours au clavier), en plus du code.
+- ECO-UX-08 : la recommandation détaille le parcours au clavier (lien d'évitement, ordre de tabulation, `aria-current="page"`, focus dans le premier champ d'une page à formulaire unique).
 - Règle ECO-UX-09 « Remove intermediate screens that add nothing » (famille 4 UX/UI, WSG 2.4) : un écran qui ne contient que des liens vers l'écran suivant coûte une requête, un rendu et un clic de plus à chaque visite. Mène l'utilisateur droit à l'écran utile et redirige l'ancienne adresse. Le référentiel passe à 108 règles transverses, 288 au total.
 
 ## [1.6.2] - 2026-12-04

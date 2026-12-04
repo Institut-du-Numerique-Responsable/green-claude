@@ -30,7 +30,7 @@ model, which costs computation and the energy behind it. After the session, the
 code you leave behind runs on every user's machine, on every request, for years.
 Both matter; only one of them stops when the conversation does.
 
-Four rule sets: `rules/ecoconception.json` (108 rules, RGESN 2024 / GR491 /
+Four rule sets: `rules/ecoconception.json` (109 rules, RGESN 2024 / GR491 /
 Green Software Foundation / W3C WSG) while you write or modify code,
 `rules/langages/*.json` (137 rules across 24 languages and frameworks) for the language you're
 working in, and, during the conversation itself, `rules/usage.json` (13
@@ -92,6 +92,16 @@ rules*). Concretely, without being asked:
 - Load and import only what is used (no whole library for one function).
 - Compress and correctly size images and assets.
 
+When you write or change a page, review the journey as well as the code:
+
+- Every screen must do a job. A screen that only links to the next one goes;
+  redirect its address to the screen that does the work (`ECO-UX-09`).
+- Every link must lead somewhere the screen does not already offer. Drop a
+  link that repeats the header, the menu or the footer (`ECO-UX-10`).
+- Walk the journey with the keyboard alone: skip link, tab order that follows
+  the reading order, visible focus, `aria-current="page"` on the current
+  entry, focus in the first field of a single-form page (`ECO-UX-08`).
+
 When a rule conflicts with an explicit user request (performance, deadline,
 readability), state the trade-off in one sentence, propose the lighter option,
 and **deliver what was asked**. A user who requested two-second polling with
@@ -147,7 +157,7 @@ deterministic script (grep/awk) with no reasoning cost for detection. It prints
 one line per candidate: impact, rule id, title, `file:line` and the fix. Rerun
 without `--compact` on the files you keep: the full block adds the corrected
 example and the rule's `Note`, which you need before giving a verdict. Run it rather than
-grepping by hand: it carries 288 rules, their thresholds, their per-language
+grepping by hand: it carries 289 rules, their thresholds, their per-language
 scoping and their known false positives, none of which a hand-written grep
 reproduces. Interpret and prioritize its output (High impact first), and read each
 candidate's `Note` before relaying it (see *Reporting what you find*).
