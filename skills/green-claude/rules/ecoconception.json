@@ -1,7 +1,7 @@
 {
   "metadata": {
     "name": "Ecodesign of digital services — RGESN 2024 / GR491 / GSF",
-    "description": "109 ecodesign rules covering the 9 families of the RGESN 2024, plus a Hosting for AI category (Référentiel Général d'Écoconception de Services Numériques, 78 criteria). Every rule carries an RGESN reference (rgesn_ref field) and a GR491 family (gr491_famille field); that reference points at the exact criterion for families 1 to 4 and at the family alone for the others, see coverage_note.",
+    "description": "110 ecodesign rules covering the 9 families of the RGESN 2024, plus a Hosting for AI category (Référentiel Général d'Écoconception de Services Numériques, 78 criteria). Every rule carries an RGESN reference (rgesn_ref field) and a GR491 family (gr491_famille field); that reference points at the exact criterion for families 1 to 4 and at the family alone for the others, see coverage_note.",
     "version": "3.0.0",
     "sources": [
       "https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/",
@@ -9,8 +9,8 @@
       "https://greensoftware.foundation/",
       "https://github.com/Institut-du-Numerique-Responsable/green-codex"
     ],
-    "coverage_note": "The RGESN 2024 has 78 criteria across 9 families; the GR491 has 61 recommendations and 516 criteria across 8 families. This file selects 109 actionable rules without reproducing the full referential: every RGESN family is represented, and rgesn_ref points at the official criterion for further reading. An rgesn_ref shaped 'N.x' means the rule belongs to family N without matching a single criterion.",
-    "count": 109,
+    "coverage_note": "The RGESN 2024 has 78 criteria across 9 families; the GR491 has 61 recommendations and 516 criteria across 8 families. This file selects 110 actionable rules without reproducing the full referential: every RGESN family is represented, and rgesn_ref points at the official criterion for further reading. An rgesn_ref shaped 'N.x' means the rule belongs to family N without matching a single criterion.",
+    "count": 110,
     "type": "code_audit",
     "type_note": "Rules with 'patterns' are found in code by the audit (grep). Rules with 'detector' use a dedicated multi-line detector (scripts/detect-*.awk) where line-by-line grep is not enough. Rules with neither are design or process rules: they serve as a checklist through --list-rules.",
     "three_u_note": "The three_u field marks which of the three conditions of a sober digital service a rule serves, as framed by the Institut du Numerique Responsable: useful (it answers a real need, and that need calls for something digital), usable (by everyone, on modest hardware and constrained networks), used (someone actually uses it, and what nobody uses gets retired). The three hold together: a useful service nobody can use goes unused, and a used service that is not useful consumes for nothing. It is the design-review lens to apply before any code exists; rgesn_ref stays the pointer to the official criterion.",
@@ -847,6 +847,31 @@
             "navigation",
             "keyboard",
             "links"
+          ]
+        },
+        {
+          "id": "ECO-UX-11",
+          "title": "No deceptive or manipulative pattern",
+          "description": "A pre-ticked consent box, a refusal button hidden or worded to shame (\"No, I prefer to pay more\"), a fake countdown, a cancellation buried three screens deep: each one pushes the user into a choice they did not make. They collect data, notifications and sessions nobody wanted, and they spend the trust the service depends on.",
+          "impact": "Medium",
+          "patterns": [],
+          "recommendation": "Give refusing the same weight as accepting: same size, same number of clicks, neutral wording. Leave every consent box unticked. Make cancelling or unsubscribing as short as signing up. Show urgency only when it is real.",
+          "example": {
+            "bad": "<input type=\"checkbox\" name=\"newsletter\" checked> I agree to receive offers",
+            "good": "<input type=\"checkbox\" name=\"newsletter\"> I agree to receive offers"
+          },
+          "rgesn_ref": "4.x",
+          "gr491_famille": "UX/UI",
+          "source_note": "WSG (W3C Web Sustainability Guidelines) — UX Design > 2.6 \"Avoid being manipulative or deceptive\".",
+          "three_u": [
+            "useful",
+            "used"
+          ],
+          "tags": [
+            "ethics",
+            "dark-patterns",
+            "consent",
+            "attention"
           ]
         }
       ]
