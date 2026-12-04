@@ -137,6 +137,7 @@ def build(dest: Path) -> None:
 
     manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
     manifest["displayName"] = DISPLAY_NAME
+    manifest["license"] = "CC-BY-4.0"  # no Apache-2.0 code in this edition
     manifest["description"] = (
         "Éco-conception de services numériques (RGESN 2024 / GR491 / Green Software Foundation) "
         "appliquée pendant que Claude écrit ou revoit du code. Édition annuaire, règles en texte ; "
