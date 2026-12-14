@@ -1,4 +1,4 @@
-# Green Code for Claude, édition annuaire
+# green-claude, édition annuaire
 
 Version générée par `scripts/build-directory-edition.py` à partir de
 `skills/green-claude/` pour l'annuaire de plugins d'Anthropic. Ne modifiez pas
