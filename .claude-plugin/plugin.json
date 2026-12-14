@@ -22,8 +22,7 @@
   ],
   "version": "1.7.0",
   "author": {
-    "name": "Institut du Numérique Responsable",
-    "url": "https://institutnr.org"
+    "name": "Institut du Numérique Responsable"
   },
   "homepage": "https://institut-du-numerique-responsable.github.io/green-claude/",
   "repository": "https://github.com/Institut-du-Numerique-Responsable/green-claude",
@@ -31,6 +30,5 @@
   "icon": ".claude-plugin/icon.png",
   "documentationUrl": "https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.md",
   "supportUrl": "https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/SUPPORT.md",
-  "privacyPolicyUrl": "https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/PRIVACY.md",
-  "displayName": "Green Code for Claude"
+  "privacyPolicyUrl": "https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/PRIVACY.md"
 }
