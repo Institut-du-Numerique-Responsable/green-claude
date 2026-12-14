@@ -591,7 +591,8 @@ while IFS=$'\x1f' read -r -d $'\x1e' \
                 other_lines="${match_lines#"$first_line"}"
                 other_lines="${other_lines# }"
             else
-                first_line="$(printf '%s\n' "$matches" | head -1 | grep -oE '^[0-9]+' || true)"
+                first_line="${matches%%$'\n'*}"
+                first_line="${first_line%%[!0-9]*}"
                 other_lines=""
             fi
             if [ "$COMPACT_OUT" -eq 1 ]; then
@@ -602,7 +603,8 @@ while IFS=$'\x1f' read -r -d $'\x1e' \
             echo "  File           : $source_file${first_line:+:$first_line}"
             [ -n "$other_lines" ] && echo "  Also at lines  : $other_lines"
             if [ "$matches" != "match" ]; then
-                echo "$matches" | head -5 | sed 's/^/  Line           : /'
+                # sed lit toute l'entrée : pas de SIGPIPE sous pipefail (#83).
+                printf '%s\n' "$matches" | sed -n '1,5s/^/  Line           : /p'
             fi
             [ -n "$enrich_out" ] && echo "$enrich_out" | sed 's/^/  Detail         : /'
             echo "  Category       : $category"

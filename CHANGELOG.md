@@ -13,6 +13,7 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 ### Fixed
 
 - L'édition annuaire porte le nom affiché « Green Skill ». L'annuaire lisait `green-claude` comme « Claude » suivi d'un mot générique et refusait chaque version depuis la 1.5.0 ; `name` reste `green-claude`, comme la version en ligne.
+- `eco-audit.sh` affiche les cinq premières lignes d'une règle avec `sed`, qui lit toute la sortie. `head -5` fermait le pipe sous `pipefail`, et l'audit s'arrêtait au hasard (code 141 ou `Broken pipe`) quand une règle renvoyait une longue liste (#83).
 
 ## [1.7.0] - 2026-12-04
 
