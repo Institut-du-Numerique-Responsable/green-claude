@@ -24,10 +24,11 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "skills" / "green-claude"
 OUT = ROOT / "annuaire"
 REPO = "https://github.com/Institut-du-Numerique-Responsable/green-claude"
-# The directory refuses a new version whose name, displayName or author differ
-# from the live one (v1.4.0: name only, no displayName, author without url).
-# Headings use the name shown on the listing.
-DISPLAY_NAME = "green-claude"
+# The directory reads "green-claude" as 'Claude' plus a generic word and asks a
+# publisher that is not Verified to keep the live name and set displayName
+# instead (refusal of 9d6534c, 2026-12-14). The author keeps no url, as in the
+# live v1.4.0. Headings use the name shown on the listing.
+DISPLAY_NAME = "Green Skill"
 FAMILIES = ["strategy", "specifications", "architecture", "ux", "content",
             "frontend", "backend", "hosting", "algorithms", "hosting for ai"]
 ALLOWED = {".md", ".txt", ".json", ".yaml", ".yml", ".png"}
@@ -139,7 +140,7 @@ def build(dest: Path) -> None:
         skill_md(replacements(n_eco, n_lang, len(lang_files), n_usage, n_tok)), encoding="utf-8")
 
     manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-    manifest.pop("displayName", None)
+    manifest["displayName"] = DISPLAY_NAME
     manifest["author"] = {"name": manifest["author"]["name"]}
     manifest["license"] = "CC-BY-4.0"  # no Apache-2.0 code in this edition
     manifest["description"] = (

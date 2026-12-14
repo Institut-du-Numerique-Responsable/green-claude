@@ -10,6 +10,10 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 - Édition annuaire dans `annuaire/` : le skill et ses 311 règles en Markdown, sans script, hook, HTML ni vidéo, pour l'annuaire de plugins d'Anthropic. `scripts/build-directory-edition.py` la génère depuis `skills/green-claude/`, et la CI vérifie qu'elle est à jour. `scripts/publish-directory-branch.sh` la publie à la racine de la branche `annuaire`, que suit l'annuaire.
 
+### Fixed
+
+- L'édition annuaire porte le nom affiché « Green Skill ». L'annuaire lisait `green-claude` comme « Claude » suivi d'un mot générique et refusait chaque version depuis la 1.5.0 ; `name` reste `green-claude`, comme la version en ligne.
+
 ## [1.7.0] - 2026-12-04
 
 ### Ajouté
