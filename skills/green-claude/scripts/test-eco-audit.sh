@@ -1778,4 +1778,16 @@ OUT="$(GREEN_CLAUDE_LEAN=brief bash eco-audit.sh --rules tokens)"
 echo "$OUT" | grep -q '^- Measures:' || fail "le bilan disparaît alors que report n'est pas coupé"
 true
 
+# #83 : l'audit va jusqu'au bout quand une règle renvoie plus que le tampon
+# d'un pipe. `head -5` fermait le pipe pendant qu'`echo` écrivait encore ;
+# pipefail et set -e arrêtaient alors le script après cinq lignes.
+for i in $(seq 1 6000); do
+    printf 'for (const a of l%s) {\n  for (const b of a.items) {\n    t += b;\n  }\n}\n' "$i"
+done > "$TMP/many-nested.js"
+OUT="$(bash eco-audit.sh "$TMP/many-nested.js" 2>&1)" || fail "audit arrêté sur une règle à longue sortie (#83)"
+echo "$OUT" | grep -q 'Broken pipe' && fail "écriture coupée sur une règle à longue sortie (#83)"
+[ "$(echo "$OUT" | grep -c '^  Line  ')" -eq 5 ] || fail "le rapport n'affiche pas exactement cinq lignes Line (#83)"
+echo "$OUT" | grep -q 'Recommendation :' || fail "le rapport s'arrête avant la recommandation (#83)"
+true
+
 echo "OK - suite complete"
