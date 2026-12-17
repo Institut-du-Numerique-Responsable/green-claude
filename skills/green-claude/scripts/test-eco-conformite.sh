@@ -470,6 +470,11 @@ test_init() {
     (cd "$d" && bash "$CONF" --init 2>/dev/null) || rc=$?
     [ "$rc" = 2 ] || fail "second --init : sortie $rc au lieu de 2"
     [ "$(cat "$f")" = "$avant" ] || fail "second --init a écrasé le fichier"
+    # --init reprend le seuil donné en ligne de commande.
+    local d2="$TMP/init-seuil"; mkdir -p "$d2"
+    printf 'x = 1\n' > "$d2/app.py"; mk_depot "$d2"
+    (cd "$d2" && bash "$CONF" --init --seuil 75 2>/dev/null) || fail "--init --seuil en échec"
+    jq -e '.seuil == 75' "$d2/.green-claude/conformite.json" >/dev/null || fail "--init ignore --seuil"
 }
 
 test_seuil_cli() {
@@ -595,8 +600,12 @@ test_preuve_sans_langage_cible() {
     local d="$TMP/cible"; mkdir -p "$d"
     printf 'x = 1\n' > "$d/app.py"; mk_depot "$d"
     (cd "$d" && bash "$CONF" --sortie - 2>/dev/null) > "$TMP/cible.md" || fail "sortie non nulle"
-    grep -qF 'règle sans langage cible, appliquée aux 1 fichiers audités' "$TMP/cible.md" \
+    grep -qF 'règle sans langage cible, appliquée au seul fichier audité' "$TMP/cible.md" \
         || fail "preuve des règles sans langage cible"
+    printf 'y = 2\n' > "$d/b.py"; (cd "$d" && git add b.py && git -c user.name=t -c user.email=t@example.invalid -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -qm b)
+    (cd "$d" && bash "$CONF" --sortie - 2>/dev/null) > "$TMP/cible2.md" || fail "sortie non nulle (2 fichiers)"
+    grep -qF 'règle sans langage cible, appliquée aux 2 fichiers audités' "$TMP/cible2.md" \
+        || fail "preuve des règles sans langage cible (pluriel)"
     grep -qF "l'audit n'a trouvé aucun défaut dans les règles liées qu'il vérifie" "$TMP/cible.md" \
         || fail "puce audit partiel"
     grep -qF '(`conformite.json`, `decisions.md`, `ignore`)' "$TMP/cible.md" || fail "phrase de reproductibilité"

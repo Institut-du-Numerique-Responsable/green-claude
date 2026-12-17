@@ -58,13 +58,14 @@ while [ $# -gt 0 ]; do
 done
 
 seuil_valide() {
-    printf '%s' "$1" | grep -Eq '^[0-9]+([.][0-9]+)?$' \
-        && awk -v s="$1" 'BEGIN { exit !(s <= 100) }'
+    # case plutôt qu'un pipe vers grep -q : pas de course sous pipefail.
+    case "$1" in ''|*[!0-9.]*|.*|*.|*.*.*) return 1 ;; esac
+    awk -v s="$1" 'BEGIN { exit !(s <= 100) }'
 }
 [ -z "$SEUIL" ] || seuil_valide "$SEUIL" || erreur "--seuil : nombre entre 0 et 100 attendu, reçu « $SEUIL »."
 # JSON refuse « 060 » : on normalise avant --argjson.
 [ -z "$SEUIL" ] || SEUIL="$(awk -v s="$SEUIL" 'BEGIN { print s + 0 }')"
-printf '%s' "$LOT" | grep -Eq '^[1-9][0-9]*$' || erreur "GREEN_CLAUDE_XARGS_N : entier positif attendu."
+case "$LOT" in ''|0*|*[!0-9]*) erreur "GREEN_CLAUDE_XARGS_N : entier positif attendu." ;; esac
 
 # Le certificat porte sur le dépôt : on travaille depuis sa racine, où se
 # trouvent .green-claude/ et le certificat par défaut. Les chemins et --sortie
@@ -205,7 +206,7 @@ jq -n -f "$SCRIPT_DIR/conformite.jq" \
 
 if [ "$INIT" -eq 1 ]; then
     mkdir -p "$(dirname "$DECL_FILE")" || erreur "impossible de créer $(dirname "$DECL_FILE")."
-    jq '{seuil: 60, criteres: ([.criteres[] | select(.statut == "non_evalue")
+    jq --argjson seuil "$SEUIL" '{seuil: $seuil, criteres: ([.criteres[] | select(.statut == "non_evalue")
           | {key: .num, value: {statut: "", justification: "", preuve: "", question}}] | from_entries)}' \
         "$TRAVAIL/resultat.json" > "$TRAVAIL/init.json" || erreur "la préparation de $DECL_FILE a échoué."
     mv "$TRAVAIL/init.json" "$DECL_FILE" || erreur "impossible d'écrire $DECL_FILE."
@@ -223,7 +224,7 @@ if [ "$EN_GIT" -eq 1 ]; then
     case "$origine" in
         [fF][iI][lL][eE]://*) origine="" ;;
         *://*) origine="$(printf '%s' "$origine" | sed -E -e 's#^([a-zA-Z][a-zA-Z0-9+.-]*://)[^/]*@#\1#' -e 's#[?#].*$##')" ;;
-        *) printf '%s' "$origine" | grep -Eq '^[^/:@]+@[^/:]+:' || origine="" ;;
+        *) grep -Eq '^[^/:@]+@[^/:]+:' <<<"$origine" || origine="" ;;
     esac
     [ -z "$origine" ] || DEPOT="$DEPOT ($origine)"
     COMMIT="$(git rev-parse HEAD 2>/dev/null || true)"

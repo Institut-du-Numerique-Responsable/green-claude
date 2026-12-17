@@ -52,7 +52,7 @@ def preuve_regle:
       + (if ($p | length) > 10 then " et \(($p | length) - 10) autre(s)" else "" end)
   elif .statut == "conforme_audit" then
     if .cible then "aucun motif de défaut détecté sur \(.nb_fichiers) fichier(s)"
-    else "aucun motif de défaut détecté ; règle sans langage cible, appliquée aux \(.nb_fichiers) fichiers audités" end
+    else "aucun motif de défaut détecté ; règle sans langage cible, appliquée \(if .nb_fichiers == 1 then "au seul fichier audité" else "aux \(.nb_fichiers) fichiers audités" end)" end
   elif .statut == "exemptee" then "défauts exemptés, voir Exemptions"
   elif .statut == "sans_preuve" then "règle non détectable par l'audit"
   else "" end;

@@ -8,6 +8,7 @@ _CONF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$_CONF_DIR/audit-common.sh"
 
 # Fichiers de langage soumis à la détection de framework.
+# shellcheck disable=SC2034  # lue par eco-conformite.sh, qui source ce fichier
 FRAMEWORK_RULES="angular react solid"
 
 # criteres_json <rgesn-2024.md> : [{"num","famille","question"}] trié numériquement.
