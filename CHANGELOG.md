@@ -6,10 +6,17 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
-### Added
+## [1.8.0] - 2026-12-17
+
+### Ajouté
 
 - Édition annuaire dans `annuaire/` : le skill et ses 311 règles en Markdown, sans script, hook, HTML ni vidéo, pour l'annuaire de plugins d'Anthropic. `scripts/build-directory-edition.py` la génère depuis `skills/green-claude/`, et la CI vérifie qu'elle est à jour. `scripts/publish-directory-branch.sh` la publie à la racine de la branche `annuaire`, que suit l'annuaire.
-- Commande `eco-conformite.sh` : certificat de conformité aux 78 critères du RGESN 2024, écrit dans `CERTIFICAT-ECOCONCEPTION.md`. Le taux compte conformes / (conformes + non conformes + non évalués), sans pondération, face à un seuil de 60 % (`--seuil` ou `.green-claude/conformite.json`). Six statuts, dont « Conforme (audit partiel) » quand des règles liées échappent au code. Les défauts exemptés (`decisions.md`, `.green-claude/ignore`) sortent du calcul et figurent dans le certificat. Une déclaration ne l'emporte jamais sur un défaut trouvé. `--init` prépare le fichier de déclarations. Le certificat est une auto-évaluation outillée, reproductible sur le commit cité : ni audit tiers, ni label. La commande tourne à la demande, à la fin d'un développement ; la CI lance seulement ses tests.
+- Commande `eco-conformite.sh`, en cours d'évaluation (règles, statuts et seuil peuvent encore changer) : certificat de conformité aux 78 critères du RGESN 2024, écrit dans `CERTIFICAT-ECOCONCEPTION.md`. Le taux compte conformes / (conformes + non conformes + non évalués), sans pondération, face à un seuil de 60 % (`--seuil` ou `.green-claude/conformite.json`). Six statuts, dont « Conforme (audit partiel) » quand des règles liées échappent au code. Les défauts exemptés (`decisions.md`, `.green-claude/ignore`) sortent du calcul et figurent dans le certificat. Une déclaration ne l'emporte jamais sur un défaut trouvé. `--init` prépare le fichier de déclarations. Le certificat est une auto-évaluation outillée, reproductible sur le commit cité : ni audit tiers, ni label. La commande tourne à la demande, à la fin d'un développement ; la CI lance seulement ses tests.
+
+### Corrigé
+
+- Renvois RGESN : chaque règle cite désormais au moins un critère précis du RGESN 2024. 81 règles ne citaient qu'une famille (`7.x`) et environ 110 règles de langage citaient un critère sans rapport (par exemple `strlen()` dans une boucle renvoyait au critère 9.1, sur l'entraînement d'IA). Les défauts d'efficacité du code renvoient au critère 2.6, revue de conception et de code, faute de critère dédié dans le RGESN. Un test vérifie qu'aucune règle ne cite seulement une famille.
+- `eco-audit.sh --findings` : sortie tabulée, une ligne par constat (`defaut`, `decision` ou `ignore`), pour les outils qui lisent l'audit.
 
 ## [1.7.0] - 2026-12-04
 
@@ -230,7 +237,8 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 - Règles d'écoconception alignées sur le RGESN 2024 et le GR491.
 - Site GitHub Pages et documentation initiale.
 
-[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.2...v1.7.0
 [1.6.2]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.0...v1.6.1

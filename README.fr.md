@@ -190,6 +190,8 @@ Deux autres points de contrôle, tous deux optionnels :
 
 ## Certificat de conformité
 
+> **En cours d’évaluation.** Nous évaluons cette fonctionnalité sur des projets réels. Ses règles, ses statuts et son seuil peuvent changer dans les prochaines versions. Faites-nous part de vos retours dans une issue.
+
 `eco-conformite.sh` audite le dépôt et écrit `CERTIFICAT-ECOCONCEPTION.md` : un certificat de conformité aux 78 critères du RGESN 2024. Il cite le dépôt, le commit, le périmètre et la date, signale les modifications non commitées et liste chaque critère avec son statut et ses preuves.
 
 ```bash

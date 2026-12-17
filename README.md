@@ -193,6 +193,8 @@ Two more checkpoints, both optional:
 
 ## Conformity certificate
 
+> **Under evaluation.** We are evaluating this feature on real projects. Its rules, statuses and threshold may change in later versions. Send us your feedback in an issue.
+
 `eco-conformite.sh` audits the repository and writes `CERTIFICAT-ECOCONCEPTION.md`: a conformity certificate against the 78 RGESN 2024 criteria. It cites the repository, the commit, the scope and the date, flags uncommitted changes, and lists each criterion with its status and proof.
 
 ```bash
