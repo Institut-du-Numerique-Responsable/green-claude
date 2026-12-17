@@ -1,3 +1,4 @@
+    ! printf '%s\n' "$out" | grep -q "^defaut${TAB}ECO-BACK-01${TAB}" || fail "defaut restant pour un fichier ignoré"
 #!/bin/bash
 # Vérifie la chaîne de conformité RGESN : sortie machine --findings d'eco-audit.sh,
 # puis les outils qui s'appuient dessus.
@@ -57,6 +58,18 @@ test_chemin_espace() {
     [ "$f3" = "mon dossier/q.sql" ] || fail "chemin tronqué : '$f3'"
 }
 
+test_chemin_tabulation() {
+    local d="$TMP/tab"; mkdir -p "$d"
+    local name="mon${TAB}dossier"
+    mkdir -p "$d/$name"
+    echo 'SELECT * FROM t;' > "$d/$name/q.sql"
+    local out line
+    out="$(cd "$d" && bash "$HERE/eco-audit.sh" --findings "$name/q.sql")"
+    line="$(printf '%s\n' "$out" | grep "^defaut${TAB}ECO-BACK-01${TAB}")"
+    [ "$(printf '%s\n' "$line" | wc -l | tr -d ' ')" = 1 ] || fail "ligne multiple : $out"
+    [ "$(printf '%s' "$line" | awk -F'\t' '{print NF}')" = 5 ] || fail "champs != 5 : $line"
+}
+
 test_findings_sans_resume() {
     local d="$TMP/resume"; mkdir -p "$d"
     echo 'SELECT * FROM t;' > "$d/query.sql"
@@ -73,5 +86,6 @@ test_findings_defaut
 test_findings_decision
 test_findings_ignore
 test_chemin_espace
+test_chemin_tabulation
 test_findings_sans_resume
 echo "OK: test-eco-conformite.sh"

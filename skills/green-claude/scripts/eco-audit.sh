@@ -406,6 +406,12 @@ accepted_reason() {
         }'
 }
 
+# Tabulation, retour chariot et saut de ligne dans un champ casseraient le
+# format --findings : chacun devient une espace.
+findings_clean() {
+    printf '%s' "$1" | tr '\t\r\n' '   '
+}
+
 # Première ligne trouvée, vide si inconnue. Même lecture que l'affichage :
 # numéros de « match » ou premier « N: » d'un détecteur.
 findings_first_line() {
@@ -614,17 +620,17 @@ while IFS=$'\x1f' read -r -d $'\x1e' \
             matches=""
         fi
         if [ -n "$matches" ] && is_ignored "$filter_file"; then
-            [ "$FINDINGS_OUT" -eq 1 ] && printf 'ignore\t%s\t%s\t%s\t%s\n' "$id" "$source_file" "$(findings_first_line)" "$(ignored_by "$filter_file")"
+            [ "$FINDINGS_OUT" -eq 1 ] && printf 'ignore\t%s\t%s\t%s\t%s\n' "$id" "$(findings_clean "$source_file")" "$(findings_first_line)" "$(findings_clean "$(ignored_by "$filter_file")")"
             matches=""
         fi
         if [ -n "$matches" ] && is_accepted "$id" "$filter_file"; then
-            [ "$FINDINGS_OUT" -eq 1 ] && printf 'decision\t%s\t%s\t%s\t%s\n' "$id" "$source_file" "$(findings_first_line)" "$(accepted_reason "$id" "$filter_file")"
+            [ "$FINDINGS_OUT" -eq 1 ] && printf 'decision\t%s\t%s\t%s\t%s\n' "$id" "$(findings_clean "$source_file")" "$(findings_first_line)" "$(findings_clean "$(accepted_reason "$id" "$filter_file")")"
             suppressed=$((suppressed + 1))
             matches=""
         fi
         if [ -n "$matches" ]; then
             if [ "$FINDINGS_OUT" -eq 1 ]; then
-                printf 'defaut\t%s\t%s\t%s\t\n' "$id" "$source_file" "$(findings_first_line)"
+                printf 'defaut\t%s\t%s\t%s\t\n' "$id" "$(findings_clean "$source_file")" "$(findings_first_line)"
                 issues_found=$((issues_found + 1))
                 continue
             fi
