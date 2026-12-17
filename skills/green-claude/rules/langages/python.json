@@ -32,7 +32,7 @@
             "bad": "for c in Commande.objects.all():\n    print(c.client.nom)",
             "good": "for c in Commande.objects.select_related('client'):\n    print(c.client.nom)"
           },
-          "rgesn_ref": "7.1, 9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "python",
@@ -55,7 +55,7 @@
             "bad": "rows = list(Article.objects.all())",
             "good": "for row in Article.objects.iterator(chunk_size=500): ..."
           },
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "python",
@@ -70,7 +70,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Use only()/defer()/values()/values_list() (Django) or load_only() (SQLAlchemy) to fetch just the columns you use.",
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "python",
@@ -85,7 +85,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "bulk_create/bulk_update (Django), executemany or batched insert() (SQLAlchemy); bound the batch size.",
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "python",
@@ -109,7 +109,7 @@
             "\\.readlines\\(\\)"
           ],
           "recommendation": "Iterate the file line by line, or read in blocks (read(size), iter_content) for large volumes.",
-          "rgesn_ref": "9.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "python",
@@ -131,7 +131,7 @@
             "bad": "df.apply(lambda r: r.a * r.b, axis=1)",
             "good": "df['a'] * df['b']"
           },
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "python",
@@ -146,7 +146,7 @@
           "impact": "Low",
           "patterns": [],
           "recommendation": "Accumulate in a list then ''.join(...), or write straight to a stream.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "python",
@@ -167,7 +167,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Index into a set or a dict before the loop (constant-time lookup).",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "python",
@@ -192,7 +192,7 @@
             "@cache[[:space:]]*$"
           ],
           "recommendation": "Bound and expire every cache: lru_cache(maxsize=N), a TTL on the Redis or Memcached side.",
-          "rgesn_ref": "7.3",
+          "rgesn_ref": "7.1",
           "gr491_famille": "Backend",
           "tags": [
             "python",
@@ -209,7 +209,7 @@
             "requests\\.(get|post|put|patch|delete)\\("
           ],
           "recommendation": "Reuse a requests.Session (or a shared httpx client); go async for concurrent I/O.",
-          "rgesn_ref": "7.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "python",
@@ -237,7 +237,7 @@
             "time\\.sleep\\("
           ],
           "recommendation": "Prefer event-driven triggering (webhook, message, notification); failing that, widen the interval substantially.",
-          "rgesn_ref": "7.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "python",

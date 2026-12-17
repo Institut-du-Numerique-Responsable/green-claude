@@ -56,7 +56,9 @@ jobs:
         run: python3 scripts/build-directory-edition.py --check
 
       - name: Lancer la suite de tests
-        run: bash skills/green-claude/scripts/test-eco-audit.sh
+        run: |
+          bash skills/green-claude/scripts/test-eco-audit.sh
+          bash skills/green-claude/scripts/test-eco-conformite.sh
 
       - name: Vérifier les hooks et le score
         run: |

@@ -33,7 +33,7 @@
             "bad": "GlobalScope.launch { fetch() }",
             "good": "viewModelScope.launch { fetch() }"
           },
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "kotlin",
@@ -59,7 +59,7 @@
             "bad": "runBlocking { api.load() }",
             "good": "withContext(Dispatchers.IO) { api.load() }"
           },
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "kotlin",
@@ -77,7 +77,7 @@
             "Int\\.MAX_VALUE"
           ],
           "recommendation": "Size the channel to what the consumer can absorb, and choose the overflow behaviour deliberately (SUSPEND, DROP_OLDEST).",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "kotlin",
@@ -104,7 +104,7 @@
           ],
           "recommendation": "Switch the chain to asSequence() when the collection is large, and materialise only the final result. On small collections the plain list stays clearer and cheaper.",
           "note": "A single asSequence() anywhere in the file silences the rule, even for other chains that still materialise. On a small collection the plain list is both clearer and cheaper, so a hit is a question about volume, not a defect.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "kotlin",
@@ -128,7 +128,7 @@
           ],
           "recommendation": "Index into a Set or a Map before the loop, and look up in constant time.",
           "note": "Declaring one Set or Map in the file silences the rule. contains on a short list is perfectly fine; what matters is whether this particular lookup sits inside a loop over a large collection.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "kotlin",

@@ -40,7 +40,7 @@
             "good": "const buf = try allocator.alloc(u8, n);\ndefer allocator.free(buf);"
           },
           "note": "One matching defer free, or an arena allocator, anywhere in the file silences the rule. An arena freed as a whole is a valid strategy, which is why it is excluded.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "zig",
@@ -58,7 +58,7 @@
             "readToEndAlloc\\("
           ],
           "recommendation": "Set a maximum sized to what the format actually requires, or read into a fixed buffer in a loop.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "zig",

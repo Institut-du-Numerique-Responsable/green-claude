@@ -35,7 +35,7 @@
           ],
           "recommendation": "Read only the signals the effect needs, and use createMemo for a derived value several effects share. Verify that an update touches only the intended nodes.",
           "note": "One createMemo, on() or untrack() anywhere in the file silences the rule. A narrow effect reading a single signal is exactly right, so what matters is what this one reads.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Front-end",
           "source_note": "Adapted from the Green Codex rule LANG-SOLID-003 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -63,7 +63,7 @@
             "useMemo\\("
           ],
           "recommendation": "Use For for keyed lists and Index when the position is what identifies the row.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Front-end",
           "source_note": "Adapted from the Green Codex rule LANG-SOLID-001 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [

@@ -34,7 +34,7 @@
           ],
           "recommendation": "Take openArray[T] or a var/lent parameter so the caller's memory is used in place, and reserve with newSeqOfCap when the size is known.",
           "note": "One openArray or lent parameter anywhere in the file silences the rule. Passing a small seq by value costs nothing measurable, so the size and the call frequency decide.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "nim",
@@ -57,7 +57,7 @@
           ],
           "recommendation": "Wrap the acquisition in a defer or a try/finally so the close runs on every exit path.",
           "note": "One defer or finally anywhere in the file silences the rule, even when another resource goes unclosed. Count the acquisitions against the releases before concluding.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "nim",
@@ -75,7 +75,7 @@
             "static:"
           ],
           "recommendation": "Keep generated code bounded and inspect it when it affects build time or binary size. A template is often enough where a macro was reached for.",
-          "rgesn_ref": "3.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Architecture",
           "tags": [
             "nim",

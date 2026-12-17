@@ -33,7 +33,7 @@
             "bad": "Order.all.each { |o| process(o) }",
             "good": "Order.find_each(batch_size: 500) { |o| process(o) }"
           },
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "ruby",
@@ -50,7 +50,7 @@
             "\\.map\\(&:"
           ],
           "recommendation": "pluck(:col) or select(:col1, :col2); includes/preload/eager_load on the associations you walk, to avoid the N+1.",
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "ruby",
@@ -67,7 +67,7 @@
             "\\.count[[:space:]]*>[[:space:]]*0"
           ],
           "recommendation": "exists? for an existence test; update_all/insert_all for bulk writes, never save inside a loop.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "ruby",
@@ -89,7 +89,7 @@
             "\\.include\\?"
           ],
           "recommendation": "Index into a Set or a Hash before the loop.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "ruby",
@@ -105,7 +105,7 @@
             "\\+=[[:space:]]*['\"]"
           ],
           "recommendation": "Build with << (mutation); lazy enumerators (.lazy) and each_slice for long transformation chains.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "ruby",
@@ -131,7 +131,7 @@
             "expires_in"
           ],
           "recommendation": "Always pass expires_in; never a constant or class variable that accumulates without limit.",
-          "rgesn_ref": "7.3",
+          "rgesn_ref": "7.1",
           "gr491_famille": "Backend",
           "tags": [
             "ruby",
@@ -145,7 +145,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Idempotent, batched jobs; event-driven triggering rather than polling; outbound HTTP connections and the database pool reused.",
-          "rgesn_ref": "7.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "ruby",

@@ -28,7 +28,7 @@
             "deep:[[:space:]]*true"
           ],
           "recommendation": "Watch the specific property that matters, or derive the value with computed. Use shallowRef for large immutable payloads.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Front-end",
           "source_note": "Adapted from the Green Codex rule LANG-VUE-001 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -55,7 +55,7 @@
             "good": "const Dashboard = () => import('../views/Dashboard.vue')"
           },
           "note": "One dynamic import or defineAsyncComponent anywhere in the file silences the rule. A component used on every route is legitimately imported eagerly.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "6.5, 6.x",
           "gr491_famille": "Front-end",
           "source_note": "Adapted from the Green Codex rule LANG-VUE-002 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [

@@ -34,7 +34,7 @@
           ],
           "recommendation": "Set changeDetection: ChangeDetectionStrategy.OnPush and drive updates through immutable inputs or signals. Verify the check frequency with the profiler.",
           "note": "A single OnPush or signal anywhere in the file silences the rule, so a file holding several components needs each one checked. Default detection is a reasonable choice on a small, rarely updated component.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Front-end",
           "source_note": "Adapted from the Green Codex rule LANG-ANGULAR-001 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -52,7 +52,7 @@
             "\\{\\{[[:space:]]*[a-zA-Z_]+\\([^)]*\\)[[:space:]]*\\}\\}"
           ],
           "recommendation": "Precompute the value in the component, or expose it as a pipe with pure: true so the result is cached.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Front-end",
           "source_note": "Adapted from the Green Codex rule LANG-ANGULAR-003 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -78,7 +78,7 @@
           ],
           "recommendation": "Prefer the async pipe, which unsubscribes for you. Otherwise take until a destroy subject and complete it in ngOnDestroy.",
           "note": "One takeUntil, one async pipe or one unsubscribe anywhere in the file silences the rule. Where several subscriptions coexist, check that each has its own teardown.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Front-end",
           "source_note": "Adapted from the Green Codex rule LANG-ANGULAR-003 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [

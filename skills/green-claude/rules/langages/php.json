@@ -33,7 +33,7 @@
             "bad": "$rows = Order::all();",
             "good": "Order::query()->select('id', 'total')->cursorPaginate(50);"
           },
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "php",
@@ -54,7 +54,7 @@
             "bad": "foreach ($orders as $o) { echo $o->customer->name; }",
             "good": "$orders = Order::with('customer')->get();"
           },
-          "rgesn_ref": "7.1, 9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "php",
@@ -69,7 +69,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Multi-row insert(), upsert() or batches; exists() rather than count() > 0.",
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "php",
@@ -93,7 +93,7 @@
             "\\bfile[[:space:]]*\\("
           ],
           "recommendation": "Read as a stream (fopen plus block reads), fputcsv and streams for exports; generators (yield) to produce long sequences.",
-          "rgesn_ref": "9.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "php",
@@ -116,7 +116,7 @@
             "array_search\\("
           ],
           "recommendation": "Index by key and test with isset($index[$k]) (constant time).",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "php",
@@ -142,7 +142,7 @@
             "curl_init\\("
           ],
           "recommendation": "A shared, injected HTTP client (Guzzle); persistent PDO connections or a pool, depending on the platform.",
-          "rgesn_ref": "7.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "php",
@@ -159,7 +159,7 @@
             "file_put_contents\\([^)]*cache"
           ],
           "recommendation": "A bounded, expiring cache (APCu, Redis with a TTL); OPcache enabled in production, optimised autoload (composer dump-autoload -o).",
-          "rgesn_ref": "7.3",
+          "rgesn_ref": "7.1",
           "gr491_famille": "Hébergement",
           "tags": [
             "php",

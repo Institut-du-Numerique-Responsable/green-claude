@@ -29,7 +29,7 @@
             "\\.to_owned\\(\\)"
           ],
           "recommendation": "Borrow (&) when ownership is not required; Cow<str> for the sometimes-owned cases; expose &str and &[T] in signatures.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "rust",
@@ -45,7 +45,7 @@
             "\\.collect::<Vec"
           ],
           "recommendation": "Chain the iterators without an intermediate collect; materialise only the final result, with with_capacity when the size is known.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "rust",
@@ -61,7 +61,7 @@
             "Vec::new\\(\\)"
           ],
           "recommendation": "Vec::with_capacity(n) when the size is predictable; reuse buffers in hot loops (clear() keeps the capacity).",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "rust",
@@ -88,7 +88,7 @@
             "bad": "async fn run() { std::thread::sleep(d); }",
             "good": "async fn run() { tokio::time::sleep(d).await; }"
           },
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "rust",
@@ -104,7 +104,7 @@
             "Client::new\\(\\)"
           ],
           "recommendation": "Create the client once and clone it (the pool is shared); bounded channels and caches to avoid uncontrolled memory growth.",
-          "rgesn_ref": "7.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "rust",
@@ -128,7 +128,7 @@
             "\\.expect\\("
           ],
           "recommendation": "Handle the error (Result, ?) on expected paths; keep unwrap for invariants that are genuinely guaranteed.",
-          "rgesn_ref": "7.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "rust",

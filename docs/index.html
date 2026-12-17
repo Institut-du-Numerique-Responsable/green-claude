@@ -46,7 +46,7 @@
   "@id": "https://institut-du-numerique-responsable.github.io/green-claude/#software",
   "name": "Green Claude",
   "description": "Skill open source pour Claude Code : règles d'éco-conception RGESN/GR491, audit déterministe et pratiques d'usage responsable. 311 règles : 131 transverses, 137 pour 24 langages et frameworks, 13 pratiques d'usage, 30 règles de sobriété des tokens.",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "url": "https://institut-du-numerique-responsable.github.io/green-claude/",
   "codeRepository": "https://github.com/Institut-du-Numerique-Responsable/green-claude",
   "license": [
@@ -106,7 +106,7 @@
       "name": "Green Claude certifie-t-il un service conforme au RGESN ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Non. Le script d'audit signale des candidats à vérifier en contexte, et Claude les classe en défaut confirmé (FAIL) ou point à trancher (REVIEW). Seule une mesure d'exécution réelle, comme EcoIndex ou le nombre de requêtes et d'octets transférés, dit si la consommation baisse."
+        "text": "Non, aucun label ni certification officielle. La commande eco-conformite.sh, en cours d'évaluation, situe le niveau de maturité en écoconception d'un dépôt sur la grille des 78 critères du RGESN 2024. Ce n'est ni un audit ni un certificat RGESN, mais elle peut aider une démarche RGESN et y contribuer. Seule une mesure d'exécution réelle, comme EcoIndex ou le nombre de requêtes et d'octets transférés, dit si la consommation baisse."
       }
     },
     {
@@ -443,7 +443,7 @@
       <div class="duo">
         <div>
           <h3>Pendant que Claude travaille</h3>
-          <p>131 règles d'éco-conception alignées sur les 9 familles du RGESN 2024 : 81 règles renvoient à des critères précis, 48 à une famille et 2 à la Green Software Foundation ; chacun des 78 critères a au moins une règle. Claude les applique de lui-même, sans qu'on le lui demande à chaque fois.</p>
+          <p>131 règles d'éco-conception alignées sur les 9 familles du RGESN 2024 : chaque règle renvoie à au moins un critère précis, et chacun des 78 critères a au moins une règle. Claude les applique de lui-même, sans qu'on le lui demande à chaque fois.</p>
         </div>
         <div>
           <h3>Sur demande, un audit</h3>
@@ -500,6 +500,7 @@ cd green-claude && ./install.sh</code></pre>
         <li>13 pratiques d'usage responsable maintenues par le projet, sans attribution personnelle non vérifiée.</li>
         <li>30 règles de sobriété des tokens de l'INR (NR-TOK) pour les agents IA : réponses, contexte, opérations, choix du modèle, mesure et bilan de session.</li>
         <li>Des hooks optionnels, proposés à l'installation et jamais imposés : cadrage avant écriture, audit après chaque écriture de code, audit avant commit, cache local des questions autonomes préfixées <code>[cache]</code>, avertissement aux heures de pointe.</li>
+        <li>Une évaluation du niveau de maturité en écoconception (<code>eco-conformite.sh</code>), lue sur la grille des 78 critères du RGESN 2024 et lancée à la demande en fin de développement. Elle est en cours d'évaluation.</li>
         <li>Un score de densité (<code>eco-score.sh</code>) pour suivre l'évolution d'un dépôt dans le temps, et une intégration continue qui vérifie les règles à chaque contribution.</li>
       </ul>
     </section>
@@ -507,6 +508,33 @@ cd green-claude && ./install.sh</code></pre>
     <section aria-labelledby="decisions-titre">
       <h2 id="decisions-titre">Ce que l'équipe décide, l'audit s'en souvient</h2>
       <p>Un candidat écarté une fois revient au tour suivant. Écarté six fois, il apprend à toute l'équipe à survoler l'audit, ce qui coûte plus cher que la règle ne rapporte. Deux fichiers versionnés à la racine du dépôt ferment la question : <code>.green-claude/decisions.md</code> pour ce qui a été tranché, où <code>ACCEPTED</code> fait taire une règle sur un fichier précis et <code>TODO</code> garde la dette visible, et <code>.green-claude/ignore</code> pour les fichiers hors périmètre, comme une suite de tests ou un corpus de règles qui contiennent du code fautif sans jamais l'exécuter. L'audit annonce combien de constats il a tus et où, donc rien ne disparaît sans trace.</p>
+    </section>
+
+    <section id="certificat" aria-labelledby="certificat-titre">
+      <h2 id="certificat-titre">Situer la maturité en écoconception d'un service</h2>
+      <p><strong>Ni un audit, ni un certificat RGESN.</strong> C'est une évaluation qui situe le niveau de maturité en écoconception des outils et services numériques sur lesquels vous travaillez. Elle peut aider une démarche RGESN et y contribuer. La fonctionnalité est en cours d'évaluation : nous la testons sur des projets réels. Ses règles, ses statuts et son seuil peuvent changer dans les prochaines versions. Vos retours sont les bienvenus dans une <a href="https://github.com/Institut-du-Numerique-Responsable/green-claude/issues">issue</a>.</p>
+      <p>Une équipe veut savoir où en est son code. <code>eco-conformite.sh</code> passe le dépôt au crible des règles de Green Claude et écrit <code>CERTIFICAT-ECOCONCEPTION.md</code> : un statut pour chacun des 78 critères du RGESN 2024, lus comme une grille, avec les fichiers et les lignes en preuve, le dépôt, le commit, le périmètre et la date.</p>
+      <pre><code>skills/green-claude/scripts/eco-conformite.sh          # tout le dépôt
+skills/green-claude/scripts/eco-conformite.sh --init   # préparer les déclarations</code></pre>
+      <div class="duo">
+        <div>
+          <h3>Un taux, un seuil</h3>
+          <p>Le taux compte les critères conformes sur les critères conformes, non conformes et non évalués, sans pondération. Un critère que personne n'a évalué compte contre vous. Le verdict compare ce taux à un seuil de 60 %, réglable avec <code>--seuil</code>.</p>
+        </div>
+        <div>
+          <h3>L'audit, puis l'équipe</h3>
+          <p>Le code ne montre ni l'hébergement ni l'organisation. L'équipe déclare ces critères dans <code>.green-claude/conformite.json</code>, avec une justification et une preuve, versionnées avec le code. Une déclaration ne l'emporte jamais sur un défaut trouvé : le certificat signale le conflit.</p>
+        </div>
+        <div>
+          <h3>Des règles d'évaluation écrites</h3>
+          <p>Sans défaut détecté, une règle compte comme conforme au regard de l'outil, et le certificat le dit. « Conforme (audit partiel) » marque un critère dont une partie des règles échappe au code. Les défauts exemptés sortent du calcul mais restent listés.</p>
+        </div>
+        <div>
+          <h3>À froid, jamais en continu</h3>
+          <p>Vous lancez la commande à la fin d'un développement. Aucun hook ni job CI ne la déclenche. Relancée sur le même commit, avec les mêmes fichiers <code>.green-claude/</code>, elle donne le même résultat.</p>
+        </div>
+      </div>
+      <p>Le document reste une évaluation outillée. Ce n'est ni un label, ni une certification de l'INR ou des auteurs des référentiels. Détails : <a href="https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.fr.md#certificat-de-conformité">Certificat de conformité</a>.</p>
     </section>
 
     <section id="reglages" aria-labelledby="reglages-titre">
@@ -523,7 +551,7 @@ cd green-claude && ./install.sh</code></pre>
     <section id="faq" aria-labelledby="faq-titre">
       <h2 id="faq-titre">Questions fréquentes</h2>
       <h3>Green Claude certifie-t-il un service conforme au RGESN ?</h3>
-      <p>Non. Le script d'audit signale des candidats à vérifier en contexte, et Claude les classe en défaut confirmé (FAIL) ou point à trancher (REVIEW). Seule une mesure d'exécution réelle, comme EcoIndex ou le nombre de requêtes et d'octets transférés, dit si la consommation baisse.</p>
+      <p>Non, aucun label ni certification officielle. La commande <code>eco-conformite.sh</code>, en cours d'évaluation, situe le niveau de maturité en écoconception d'un dépôt sur la grille des 78 critères du RGESN 2024. Ce n'est ni un audit ni un certificat RGESN, mais elle peut aider une démarche RGESN et y contribuer. Seule une mesure d'exécution réelle, comme EcoIndex ou le nombre de requêtes et d'octets transférés, dit si la consommation baisse.</p>
       <h3>Le plugin consomme-t-il lui-même des tokens ?</h3>
       <p>Un peu : le skill ne se charge que sur les tâches concernées, et l'audit tourne en local sans appel au modèle. Le mode économe (<code>GREEN_CLAUDE_LEAN</code>) retire le bilan de fin de tâche, le rappel avant une demande de code et le détail des résultats d'audit.</p>
       <h3>Fonctionne-t-il sans Claude Code ?</h3>

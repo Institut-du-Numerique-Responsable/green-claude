@@ -37,7 +37,7 @@
             "bad": "SELECT * FROM commandes;",
             "good": "SELECT id, client_id, total FROM commandes;"
           },
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "sql",
@@ -53,7 +53,7 @@
             "\\boffset\\b"
           ],
           "recommendation": "Cursor or keyset pagination: WHERE id > :last_id ORDER BY id LIMIT n.",
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "sql",
@@ -74,7 +74,7 @@
             "bad": "WHERE DATE(created_at) = '2026-09-05'",
             "good": "WHERE created_at >= '2026-09-05' AND created_at < '2026-09-06'"
           },
-          "rgesn_ref": "7.1, 9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "sql",
@@ -91,7 +91,7 @@
             "\\bselect[[:space:]]+distinct\\b"
           ],
           "recommendation": "Check the cardinality of the joins; prefer EXISTS over IN (subquery) on large volumes.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "sql",
@@ -105,7 +105,7 @@
           "impact": "High",
           "patterns": [],
           "recommendation": "Check the execution plan; index the frequently filtered columns, without duplicating an existing index (each one costs on every write).",
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "sql",
@@ -133,7 +133,7 @@
             "bad": "FOR r IN (SELECT id FROM t) LOOP\n  UPDATE t SET x = 1 WHERE id = r.id;\nEND LOOP;",
             "good": "UPDATE t SET x = 1 WHERE id IN (SELECT id FROM t);"
           },
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "sql",
@@ -150,7 +150,7 @@
             "\\bcommit\\b"
           ],
           "recommendation": "COMMIT in sized batches (a few thousand rows), with bounded transactions.",
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "sql",
@@ -167,7 +167,7 @@
             "delete[[:space:]]+from[[:space:]]+[\\w.\"]+[[:space:]]*;"
           ],
           "recommendation": "Purge in chunks with pauses; consider TRUNCATE or partitioning where the semantics allow.",
-          "rgesn_ref": "7.3",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "sql",
@@ -184,7 +184,7 @@
             "dbms_output"
           ],
           "recommendation": "Log in batches or at the end of the job; keep production levels sober.",
-          "rgesn_ref": "7.3",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "sql",
@@ -209,7 +209,7 @@
             "\\bclob\\b"
           ],
           "recommendation": "Size the types to the real need (no BIGINT when INT is enough, no TEXT by default).",
-          "rgesn_ref": "7.3",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Architecture",
           "tags": [
             "sql",
@@ -224,7 +224,7 @@
           "impact": "High",
           "patterns": [],
           "recommendation": "Define retention and purge at creation time; plan partitioning or archiving for fast-growing tables.",
-          "rgesn_ref": "7.3",
+          "rgesn_ref": "7.2",
           "gr491_famille": "Architecture",
           "tags": [
             "sql",

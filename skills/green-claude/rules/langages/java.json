@@ -32,7 +32,7 @@
             "bad": "List<Order> all = repo.findAll();",
             "good": "Page<Order> page = repo.findAll(PageRequest.of(0, 100));"
           },
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "java",
@@ -54,7 +54,7 @@
             "bad": "for (Order o : orders) { o.getCustomer().getName(); }",
             "good": "@Query(\"select o from Order o join fetch o.customer\")"
           },
-          "rgesn_ref": "7.1, 9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "java",
@@ -69,7 +69,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "JDBC batching (hibernate.jdbc.batch_size, saveAll in slices), Spring Batch for long jobs; size the HikariCP pool to the real need.",
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "java",
@@ -92,7 +92,7 @@
             "\\.parallelStream\\(\\)"
           ],
           "recommendation": "Stay on a sequential stream by default; parallelise only after measurement, on a dedicated pool.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "java",
@@ -109,7 +109,7 @@
             "\\+=[[:space:]]*\""
           ],
           "recommendation": "StringBuilder for repeated concatenation; avoid boxing in pipelines (IntStream rather than Stream<Integer>).",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "java",
@@ -126,7 +126,7 @@
             "static[[:space:]]+(final[[:space:]]+)?(Map|HashMap|ConcurrentHashMap)"
           ],
           "recommendation": "Caffeine with maximumSize plus expireAfterWrite, or an external cache with a TTL.",
-          "rgesn_ref": "7.3",
+          "rgesn_ref": "7.1",
           "gr491_famille": "Backend",
           "tags": [
             "java",
@@ -149,7 +149,7 @@
             "log(ger)?\\.(debug|info|trace)\\([^,)]*\\+"
           ],
           "recommendation": "Parameterised logging (log.debug(\"x={}\", x)); no logging inside tight loops; sober production levels.",
-          "rgesn_ref": "7.3",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "java",
@@ -165,7 +165,7 @@
             "@Scheduled"
           ],
           "recommendation": "Event-driven triggering (listener, message) where possible; failing that, widen the interval and serialise the runs.",
-          "rgesn_ref": "7.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "java",
