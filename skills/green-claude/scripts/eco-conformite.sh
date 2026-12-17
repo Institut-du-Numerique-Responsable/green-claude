@@ -162,7 +162,8 @@ fi
 DEPOT="$(basename "$PWD")"; COMMIT=""; SALE="non"
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     DEPOT="$(basename "$(git rev-parse --show-toplevel)")"
-    origine="$(git remote get-url origin 2>/dev/null | sed -E 's#^([a-zA-Z][a-zA-Z0-9+.-]*://)[^/@]*@#\1#' || true)"
+    # Sans identifiants (jusqu'au dernier @ de l'autorité), ni requête, ni fragment.
+    origine="$(git remote get-url origin 2>/dev/null | sed -E -e 's#^([a-zA-Z][a-zA-Z0-9+.-]*://)[^/]*@#\1#' -e 's#[?#].*$##' || true)"
     [ -z "$origine" ] || DEPOT="$DEPOT ($origine)"
     COMMIT="$(git rev-parse HEAD 2>/dev/null || true)"
     if [ -n "$(git status --porcelain --untracked-files=no 2>/dev/null)" ] \

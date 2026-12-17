@@ -464,6 +464,15 @@ test_seuil_cli() {
     [ "$rc" = 2 ] || fail "--seuil abc : sortie $rc au lieu de 2"
 }
 
+test_depot_sans_identifiants() {
+    local d="$TMP/url"; mkdir -p "$d"
+    printf 'x = 1\n' > "$d/app.py"; mk_depot "$d"
+    git -C "$d" remote add origin 'https://user:p@ss@example.org/r.git?token=x'
+    (cd "$d" && bash "$CONF" 2>/dev/null) || fail "sortie non nulle"
+    grep -qF '(https://example.org/r.git)' "$d/$CERT" || fail "URL du dépôt : $(grep Dépôt "$d/$CERT")"
+    ! grep -qE 'p@ss|token=' "$d/$CERT" || fail "identifiants ou jeton dans le certificat"
+}
+
 test_aucun_fichier() {
     local d="$TMP/vide"; mkdir -p "$d"; echo '# doc' > "$d/README.md"; mk_depot "$d"
     local rc=0
@@ -505,4 +514,5 @@ test_xargs_lots
 test_init
 test_seuil_cli
 test_aucun_fichier
+test_depot_sans_identifiants
 echo "OK: test-eco-conformite.sh"
