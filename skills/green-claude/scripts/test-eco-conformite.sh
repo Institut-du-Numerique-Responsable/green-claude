@@ -273,11 +273,37 @@ conf_taux() {
 test_taux() {
     local j; j="$(conf_taux 60)"
     printf '%s' "$j" | jq -e '.taux == 66.7 and .verdict == "conforme" and .seuil == 60
-        and .compte == {"conforme_audit":1,"conforme_declare":1,"non_conforme":1,"non_evalue":0,"non_applicable":1}' >/dev/null \
+        and .compte == {"conforme_audit":1,"conforme_audit_partiel":0,"conforme_declare":1,"non_conforme":1,"non_evalue":0,"non_applicable":1}' >/dev/null \
         || fail "taux seuil 60 : $(printf '%s' "$j" | jq -c '{taux,verdict,compte}')"
     j="$(conf_taux 70)"
     printf '%s' "$j" | jq -e '.taux == 66.7 and .verdict == "non_conforme"' >/dev/null \
         || fail "taux seuil 70 : $(printf '%s' "$j" | jq -c '{taux,verdict}')"
+}
+
+# Critère 3.1 seul : R-A détectable (générique), R-B non détectable.
+PART_C='[{"num":"3.1","famille":"3","question":"Q 3.1"}]'
+PART_A='{"id":"R-A","title":"A","gr491_famille":"G","rgesn_ref":"3.1","extensions":null,"detectable":true,"langage":null,"sources":[]}'
+PART_B='{"id":"R-B","title":"B","gr491_famille":"G","rgesn_ref":"3.1","extensions":null,"detectable":false,"langage":null,"sources":[]}'
+
+test_audit_partiel() {
+    local j; j="$(conf_eval "[$PART_A,$PART_B]" "$PART_C" "$CONF_X" '[]' '{}')"
+    printf '%s' "$j" | jq -e '.criteres[0].statut == "conforme_audit_partiel" and .taux == 100
+        and .verdict == "conforme" and .compte.conforme_audit_partiel == 1
+        and .familles == [{"famille":"3","taux":100,"conformes":1,"evalues":1}]' >/dev/null \
+        || fail "audit partiel : $(printf '%s' "$j" | jq -c '{taux,compte,s:.criteres[0].statut}')"
+}
+
+test_audit_partiel_defaut() {
+    local j; j="$(conf_eval "[$PART_A,$PART_B]" "$PART_C" "$CONF_X" \
+        '[{"etat":"defaut","id":"R-A","fichier":"a.py","ligne":"1","detail":""}]' '{}')"
+    printf '%s' "$j" | jq -e '.criteres[0].statut == "non_conforme" and .taux == 0' >/dev/null \
+        || fail "audit partiel avec défaut : $(printf '%s' "$j" | jq -c '{taux,s:.criteres[0].statut}')"
+}
+
+test_non_evalue_tout_sans_preuve() {
+    local j; j="$(conf_eval "[$PART_B]" "$PART_C" "$CONF_X" '[]' '{}')"
+    printf '%s' "$j" | jq -e '.criteres[0].statut == "non_evalue" and .compte.non_evalue == 1 and .taux == 0' >/dev/null \
+        || fail "tout sans preuve : $(printf '%s' "$j" | jq -c '{taux,s:.criteres[0].statut}')"
 }
 
 test_denominateur_nul() {
@@ -473,6 +499,70 @@ test_depot_sans_identifiants() {
     ! grep -qE 'p@ss|token=' "$d/$CERT" || fail "identifiants ou jeton dans le certificat"
 }
 
+test_perimetre_sous_dossier() {
+    local d="$TMP/perimetre"; mkdir -p "$d/sub/.green-claude" "$d/.green-claude"
+    echo 'SELECT * FROM t;' > "$d/q.sql"; echo 'SELECT id FROM t;' > "$d/sub/x.sql"
+    echo '{"seuil": 75, "criteres": {}}' > "$d/.green-claude/conformite.json"
+    echo '{"seuil": "cassé"' > "$d/sub/.green-claude/conformite.json"
+    mk_depot "$d"
+    local err
+    err="$(cd "$d/sub" && bash "$CONF" 2>&1 >/dev/null)" || fail "depuis un sous-dossier : $err"
+    printf '%s' "$err" | grep -qF '(seuil 75 %)' || fail ".green-claude lu hors de la racine : $err"
+    grep -qF '| Périmètre audité | tout le dépôt (fichiers suivis par Git) |' "$d/$CERT" || fail "périmètre complet absent"
+    grep -qF '`q.sql:1`' "$d/$CERT" || fail "défaut à la racine manqué depuis sub/"
+    rm -f "$d/$CERT"
+    (cd "$d/sub" && bash "$CONF" x.sql 2>/dev/null) || fail "chemin depuis sub/"
+    grep -qF '| Périmètre audité | partiel : `sub/x.sql` |' "$d/$CERT" || fail "périmètre partiel : $(grep Périmètre "$d/$CERT")"
+    ! grep -qF 'q.sql:1' "$d/$CERT" || fail "fichier hors périmètre audité"
+    local rc=0
+    (cd "$d" && bash "$CONF" absent.sql 2>/dev/null) || rc=$?
+    [ "$rc" = 2 ] || fail "chemin introuvable : sortie $rc au lieu de 2"
+}
+
+test_green_claude_non_suivi() {
+    local d="$TMP/gc-non-suivi"; mkdir -p "$d"
+    printf 'x = 1\n' > "$d/app.py"; mk_depot "$d"
+    mkdir -p "$d/.green-claude"; echo '{"criteres": {}}' > "$d/.green-claude/conformite.json"
+    local err; err="$(cd "$d" && bash "$CONF" 2>&1 >/dev/null)" || fail "sortie non nulle"
+    grep -qF 'modifications non commitées' "$d/$CERT" || fail "conformite.json non suivi non signalé"
+    printf '%s' "$err" | grep -qF 'modifications non commitées' || fail "stderr sans avertissement : $err"
+}
+
+test_origine_locale_omise() {
+    local d="$TMP/origine-locale"; mkdir -p "$d"
+    printf 'x = 1\n' > "$d/app.py"; mk_depot "$d"
+    git -C "$d" remote add origin "$TMP/ailleurs/depot.git"
+    (cd "$d" && bash "$CONF" 2>/dev/null) || fail "sortie non nulle"
+    grep -qxF '| Dépôt | origine-locale |' "$d/$CERT" || fail "chemin local publié : $(grep Dépôt "$d/$CERT")"
+    git -C "$d" remote set-url origin 'git@example.org:equipe/depot.git'
+    (cd "$d" && bash "$CONF" 2>/dev/null) || fail "sortie non nulle (scp)"
+    grep -qxF '| Dépôt | origine-locale (git@example.org:equipe/depot.git) |' "$d/$CERT" \
+        || fail "URL scp absente : $(grep Dépôt "$d/$CERT")"
+}
+
+test_ancien_certificat_garde() {
+    local d="$TMP/ancien"; mkdir -p "$d"
+    printf 'x = 1\n' > "$d/app.py"; mk_depot "$d"
+    (cd "$d" && bash "$CONF" 2>/dev/null) || fail "premier certificat"
+    local avant rc=0 err; avant="$(cat "$d/$CERT")"
+    printf '#!/bin/bash\nexit 1\n' > "$TMP/audit-ko.sh"
+    err="$(cd "$d" && GREEN_CLAUDE_AUDIT_BIN="$TMP/audit-ko.sh" bash "$CONF" 2>&1 >/dev/null)" || rc=$?
+    [ "$rc" = 2 ] || fail "audit en échec : sortie $rc au lieu de 2"
+    printf '%s' "$err" | grep -qF "l'ancien certificat n'a pas été mis à jour" || fail "ancien certificat non signalé : $err"
+    [ "$(cat "$d/$CERT")" = "$avant" ] || fail "ancien certificat modifié"
+    [ -z "$(find "$d" -maxdepth 1 -name "$CERT.*")" ] || fail "fichier temporaire laissé"
+}
+
+test_synthese_pris_en_compte() {
+    local d="$TMP/synthese"; mkdir -p "$d"
+    printf 'x = 1\n' > "$d/app.py"; mk_depot "$d"
+    (cd "$d" && bash "$CONF" --sortie - 2>/dev/null) > "$TMP/synthese.md" || fail "sortie non nulle"
+    grep -qE 'sur [0-9]+ pris en compte dans le taux \(dont [0-9]+ non évalué\(s\), comptés non conformes\)' "$TMP/synthese.md" \
+        || fail "phrase de synthèse"
+    grep -qF '| Famille RGESN | Taux | Conformes / pris en compte |' "$TMP/synthese.md" || fail "colonne familles"
+    ! grep -qF 'évalué(s).' "$TMP/synthese.md" || fail "ancien libellé « évalués »"
+}
+
 test_aucun_fichier() {
     local d="$TMP/vide"; mkdir -p "$d"; echo '# doc' > "$d/README.md"; mk_depot "$d"
     local rc=0
@@ -515,4 +605,12 @@ test_init
 test_seuil_cli
 test_aucun_fichier
 test_depot_sans_identifiants
+test_audit_partiel
+test_audit_partiel_defaut
+test_non_evalue_tout_sans_preuve
+test_perimetre_sous_dossier
+test_green_claude_non_suivi
+test_origine_locale_omise
+test_ancien_certificat_garde
+test_synthese_pris_en_compte
 echo "OK: test-eco-conformite.sh"
