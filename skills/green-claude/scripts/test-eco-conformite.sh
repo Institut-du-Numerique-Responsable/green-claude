@@ -83,10 +83,24 @@ test_findings_sans_resume() {
     [ -z "$out" ] || fail "sortie non vide pour un fichier propre : $out"
 }
 
+test_rgesn_ref_precis() {
+    local rules="$HERE/../rules" f fautifs=""
+    for f in "$rules"/*.json "$rules"/langages/*.json; do
+        [ "$(basename "$f")" = usage.json ] && continue
+        [ "$(basename "$f")" = tokens.json ] && continue
+        fautifs="$fautifs$(jq -r '.. | objects | select(has("rgesn_ref"))
+               | select((.rgesn_ref | tostring | test("[0-9]\\.[0-9]+")) | not)
+               | .id' "$f")"$'\n'
+    done
+    fautifs="$(printf '%s' "$fautifs" | grep -v '^$' || true)"
+    [ -z "$fautifs" ] || fail "rgesn_ref sans critère exact : $(printf '%s' "$fautifs" | tr '\n' ' ')"
+}
+
 test_findings_defaut
 test_findings_decision
 test_findings_ignore
 test_chemin_espace
 test_chemin_tabulation
 test_findings_sans_resume
+test_rgesn_ref_precis
 echo "OK: test-eco-conformite.sh"

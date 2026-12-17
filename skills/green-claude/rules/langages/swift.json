@@ -43,7 +43,7 @@
             "good": "manager.startUpdatingLocation()\n// viewDidDisappear: manager.stopUpdatingLocation()"
           },
           "note": "One stop call anywhere in the file silences the rule. That is usually right, since start and stop are normally written as a pair, but a file starting several sensors needs each one stopped.",
-          "rgesn_ref": "4.x",
+          "rgesn_ref": "6.6, 4.x",
           "gr491_famille": "UX/UI",
           "tags": [
             "swift",
@@ -66,7 +66,7 @@
           ],
           "recommendation": "Drive the refresh from an event: a push notification, a WebSocket, a delegate callback. Where a timer is unavoidable, invalidate it when the view disappears and widen the interval.",
           "note": "One invalidate() anywhere in the file silences the rule. Check that the timer flagged here is the one being invalidated, and that it happens when the view goes away.",
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "2.6, 7.x",
           "gr491_famille": "UX/UI",
           "tags": [
             "swift",
@@ -88,7 +88,7 @@
             "good": "manager.desiredAccuracy = kCLLocationAccuracyHundredMeters"
           },
           "note": "Turn-by-turn navigation and fitness tracking legitimately need the best accuracy. The question is whether this feature does.",
-          "rgesn_ref": "4.x",
+          "rgesn_ref": "6.6, 4.x",
           "gr491_famille": "UX/UI",
           "tags": [
             "swift",
@@ -111,7 +111,7 @@
           ],
           "recommendation": "Prefer significant-change or visit monitoring in the background. If continuous updates are required, set pausesLocationUpdatesAutomatically and an activityType so the system can pause them.",
           "note": "The rule stays silent when the file lets the system pause updates or uses significant-change monitoring.",
-          "rgesn_ref": "4.x",
+          "rgesn_ref": "6.6, 4.x",
           "gr491_famille": "UX/UI",
           "tags": [
             "swift",
@@ -140,7 +140,7 @@
             "good": "let t = Timer.scheduledTimer(withTimeInterval: 10, repeats: true) { _ in check() }\nt.tolerance = 2"
           },
           "note": "One tolerance anywhere in the file silences the rule. A one-shot timer gains little from it.",
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "2.6, 7.x",
           "gr491_famille": "Backend",
           "tags": [
             "swift",
@@ -161,7 +161,7 @@
           ],
           "recommendation": "Set it only while the feature that needs it runs (video playback, navigation), and set it back to false when that ends or the view disappears.",
           "note": "The rule stays silent when the same file sets the flag back to false.",
-          "rgesn_ref": "4.x",
+          "rgesn_ref": "2.6, 4.x",
           "gr491_famille": "UX/UI",
           "tags": [
             "swift",
@@ -186,7 +186,7 @@
             "bad": "let request = BGProcessingTaskRequest(identifier: id)",
             "good": "let request = BGProcessingTaskRequest(identifier: id)\nrequest.requiresExternalPower = true"
           },
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "8.10, 8.x",
           "gr491_famille": "Backend",
           "tags": [
             "swift",
@@ -217,7 +217,7 @@
             "bad": "DispatchQueue.main.sync { render() }",
             "good": "Task { let d = await load(); await MainActor.run { render(d) } }"
           },
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Frontend",
           "tags": [
             "swift",
@@ -285,7 +285,7 @@
           ],
           "recommendation": "For prefetching, sync and large media, set allowsConstrainedNetworkAccess = false (and allowsExpensiveNetworkAccess = false where it fits), and fall back to a lighter request when it fails with constrained network.",
           "note": "Requests the user explicitly asked for may go through anyway. The point is background and optional traffic.",
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "8.10, 7.x",
           "gr491_famille": "Frontend",
           "tags": [
             "swift",
@@ -312,7 +312,7 @@
           ],
           "recommendation": "Downsample to the display size with CGImageSourceCreateThumbnailAtIndex (kCGImageSourceThumbnailMaxPixelSize) or preparingThumbnail(of:), and cache the result.",
           "note": "A full-size view, an editor or an image already sized for its slot is fine. The rule stays silent when the file downsamples.",
-          "rgesn_ref": "5.x",
+          "rgesn_ref": "6.4, 5.x",
           "gr491_famille": "Frontend",
           "tags": [
             "swift",
@@ -333,7 +333,7 @@
             "bad": "@ObservedObject var model = FeedModel()",
             "good": "@StateObject private var model = FeedModel()"
           },
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Frontend",
           "tags": [
             "swift",
@@ -362,7 +362,7 @@
             "good": "let request = NSFetchRequest<Item>(entityName: \"Item\")\nrequest.fetchBatchSize = 50"
           },
           "note": "One limit anywhere in the file silences the rule, so a file with several fetches needs each checked.",
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "2.6, 7.x",
           "gr491_famille": "Backend",
           "tags": [
             "swift",
@@ -380,7 +380,7 @@
             "[Dd]efaults\\.synchronize\\(\\)"
           ],
           "recommendation": "Remove the call. UserDefaults saves on its own.",
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "2.6, 7.x",
           "gr491_famille": "Backend",
           "tags": [
             "swift",

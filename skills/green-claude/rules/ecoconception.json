@@ -111,7 +111,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Plan an initial awareness session and regular check-ins; share the measurements and the progress to keep attention on the subject.",
-          "rgesn_ref": "1.x",
+          "rgesn_ref": "1.3, 1.x",
           "gr491_famille": "Stratégie",
           "source_note": "WSG (W3C Web Sustainability Guidelines) — Business Strategy and Product Management > \"Inform, raise awareness, and train for sustainability\".",
           "tags": [
@@ -456,7 +456,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Test the code before shipping it, handle errors and edge cases, measure the performance of critical paths, and keep the structure simple enough to stay maintainable without a rewrite.",
-          "rgesn_ref": "GSF",
+          "rgesn_ref": "2.6, GSF",
           "gr491_famille": "Architecture",
           "source_note": "Principle proposed by Guillaume G. (Institut du Numérique Responsable), from the Green Software Foundation's general thesis linking code quality and digital sobriety (greensoftware.foundation/articles/green-coding-is-a-matter-of-code-quality): not a numbered RGESN criterion, hence rgesn_ref = \"GSF\" rather than an N.x form.",
           "tags": [
@@ -590,7 +590,7 @@
           ],
           "recommendation": "Set the cache key, the TTL and the purge strategy explicitly, and document the consistency behaviour. Never cache personal data at a shared edge without a privacy and correctness review.",
           "note": "A no-store or a zero s-maxage on a response that could be cached is the visible end of the problem. It is legitimate for anything personal, so read what the response carries before acting.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "7.1, 8.x",
           "gr491_famille": "Hébergement",
           "source_note": "Adapted from the Green Codex rule ARCH-EDGE-002 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -659,7 +659,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Say why the code does something non-obvious, not what it does when the code already says that. Use plain words over jargon, keep sentences short, and update or remove a comment the moment the code it describes changes. The same holds for commit messages and pull request descriptions: they document intent for the next reader, human or model, and a message nobody can follow costs as much as no message at all.",
-          "rgesn_ref": "GSF",
+          "rgesn_ref": "2.6, GSF",
           "gr491_famille": "Architecture",
           "three_u": [
             "used"
@@ -826,7 +826,7 @@
           "detector": "reduced_motion",
           "detector_note": "scripts/detect-reduced-motion.awk flags a file that has @keyframes or animation: but no prefers-reduced-motion media query anywhere in that same file. A false negative is possible when the media query lives in another CSS file of the project: the audit sees one file at a time.",
           "recommendation": "Wrap or disable non-essential animations inside @media (prefers-reduced-motion: reduce).",
-          "rgesn_ref": "4.x",
+          "rgesn_ref": "4.1, 4.x",
           "gr491_famille": "UX/UI",
           "source_note": "WSG (W3C Web Sustainability Guidelines) — UX Design > \"Ensure animation is proportionate and easy to control\" > \"Control animation\".",
           "tags": [
@@ -882,7 +882,7 @@
             "good": "<button type=\"submit\">Envoyer</button>"
           },
           "note": "The patterns catch four frequent, mechanical defects: an img with no alt on the same line, a click handler on a div, a role=\"button\" with no tabindex, a suppressed focus outline. They say nothing about the rest of the RGAA, which no static audit can assess. A clean run here is not a conformance claim.",
-          "rgesn_ref": "4.x",
+          "rgesn_ref": "4.5, 4.x",
           "gr491_famille": "UX/UI",
           "three_u": [
             "usable"
@@ -1237,7 +1237,7 @@
             "bad": "import _ from 'lodash'; _.uniq(xs)",
             "good": "[...new Set(xs)]"
           },
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "6.5, 6.x",
           "gr491_famille": "Front-end",
           "tags": [
             "javascript",
@@ -1282,7 +1282,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Audit regularly (npm prune, depcheck, bundle analyzer) and remove unused dependencies.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "6.5, 6.x",
           "gr491_famille": "Front-end",
           "tags": [
             "dependencies",
@@ -1299,7 +1299,7 @@
           "detector": "dead_code",
           "detector_note": "A line-by-line grep cannot follow blocks: scripts/detect-dead-code.awk tracks brace depth so it only flags code unreachable within the SAME block as a return/throw/break/continue, ignoring case/default boundaries and blocks that close the watched block on the same line (\"} catch {\", \"} else {\").",
           "recommendation": "Remove the dead code you find; if it is a temporary debugging early return, take it out before shipping.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "6.5, 6.x",
           "gr491_famille": "Front-end",
           "tags": [
             "dead-code",
@@ -1339,7 +1339,7 @@
           "detector": "implicit_globals",
           "detector_note": "scripts/detect-implicit-globals.awk flags any var/let/const declaration or bare assignment at the root level (brace depth 0) of a file; nothing inside a function or an IIFE. An ES module has no such top-level global scoping, so a block is skipped when it holds a static import or export statement, or sits in a <script type=\"module\">. Known limit: a module that neither imports nor exports, loaded by a tag in another file, cannot be told apart from a classic script. A hit stays a candidate to check, not proof (a global imposed by a third-party script such as Matomo is a legitimate candidate, not a mistake).",
           "recommendation": "Wrap the code in an IIFE or a module, or scope the variable to the function that uses it. When the global is required (a third-party script), assign it explicitly as a property of an existing global object rather than as a bare variable.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Front-end",
           "tags": [
             "javascript",
@@ -1372,7 +1372,7 @@
             "bad": "xhr.open('GET', url, false)",
             "good": "const res = await fetch(url)"
           },
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Front-end",
           "source_note": "Threshold and existence of the rule taken from YellowLabTools (policies.js: synchronousXHR, where any occurrence from the first one is rated \"bad\"). Also overlaps the WSG (Web Development > \"Use sustainable JavaScript and APIs\").",
           "tags": [
@@ -1390,7 +1390,7 @@
           "detector": "dom_size",
           "detector_note": "scripts/detect-dom-size.awk counts elements and nesting depth (a line-by-line heuristic, with no real HTML parser; void elements such as img and br do not count towards depth). Thresholds taken from YellowLabTools (policies.js, isBadThreshold): more than 3000 elements or more than 25 levels.",
           "recommendation": "Simplify the HTML structure, paginate long lists, and flatten needless container nesting (divitis).",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Front-end",
           "tags": [
             "dom",
@@ -1413,7 +1413,7 @@
           "detector": "duplicate_ids",
           "detector_note": "scripts/detect-duplicate-ids.awk extracts each id=\"...\" line by line and flags any id seen more than once. The rule and the problem are documented by YellowLabTools (policies.js: DOMidDuplicated).",
           "recommendation": "Rename the duplicates; use a class when several elements must share the same style or behaviour.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Front-end",
           "tags": [
             "dom",
@@ -1436,7 +1436,7 @@
           "detector": "css_importants",
           "detector_note": "scripts/detect-css-importants.awk counts occurrences of !important in the file. Threshold taken from YellowLabTools (policies.js, isBadThreshold): 200.",
           "recommendation": "Lower selector specificity rather than forcing it with !important; keep its use for exceptional, documented cases such as overriding a third-party library.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Front-end",
           "tags": [
             "css",
@@ -1462,7 +1462,7 @@
           "detector": "css_duplicates",
           "detector_note": "scripts/detect-css-duplicates.awk counts redefined selectors (it works on both expanded and single-line CSS) and properties repeated within one block (expanded style only, a known limit). Thresholds taken from YellowLabTools (policies.js, isBadThreshold): 100 for each.",
           "recommendation": "Merge identical selectors and remove redundant properties within a single block.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "6.5, 6.x",
           "gr491_famille": "Front-end",
           "source_note": "Overlaps the WSG (Web Development > \"Minify and remove unused code\" > \"Remove redundancy\").",
           "tags": [
@@ -1486,7 +1486,7 @@
             "\\\\9[[:space:]]*;"
           ],
           "recommendation": "Check your actual audience statistics before keeping these hacks; remove them when IE6/7/8 support is no longer a justified need.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "6.5, 6.x",
           "gr491_famille": "Front-end",
           "source_note": "Existence of the rule documented by YellowLabTools (policies.js: cssOldIEFixes).",
           "tags": [
@@ -1542,7 +1542,7 @@
           ],
           "recommendation": "Load the above-the-fold image eagerly and mark it fetchpriority=\"high\". Defer what is below the fold and what an interaction will reveal. Confirm the split against a trace on a slow connection, not against intuition.",
           "note": "A page that lazy-loads images and never marks one as high priority is the candidate: something has to render first, and nothing here says what. A page that already sets fetchpriority or loads one image eagerly has made the choice, so the rule stays silent.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "6.5, 6.x",
           "gr491_famille": "Front-end",
           "three_u": [
             "usable"
@@ -1618,7 +1618,7 @@
             "bad": "SELECT * FROM users WHERE UPPER(email) = 'A@B.C'",
             "good": "SELECT id, email FROM users WHERE email = 'a@b.c'   -- index utilisable"
           },
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "2.6, 7.x",
           "gr491_famille": "Back-end",
           "detector_note": "The patterns work line by line: a SELECT * spread over several lines (SELECT\\n  *\\nFROM ...) is not detected, only the single-line form is.",
           "tags": [
@@ -1644,7 +1644,7 @@
             "bad": "conn = psycopg2.connect(DSN)   # à chaque requête",
             "good": "pool = ConnectionPool(DSN, max_size=10)   # une fois au démarrage"
           },
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "2.6, 7.x",
           "gr491_famille": "Back-end",
           "tags": [
             "database",
@@ -1665,7 +1665,7 @@
             "bad": "for a in xs:\n    for b in ys:\n        if a.id == b.id: ...",
             "good": "index = {b.id: b for b in ys}\nfor a in xs:\n    b = index.get(a.id)"
           },
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "2.6, 7.x",
           "gr491_famille": "Back-end",
           "tags": [
             "algorithms",
@@ -1757,7 +1757,7 @@
             "good": "for attempt in range(5):\n    r = call()\n    if r.ok: break\n    time.sleep(2 ** attempt)"
           },
           "note": "An infinite loop is legitimate in an event loop or a daemon, which is why a file containing a break, a return or a throw stays silent. The pattern marks the place to check that something can end the loop, not a defect on its own.",
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "2.6, 7.x",
           "gr491_famille": "Backend",
           "source_note": "Adapted from the Green Codex rule CODE-EFF-001 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -1815,7 +1815,7 @@
             "good": "session.get(url, timeout=5)"
           },
           "note": "The rule goes quiet as soon as the file mentions a timeout, a signal or a deadline anywhere. Where a file makes several calls, check that each one carries its own.",
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "2.6, 7.x",
           "gr491_famille": "Backend",
           "source_note": "Adapted from the Green Codex rule CODE-EFF-002 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -1832,7 +1832,7 @@
           "patterns": [],
           "recommendation": "Close what you open in a construct that runs on every exit: with, try-with-resources, defer, using, RAII, or a finally block. Prove it with a repeated-run or leak test rather than by reading the happy path.",
           "note": "No pattern here: whether a resource is released on every path cannot be read line by line, and the language files carry the forms that can (defer in Go, with in Python, try-with-resources in Java). This one is a review question.",
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "2.6, 7.x",
           "gr491_famille": "Backend",
           "source_note": "Adapted from the Green Codex rule CODE-EFF-005 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -1884,7 +1884,7 @@
           ],
           "recommendation": "Log through the project's logger with a level, not through a print. Keep production levels sober, sample what is high-volume, and leave high-cardinality payloads out.",
           "note": "These are the markers of a statement left behind rather than a deliberate log. A file that also uses a real logger stays silent, since the two often coexist while a migration finishes.",
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "2.6, 7.x",
           "gr491_famille": "Backend",
           "source_note": "Adapted from the Green Codex rule CODE-EFF-010 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -1935,7 +1935,7 @@
             "good": "items = db.query(Item).filter(Item.id > cursor).limit(min(page_size, 200)).all()"
           },
           "note": "The patterns catch a page size in the thousands, which is the visible end of the problem. An endpoint with no limit at all cannot be seen line by line and stays a review question.",
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "6.1, 7.x",
           "gr491_famille": "Backend",
           "source_note": "Adapted from the Green Codex rule API-EFF-001 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -1983,7 +1983,7 @@
             "good": "cur.execute(\"SELECT id FROM t WHERE u = %s\", (uid,))"
           },
           "note": "String concatenation or interpolation next to a SQL keyword is the signal. A bound parameter written %s or ? inside execute() is the correct form and is not flagged. A query assembled from a constant fragment can still match, so read the line before acting.",
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "2.6, 7.x",
           "gr491_famille": "Backend",
           "source_note": "Adapted from the Green Codex rule DB-EFF-010 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -2031,7 +2031,7 @@
             "good": "table.query(KeyConditionExpression=Key('pk').eq(pk), Limit=100)"
           },
           "note": "A scan or an empty-filter find is the signal. Both are legitimate in a one-off migration script, so what matters is whether this one sits on a request path.",
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "7.2, 7.x",
           "gr491_famille": "Backend",
           "source_note": "Adapted from the Green Codex rule ARCH-NOSQL-002 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -2170,7 +2170,7 @@
           "detector": "insecure_links",
           "detector_note": "scripts/detect-insecure-links.awk excludes what is not a real network request: XML/SVG namespaces (http://www.w3.org/, http://schema.org/) and localhost/127.0.0.1 (local development).",
           "recommendation": "Use https:// everywhere, including for third-party resources and outbound links.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "3.3, 8.x",
           "gr491_famille": "Hébergement",
           "tags": [
             "https",
@@ -2213,7 +2213,7 @@
             "sed[[:space:]].*TLSv1\\.2[[:space:]]+TLSv1\\.3"
           ],
           "recommendation": "Configure a minimum of TLS 1.2, ideally 1.3, on the server or in outbound connection options.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "3.3, 8.x",
           "gr491_famille": "Hébergement",
           "source_note": "Overlaps YellowLabTools (policies.js: oldTlsProtocol, not reused as such because YLT measures it at runtime; here it is detected statically on the protocols explicitly configured in the code).",
           "tags": [
@@ -2231,7 +2231,7 @@
           "detector": "broken_links",
           "detector_note": "scripts/detect-broken-links.awk only checks local and relative paths resolvable on disk. External URLs (http/https) are not checked: a genuinely dead external link can only be found by requesting it, which is out of reach for a static audit with no network (as with YellowLabTools' notFound, measured at runtime).",
           "recommendation": "Fix the path, or remove the reference when the file is gone.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "2.6, 8.x",
           "gr491_famille": "Hébergement",
           "tags": [
             "links",
@@ -2272,7 +2272,7 @@
           ],
           "recommendation": "Pin the base image to a version rather than latest, start from a slim or distroless base where the runtime allows, use a multi-stage build so the toolchain never reaches the final image, and clean the package cache in the same layer that fills it.",
           "note": "A full base image is a legitimate choice for a build stage, so a Dockerfile that names a builder stage, or that already uses a slim or distroless base, stays silent. The patterns target the final image, where the weight is paid on every pull.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "3.1, 8.x",
           "gr491_famille": "Hébergement",
           "three_u": [
             "used"
@@ -2330,7 +2330,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Monitor table, object and backup growth, set an alert threshold, and decide the archival policy before introducing a high-volume data source rather than after.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "7.2, 8.x",
           "gr491_famille": "Hébergement",
           "three_u": [
             "used"
@@ -2382,7 +2382,7 @@
           ],
           "recommendation": "Compress large or repetitive payloads once you have benchmarked the codec against your own data, weighing CPU and latency against storage and network. Do not assume one codec always wins.",
           "note": "Writing a text payload with no compression mentioned anywhere in the file is the candidate. On a small file compression costs more than it saves, so the size is what settles it. Reading a JSON or CSV file is not writing one (a single-argument open(), mode \"r\", readFile, file_get_contents, File.read…), and a payload written into a deflated archive (zipfile, zlib, lzma, bz2) is already compressed.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "2.6, 8.x",
           "gr491_famille": "Hébergement",
           "source_note": "Adapted from the Green Codex rule DB-EFF-008 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -2453,7 +2453,7 @@
           "impact": "High",
           "patterns": [],
           "recommendation": "Before every AI integration, ask whether the need is real and whether conventional deterministic processing could cover it. Document that decision.",
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "3.1, 9.7, 9.x",
           "gr491_famille": "Back-end",
           "tags": [
             "ai",
@@ -2486,7 +2486,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Track tokens consumed, number of calls and cache hit rate per use case; set budgets and alerts.",
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.7, 9.x",
           "gr491_famille": "Back-end",
           "tags": [
             "ai",
@@ -2504,7 +2504,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Regularly compare the solution in place against less demanding alternatives (cache, smaller model, deferred processing), and be transparent about which models you use.",
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.7, 9.x",
           "gr491_famille": "Back-end",
           "tags": [
             "ai",
@@ -2519,7 +2519,7 @@
           "impact": "High",
           "patterns": [],
           "recommendation": "Compare candidates on resources per successful task on a representative test set, retries, retrieval, tool calls and human rework included. Fewer parameters or fewer tokens alone prove nothing.",
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.7, 9.x",
           "gr491_famille": "Backend",
           "three_u": [
             "useful"
@@ -2597,7 +2597,7 @@
             "good": "client.messages.create(model=M, messages=msgs, max_tokens=512)"
           },
           "note": "A model call with no token ceiling anywhere in the file is the candidate. A file that sets one somewhere stays silent, so where several calls coexist, check that each one is capped.",
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.7, 9.x",
           "gr491_famille": "Backend",
           "three_u": [
             "useful"
@@ -2617,7 +2617,7 @@
           "patterns": [],
           "recommendation": "When a request names a model, a model size or an AI approach, check three things before implementing. Does the task need a model at all, or would a rule, a lookup or a regex do it? Is this the smallest model that meets the quality bar, tested against a real sample rather than assumed? Is the requested approach the one that fits, or the one that came to mind first? Say what you would do differently in one or two sentences, give the reason, and then build what the user decides. A user who has heard the argument and still wants the large model is making a decision, not a mistake.",
           "note": "No pattern: this is about the conversation that precedes the code. It is also the rule that most often conflicts with a direct instruction, so the order matters: raise it once, accept the answer, deliver.",
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "3.1, 9.7, 9.x",
           "gr491_famille": "Backend",
           "three_u": [
             "useful"
@@ -2641,7 +2641,7 @@
           },
           "recommendation": "State the direction and refuse the ratio. Fewer tokens processed means less computation, and less computation means less energy and water. Exact ratios depend on model, hardware, batching, and datacenter location; measure your setup before claiming figures.",
           "note": "No pattern: whether a team has connected its token counts to physical resources is a property of its documentation and its measurements, not of a line of code. This is a review question.",
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.7, 9.x",
           "gr491_famille": "Backend",
           "tags": [
             "ai",
@@ -2665,7 +2665,7 @@
             "good": "import torch\n# See IA_MEASUREMENTS.md for token count, CPU/GPU time, electricity and water usage"
           },
           "recommendation": "For every AI implementation, measure and document: (1) tokens processed, (2) CPU/GPU time, (3) electricity consumption (via nvidia-smi, intel_gpu_top, or cloud tools), and (4) water usage if datacenter data is available. Store results in IA_MEASUREMENTS.md.",
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.7, 9.x",
           "gr491_famille": "Backend",
           "tags": [
             "ai",
@@ -2694,7 +2694,7 @@
             "good": "import torch\n# Budgets: < 10L water/day, < 1kWh/day using CodeCarbon"
           },
           "recommendation": "Instrument the run with a measurement library (CodeCarbon, Zeus, carbontracker, or pynvml directly), record the hardware, the duration and the region, and set a budget the job refuses to exceed. Estimate only what you cannot measure, and say which is which.",
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.2, 9.7, 9.x",
           "gr491_famille": "Backend",
           "tags": [
             "ai",
@@ -2813,7 +2813,7 @@
             "bad": "response = client.generate(prompt)",
             "good": "for chunk in client.generate(prompt, stream=True): process(chunk)"
           },
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "9.7, 9.x",
           "gr491_famille": "Backend",
           "tags": [
             "ai",
@@ -2974,7 +2974,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Benchmark against non-LLM on: (1) accuracy, (2) latency, (3) CPU/GPU consumption. Document results.",
-          "rgesn_ref": "9.x",
+          "rgesn_ref": "3.1, 9.7, 9.x",
           "gr491_famille": "Backend",
           "tags": [
             "ai",
@@ -2990,7 +2990,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Configure max_memory or max_ram to prevent swapping (e.g., max_memory=8GiB in vLLM).",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "9.7, 8.x",
           "gr491_famille": "Hébergement",
           "tags": [
             "ai",
@@ -3006,7 +3006,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Stop tasks if GPU temperature exceeds 80C. Monitor with nvidia-smi -q -d TEMPERATURE.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "9.7, 8.x",
           "gr491_famille": "Hébergement",
           "tags": [
             "gpu",
@@ -3022,7 +3022,7 @@
           "impact": "High",
           "patterns": [],
           "recommendation": "Set swappiness=10 and monitor swap usage with free -h.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "9.7, 8.x",
           "gr491_famille": "Hébergement",
           "tags": [
             "memory",
@@ -3152,7 +3152,7 @@
             "yml"
           ],
           "recommendation": "Measure utilisation and latency on the actual workload before choosing the class. Inference-oriented parts (L4, L40S, T4, Inferentia) often serve the same traffic for less power; training-class parts earn their cost when the job actually saturates them.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "9.7, 8.x",
           "gr491_famille": "Hébergement",
           "tags": [
             "gpu",
@@ -3183,7 +3183,7 @@
           "impact": "High",
           "patterns": [],
           "recommendation": "Record utilisation, memory headroom and queue depth over a representative period, then resize. Scale to zero where the traffic allows it, and prefer several small instances to one idle large one when the workload divides.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "3.2, 8.x",
           "gr491_famille": "Hébergement",
           "tags": [
             "gpu",
@@ -3221,7 +3221,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "For models < 1B parameters, prefer CPU inference using GGML or ONNX Runtime. CPU reduces power for small workloads.",
-          "rgesn_ref": "8.x",
+          "rgesn_ref": "9.7, 8.x",
           "gr491_famille": "Hébergement",
           "tags": [
             "cpu",

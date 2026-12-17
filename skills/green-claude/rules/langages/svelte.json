@@ -33,7 +33,7 @@
           ],
           "recommendation": "Use the $store auto-subscription, or keep the returned function and call it in onDestroy.",
           "note": "One onDestroy or unsubscribe anywhere in the file silences the rule. Where several manual subscriptions coexist, check that each is torn down.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Front-end",
           "source_note": "Adapted from the Green Codex rule LANG-SVELTE-003 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -51,7 +51,7 @@
             "^[[:space:]]*\\$:[[:space:]]*[a-zA-Z_]+[[:space:]]*=[^=]"
           ],
           "recommendation": "Keep the statement to the data it needs, and split a wide one into several narrow ones so each re-runs only for its own inputs.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Front-end",
           "source_note": "Adapted from the Green Codex rule LANG-SVELTE-001 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [

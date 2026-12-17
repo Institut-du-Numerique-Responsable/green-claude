@@ -14,7 +14,7 @@ Transcription en Markdown des 78 critères du RGESN version 2024 (Arcep, Arcom, 
 |---|---|---|
 | [1.1](#11) | Le service numérique a-t-il été évalué favorablement en termes d’utilité en tenant compte de ses impacts environnementaux ? | `ECO-SPEC-05` |
 | [1.2](#12) | Le service numérique a-t-il défini ses cibles utilisatrices, les besoins métiers et les attentes réelles des utilisateurs-cibles ? | `ECO-STRAT-10` |
-| [1.3](#13) | Le service numérique a-t-il au moins un référent identifié en écoconception numérique ? | `ECO-STRAT-04` |
+| [1.3](#13) | Le service numérique a-t-il au moins un référent identifié en écoconception numérique ? | `ECO-STRAT-04`, `ECO-STRAT-05` |
 | [1.4](#14) | Le service numérique réalise-t-il régulièrement des revues pour s’assurer du respect de sa démarche d’écoconception ? | `ECO-STRAT-01`, `ECO-STRAT-08`, `ECO-STRAT-09` |
 | [1.5](#15) | Le service numérique s’est-il fixé des objectifs en matière de réduction ou de limitation de ses propres impacts environnementaux ? | `ECO-STRAT-01`, `ECO-STRAT-08`, `ECO-STRAT-09` |
 | [1.6](#16) | Le service numérique collecte-t-il la donnée de façon responsable et raisonnée ? | `ECO-STRAT-02` |
@@ -27,23 +27,23 @@ Transcription en Markdown des 78 critères du RGESN version 2024 (Arcep, Arcom, 
 | [2.3](#23) | Le service numérique est-il utilisable via une connexion bas débit ou hors connexion ? | `ECO-SPEC-03` |
 | [2.4](#24) | Le service numérique est-il utilisable sur d’anciennes versions de système d’exploitation et de navigateurs web ? | `ECO-SPEC-02` |
 | [2.5](#25) | Le service numérique s’adapte-t-il à différents types de terminaux d’affichage ? | `ECO-SPEC-06` |
-| [2.6](#26) | Le service numérique a-t-il été conçu avec une revue de conception et une revue de code comprenant parmi ses objectifs la réduction des impacts environnementaux de chaque fonctionnalité ? | `ECO-SPEC-01` |
+| [2.6](#26) | Le service numérique a-t-il été conçu avec une revue de conception et une revue de code comprenant parmi ses objectifs la réduction des impacts environnementaux de chaque fonctionnalité ? | `ECO-SPEC-01`, `ECO-ARCH-05`, `ECO-ARCH-12`, `ECO-FRONT-06`, `ECO-FRONT-07`, `ECO-FRONT-08`, `ECO-FRONT-09`, `ECO-FRONT-10`, `ECO-BACK-01`, `ECO-BACK-02`, `ECO-BACK-03`, `ECO-BACK-05`, `ECO-BACK-06`, `ECO-BACK-07`, `ECO-BACK-08`, `ECO-BACK-10`, `ECO-HEB-06`, `ECO-HEB-11` |
 | [2.7](#27) | Le service numérique a-t-il prévu une stratégie de maintenance et de décommissionnement ? | `ECO-STRAT-07` |
 | [2.8](#28) | Le service numérique impose-t-il à ses fournisseurs de garantir une démarche de réduction de leurs impacts environnementaux ? | `ECO-SPEC-07` |
 | [2.9](#29) | Le service numérique a-t-il pris en compte les impacts environnementaux des composants d’interface prêts à l’emploi utilisés ? | `ECO-SPEC-05` |
 | [2.10](#210) | Le service numérique a-t-il pris en compte les impacts environnementaux des services tiers utilisés lors de leur sélection ? | `ECO-SPEC-04` |
-| [3.1](#31) | Le service numérique repose-t-il sur une architecture, des ressources ou des composants conçus pour réduire leurs propres impacts environnementaux ? | `ECO-ARCH-01`, `ECO-ARCH-07`, `ECO-ARCH-09`, `ECO-BACK-12` |
-| [3.2](#32) | Le service numérique fonctionne-t-il sur une architecture pouvant adapter la quantité de ressources utilisées à la consommation du service ? | `ECO-ARCH-02`, `ECO-ARCH-08`, `ECO-ARCH-11` |
-| [3.3](#33) | Le service numérique est-il en mesure de supporter l’évolution technique des protocoles ? | `ECO-ARCH-13` |
+| [3.1](#31) | Le service numérique repose-t-il sur une architecture, des ressources ou des composants conçus pour réduire leurs propres impacts environnementaux ? | `ECO-ARCH-01`, `ECO-ARCH-07`, `ECO-ARCH-09`, `ECO-BACK-12`, `ECO-HEB-07`, `ECO-ALGO-01`, `ECO-ALGO-08`, `ECO-ALGO-21` |
+| [3.2](#32) | Le service numérique fonctionne-t-il sur une architecture pouvant adapter la quantité de ressources utilisées à la consommation du service ? | `ECO-ARCH-02`, `ECO-ARCH-08`, `ECO-ARCH-11`, `ECO-HOST-02` |
+| [3.3](#33) | Le service numérique est-il en mesure de supporter l’évolution technique des protocoles ? | `ECO-ARCH-13`, `ECO-HEB-04`, `ECO-HEB-05` |
 | [3.4](#34) | Le service numérique garantit-il la mise à disposition de mises à jour correctives pendant toute la durée de vie prévue des équipements et des logiciels liés au service ? | `ECO-ARCH-03` |
 | [3.5](#35) | Le service numérique propose-t-il d’installer des mises à jour correctives indépendamment des mises à jour évolutives de façon transparente ? | `ECO-ARCH-03` |
 | [3.6](#36) | Le service numérique propose-t-il les mises à jour incrémentielles, afin de ne pas remplacer tout le code à chaque mise à jour ? | `ECO-ARCH-03` |
 | [3.7](#37) | Le service numérique optimise-t-il la sollicitation des environnements de développement, de préproduction ou de test en fonction de ses besoins ? | `ECO-ARCH-04`, `ECO-ARCH-06` |
-| [4.1](#41) | Le service numérique comporte-t-il uniquement des animations, vidéos et sons dont la lecture automatique est désactivée ? | `ECO-UX-01` |
+| [4.1](#41) | Le service numérique comporte-t-il uniquement des animations, vidéos et sons dont la lecture automatique est désactivée ? | `ECO-UX-01`, `ECO-UX-07` |
 | [4.2](#42) | Le service numérique affiche-t-il uniquement des contenus sans défilement infini ? | `ECO-UX-02` |
 | [4.3](#43) | Le service numérique optimise-t-il le parcours de navigation pour chaque fonctionnalité principale ? | `ECO-UX-09`, `ECO-UX-10` |
 | [4.4](#44) | Le service numérique permet-il à l’utilisateur de décider de l’activation d’un service tiers ? | `ECO-UX-04` |
-| [4.5](#45) | Le service numérique utilise-t-il majoritairement des composants fonctionnels natifs du système d’exploitation, du navigateur ou du langage utilisé ? | `ECO-UX-03` |
+| [4.5](#45) | Le service numérique utilise-t-il majoritairement des composants fonctionnels natifs du système d’exploitation, du navigateur ou du langage utilisé ? | `ECO-UX-03`, `ECO-UX-08` |
 | [4.6](#46) | Le service numérique utilise-t-il uniquement du contenu vidéo, audio et animé porteur d’informations ? | `ECO-UX-06` |
 | [4.7](#47) | Le service numérique opte-t-il pour les choix les plus sobres entre le texte, l’image, l’audio ou la vidéo, selon les besoins utilisateurs ? | `ECO-UX-06` |
 | [4.8](#48) | Le service numérique limite-t-il le nombre des polices de caractères téléchargées ? | `ECO-UX-05` |
@@ -62,15 +62,15 @@ Transcription en Markdown des 78 critères du RGESN version 2024 (Arcep, Arcom, 
 | [5.6](#56) | Le service numérique propose-t-il des contenus audios dont le mode de compression est adapté au contenu et au contexte d’écoute ? | `ECO-CONT-02` |
 | [5.7](#57) | Le service numérique utilise-t-il un format de fichier adapté au contenu et au contexte d’utilisation pour chaque document ? | `ECO-CONT-06` |
 | [5.8](#58) | Le service numérique a-t-il une stratégie d’archivage et de suppression, automatique ou manuelle, des contenus obsolètes ou périmés ? | `ECO-CONT-04` |
-| [6.1](#61) | Le service numérique s’astreint-il à un poids maximum et une limite de requête par écran ? | `ECO-FRONT-15` |
+| [6.1](#61) | Le service numérique s’astreint-il à un poids maximum et une limite de requête par écran ? | `ECO-FRONT-15`, `ECO-BACK-09` |
 | [6.2](#62) | Le service numérique utilise-t-il des mécanismes de mise en cache pour la totalité des contenus transférés dont il a le contrôle ? | `ECO-HEB-03` |
 | [6.3](#63) | Le service numérique a-t-il mis en place des techniques de compression pour les ressources transférées dont il a le contrôle ? | `ECO-FRONT-03`, `ECO-HEB-02` |
 | [6.4](#64) | Le service numérique affiche-t-il majoritairement des images dont les dimensions d’origine correspondent aux dimensions du contexte d’affichage ? | `ECO-CONT-01` |
-| [6.5](#65) | Le service numérique évite-t-il de déclencher le chargement de ressources et de contenus inutilisés pour chaque fonctionnalité ? | `ECO-FRONT-02`, `ECO-FRONT-13` |
+| [6.5](#65) | Le service numérique évite-t-il de déclencher le chargement de ressources et de contenus inutilisés pour chaque fonctionnalité ? | `ECO-FRONT-01`, `ECO-FRONT-02`, `ECO-FRONT-04`, `ECO-FRONT-05`, `ECO-FRONT-11`, `ECO-FRONT-12`, `ECO-FRONT-13`, `ECO-FRONT-14` |
 | [6.6](#66) | Le service numérique restreint-il l’usage des capteurs des terminaux utilisateurs au besoin du service ? | `ECO-FRONT-16` |
 | [6.7](#67) | Le service numérique héberge-t-il toutes les ressources statiques transférées dont il est l’émetteur sur un même domaine ? | `ECO-FRONT-17` |
-| [7.1](#71) | Le service numérique a-t-il recours à un système de cache serveur pour les données les plus utilisées ? | `ECO-BACK-04` |
-| [7.2](#72) | Le service numérique met-il en place des durées de conservation sur les données et documents en vue de leur suppression ou archivage passé ce délai ? | `ECO-HEB-12` |
+| [7.1](#71) | Le service numérique a-t-il recours à un système de cache serveur pour les données les plus utilisées ? | `ECO-ARCH-10`, `ECO-BACK-04` |
+| [7.2](#72) | Le service numérique met-il en place des durées de conservation sur les données et documents en vue de leur suppression ou archivage passé ce délai ? | `ECO-BACK-11`, `ECO-HEB-10`, `ECO-HEB-12` |
 | [7.3](#73) | Le service numérique informe-t-il l’utilisateur d’un traitement en cours en arrière-plan ? | `ECO-BACK-14` |
 | [7.4](#74) | Le service numérique s’appuie-t-il sur un mécanisme de consensus qui minimise sa consommation de ressources ? | `ECO-BACK-15` |
 | [8.1](#81) | Le service numérique utilise-t-il un hébergement ayant une démarche de réduction de son empreinte environnementale ? | `ECO-HEB-01` |
@@ -84,12 +84,12 @@ Transcription en Markdown des 78 critères du RGESN version 2024 (Arcep, Arcom, 
 | [8.9](#89) | Le service numérique duplique-t-il les données uniquement lorsque cela est nécessaire ? | `ECO-BACK-13` |
 | [8.10](#810) | Le service numérique tient-il compte des contraintes externes pour minimiser l’impact environnemental des calculs et transferts de données asynchrones ? | `ECO-HEB-08` |
 | [9.1](#91) | Le service numérique a-t-il interrogé la nécessité d’une phase d’entraînement pour éviter un usage non justifié et déraisonné ? | `ECO-ALGO-19`, `ECO-ALGO-20`, `ECO-ALGO-25`, `ECO-ALGO-27` |
-| [9.2](#92) | Le service numérique utilise-t-il une phase d’apprentissage avec un niveau de complexité minimisé et proportionné à l’usage effectif du service ? | `ECO-ALGO-02` |
+| [9.2](#92) | Le service numérique utilise-t-il une phase d’apprentissage avec un niveau de complexité minimisé et proportionné à l’usage effectif du service ? | `ECO-ALGO-02`, `ECO-ALGO-11` |
 | [9.3](#93) | Le service numérique a-t-il mis en place des mécanismes visant à limiter la quantité d’entraînement nécessaire à son fonctionnement ? | `ECO-ALGO-25`, `ECO-ALGO-27` |
 | [9.4](#94) | Le service numérique limite-il la quantité de données utilisées pour la phase d’apprentissage au strict nécessaire ? | `ECO-ALGO-06`, `ECO-ALGO-26` |
 | [9.5](#95) | Le service numérique optimise-t-il l’occurrence de mise à jour et de réentraînement des modèles en fonction de ses besoins et des cibles utilisatrices ? | `ECO-ALGO-28` |
 | [9.6](#96) | Le service numérique utilise-t-il des techniques de compression pour les modèles utilisés lors de la phase d’entraînement ? | `ECO-ALGO-12`, `ECO-ALGO-17` |
-| [9.7](#97) | Le service numérique utilise-t-il une stratégie d’inférence optimisée en termes de consommation de ressources et des cibles utilisatrices ? | `ECO-ALGO-13`, `ECO-ALGO-15`, `ECO-ALGO-16`, `ECO-ALGO-18` |
+| [9.7](#97) | Le service numérique utilise-t-il une stratégie d’inférence optimisée en termes de consommation de ressources et des cibles utilisatrices ? | `ECO-ALGO-01`, `ECO-ALGO-03`, `ECO-ALGO-04`, `ECO-ALGO-05`, `ECO-ALGO-07`, `ECO-ALGO-08`, `ECO-ALGO-09`, `ECO-ALGO-10`, `ECO-ALGO-11`, `ECO-ALGO-13`, `ECO-ALGO-14`, `ECO-ALGO-15`, `ECO-ALGO-16`, `ECO-ALGO-18`, `ECO-ALGO-21`, `ECO-ALGO-22`, `ECO-ALGO-23`, `ECO-ALGO-24`, `ECO-HOST-01`, `ECO-HOST-04` |
 <!-- crosswalk:end -->
 
 ## 1. Stratégie

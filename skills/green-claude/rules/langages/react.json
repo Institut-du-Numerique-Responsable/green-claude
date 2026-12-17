@@ -35,7 +35,7 @@
             "good": "useEffect(() => { const c = new AbortController(); fetchData(c.signal); return () => c.abort() }, [id])"
           },
           "note": "An effect written across several lines is not seen by a line-based pattern; this catches the single-line form, which is the common one.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Front-end",
           "tags": [
             "react",
@@ -61,7 +61,7 @@
             "from[[:space:]]*['\"]vue"
           ],
           "recommendation": "Virtualise the list, or paginate it. Give the items stable keys so React can reuse nodes instead of rebuilding them.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "6.5, 6.x",
           "gr491_famille": "Front-end",
           "source_note": "Adapted from the Green Codex rule LANG-REACT-002 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [
@@ -87,7 +87,7 @@
             "from[[:space:]]*['\"]vue"
           ],
           "recommendation": "Hoist the value out of the component, or wrap it in useMemo or useCallback when profiling shows the child actually re-renders.",
-          "rgesn_ref": "6.x",
+          "rgesn_ref": "2.6, 6.x",
           "gr491_famille": "Front-end",
           "source_note": "Adapted from the Green Codex rule LANG-REACT-001 (Institut du Numerique Responsable), whose rule content is published under CC BY 4.0. Reworded for this format; the patterns are specific to this audit.",
           "tags": [

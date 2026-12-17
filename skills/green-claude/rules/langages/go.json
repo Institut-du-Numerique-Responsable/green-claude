@@ -63,7 +63,7 @@
           ],
           "recommendation": "Drive the work from an event: a channel, a ticker you can stop, a webhook, a queue. Where polling is unavoidable, widen the interval and document the stop condition.",
           "note": "time.Sleep is legitimate for backoff between retries. A file that already uses a ticker, a select or a timeout context stays silent.",
-          "rgesn_ref": "7.x",
+          "rgesn_ref": "2.6, 7.x",
           "gr491_famille": "Backend",
           "tags": [
             "go",
