@@ -213,7 +213,8 @@ Green Claude checks code against the RGESN and the GR491. These files give you t
 | `rgaa-5.md` | 126 accessibility criteria of the RGAA 5. Beta: RGAA 4.1.2 stays in force |
 | `ria31.md` | INR framework for ethical and responsible AI, 41 questions with expected proof |
 | `chartes-inr.md` | Commitments of the INR charters, Numérique Responsable and IA Responsable |
-| `opquast-ecoconception.md` | 35 Opquast rules tagged eco-design |
+| `opquast-ecoconception.md` | 35 Opquast rules tagged eco-design (version 5) |
+| `opquast-checklists.md` | Opquast Green IT, Webperf (2012) and mobile web (2015): equipment, print, email, governance. Read its list of outdated rules first |
 | `rgesn-2022.md` | From the 79 criteria of 2022 (NumEcoDiag sheet) to the 78 of 2024 |
 
 No script checks these frameworks. Cite the framework and the criterion number, ask for the proof you cannot see in the code, and never state that a project complies with them.

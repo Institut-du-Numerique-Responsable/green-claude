@@ -8,7 +8,7 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Ajouté
 
-- Cinq références que Claude lit à la demande : RGAA 5 (126 critères, version bêta de la DINUM, régénérée par `scripts/rgaa-reference.py`), RIA31 de l'INR, chartes Numérique Responsable et IA Responsable, 35 règles Opquast d'écoconception, et passage du RGESN 2022 (feuille NumEcoDiag) au RGESN 2024. Aucun script ne vérifie ces référentiels.
+- Six références que Claude lit à la demande : RGAA 5 (126 critères, version bêta de la DINUM, régénérée par `scripts/rgaa-reference.py`), RIA31 de l'INR, chartes Numérique Responsable et IA Responsable, 35 règles Opquast d'écoconception, checklists Opquast Green IT, Webperf et Web mobile (139 règles), et passage du RGESN 2022 (feuille NumEcoDiag) au RGESN 2024. Aucun script ne vérifie ces référentiels.
 - Le certificat cite ces démarches dans « Démarches voisines, non évaluées ici ». Le taux porte toujours sur les 78 critères du RGESN 2024.
 
 ### Corrigé
