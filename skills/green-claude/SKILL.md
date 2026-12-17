@@ -10,7 +10,7 @@ description: |
   "vérifie la sobriété de ce code", "écoconception"), or via /green-claude to
   walk through the rule checklist.
 author: Institut du Numérique Responsable
-version: 1.8.0
+version: 1.9.0
 license: CC-BY-4.0 (content); Apache-2.0 (scripts); see LICENSE
 user-invocable: true
 ---
@@ -203,6 +203,21 @@ The rate is conformes / (conformes + non conformes + non évalués), unweighted,
 The feature is in testing: its rules, statuts and threshold may change. When you hand over the document, tell the user it evaluates eco-design maturity and counts as neither an audit nor an RGESN certificate.
 
 Hand the user the certificate path and the verdict exactly as printed. Do not round up the rate, soften a non-conformity or call the document an audit or an RGESN certificate: it is a tooled evaluation of eco-design maturity, reproducible on the cited commit.
+
+## Related frameworks (on request only)
+
+Green Claude checks code against the RGESN and the GR491. These files give you the neighbouring frameworks to advise from. Read one when the user names the framework or when the decision falls in its scope, and only the section you need:
+
+| File in `references/` | Content |
+|---|---|
+| `rgaa-5.md` | 126 accessibility criteria of the RGAA 5. Beta: RGAA 4.1.2 stays in force |
+| `ria31.md` | INR framework for ethical and responsible AI, 41 questions with expected proof |
+| `chartes-inr.md` | Commitments of the INR charters, Numérique Responsable and IA Responsable |
+| `opquast-ecoconception.md` | 35 Opquast rules tagged eco-design (version 5) |
+| `opquast-checklists.md` | Opquast Green IT, Webperf (2012) and mobile web (2015): equipment, print, email, governance. Read its list of outdated rules first |
+| `rgesn-2022.md` | From the 79 criteria of 2022 (NumEcoDiag sheet) to the 78 of 2024 |
+
+No script checks these frameworks. Cite the framework and the criterion number, ask for the proof you cannot see in the code, and never state that a project complies with them.
 
 <!-- /full:scripts -->
 

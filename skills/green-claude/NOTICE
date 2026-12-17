@@ -20,6 +20,14 @@ references/rgesn-2024.md transcribes the 78 criteria of the RGESN 2024
 (Arcep and Arcom, with ADEME, DINUM, CNIL and Inria, May 2024) under
 CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); that file keeps
 the RGESN license, the rest of the project does not take it on.
+references/ria31.md adapts the INR/ISIT RIA31 framework and
+references/opquast-ecoconception.md selects 35 Opquast rules (copyright Opquast); both
+files stay under CC BY-SA 4.0. references/opquast-checklists.md reproduces the
+Opquast Green IT, Webperf and mobile checklists under CC BY-SA 2.0 France.
+references/rgaa-5.md lists the criteria titles of
+the RGAA 5 beta (DINUM) under the Licence Ouverte 2.0 (etalab-2.0).
+references/chartes-inr.md summarizes the two INR charters (CC BY 4.0).
+Each file records its source and modifications.
 References to RGESN, GR491, Green Software Foundation, W3C and YellowLabTools
 do not relicense those sources or imply their endorsement.
 Graphify (MIT) and stop-slop (MIT) are independent tools cited as examples.

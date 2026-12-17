@@ -238,6 +238,8 @@ A declaration never overrides a defect the audit found: the criterion stays non 
 
 **What the certificate is.** A tooled evaluation of eco-design maturity, reproducible on the cited commit. It counts as neither an audit, an RGESN certificate nor a label, and it binds neither INR nor the authors of the reference frameworks.
 
+**Neighbouring frameworks.** On request, Claude can also draw on the [RGAA 5](skills/green-claude/references/rgaa-5.md) (beta; RGAA 4.1.2 stays in force), the INR's [RIA31](skills/green-claude/references/ria31.md), the [INR charters on digital responsibility and AI](skills/green-claude/references/chartes-inr.md) [35 Opquast rules](skills/green-claude/references/opquast-ecoconception.md) and the [Opquast Green IT, Webperf and mobile checklists](skills/green-claude/references/opquast-checklists.md). If you hold a NumEcoDiag diagnosis, the [RGESN 2022 to 2024 table](skills/green-claude/references/rgesn-2022.md) helps you carry it over. Green Claude does not check these frameworks: the certificate cites them without assessing them.
+
 **When to run it.** On demand, at the end of a development. No hook, pre-commit or CI job runs `eco-conformite.sh`. The repository's CI runs only `test-eco-conformite.sh`, the script's own tests.
 
 ## Responsible-use practices for Claude Code
