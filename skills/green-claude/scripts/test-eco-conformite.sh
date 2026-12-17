@@ -378,8 +378,8 @@ test_e2e_au_dessus() {
     grep -qF '| Taux de conformité au regard de Green Claude | 100 % |' "$c" || fail "libellé du taux"
     grep -qF 'RGESN 2024' "$c" || fail "RGESN 2024 absent"
     grep -qF "$sha" "$c" || fail "SHA court absent"
-    grep -qF "> **Rappel : ce document n'est ni un audit, ni un certificat RGESN." "$c" || fail "rappel absent en tête"
-    grep -qF 'ni un audit, ni un certificat RGESN, ni un label' "$c" || fail "nature absente"
+    grep -qF "Ce document ne vaut ni audit ni certificat RGESN" "$c" || fail "rappel absent en tête"
+    grep -qF 'Elle ne vaut ni audit, ni certificat RGESN, ni label' "$c" || fail "nature absente"
     ! grep -qF 'modifications non commitées' "$c" || fail "dépôt propre signalé sale"
     grep -qxF 'Taux de conformité au regard de Green Claude (évaluation de maturité, ni audit ni certificat RGESN) : 100 % (seuil 60 %) : conforme. Certificat : CERTIFICAT-ECOCONCEPTION.md' \
         "$TMP/e2e.err" || fail "ligne stderr : $(cat "$TMP/e2e.err")"

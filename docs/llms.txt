@@ -10,7 +10,7 @@ Les résultats du script sont des candidats à vérifier en contexte, pas une ce
 - [English README](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.md): installation and usage.
 - [Instructions du skill](https://raw.githubusercontent.com/Institut-du-Numerique-Responsable/green-claude/main/skills/green-claude/SKILL.md): modes, sélection des règles et interprétation des alertes.
 - [Options et configuration](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.fr.md#options-et-configuration): options de `eco-audit.sh` (`--compact`, `--rules`, codes de sortie) et variables `GREEN_CLAUDE_*`.
-- [Certificat de conformité](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.fr.md#certificat-de-conformit%C3%A9): `eco-conformite.sh`, évaluation de maturité en écoconception sur la grille des 78 critères du RGESN 2024, en cours d'évaluation ; ni audit, ni certificat RGESN.
+- [Certificat de conformité](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.fr.md#certificat-de-conformit%C3%A9): `eco-conformite.sh`, évaluation de maturité en écoconception sur la grille des 78 critères du RGESN 2024, en test ; elle ne vaut ni audit ni certificat RGESN.
 - [Mode économe](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.fr.md#mode-%C3%A9conome): valeurs `report`, `brief`, `audit`, `all` et exemples avant/après.
 - [Dernière version](https://github.com/Institut-du-Numerique-Responsable/green-claude/releases/latest): archives `green-claude-claude-ai.zip` (Claude.ai) et `green-claude-api.zip` (API Skills).
 
