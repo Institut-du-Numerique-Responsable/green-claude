@@ -44,6 +44,7 @@ def taux_brut($conformes; $evalues):
     | {id, titre: .title, gr491: .gr491_famille, sources,
        criteres: nums_rgesn,
        preuves: ($defauts | map({fichier, ligne})),
+       cible: $a_ext,
        nb_fichiers: (if $a_ext
                      then ($r.extensions | map($X.extensions[.] // 0) | add)
                      else $X.nb_fichiers end),
@@ -83,7 +84,7 @@ def taux_brut($conformes; $evalues):
          else "non_evalue" end),
        declaration: $dec,
        conflit: ($defaut and ($dec.statut == "conforme" or $dec.statut == "non_applicable")),
-       regles: ($liees | map({id, titre, gr491, statut, preuves, nb_fichiers}))}
+       regles: ($liees | map({id, titre, gr491, statut, preuves, nb_fichiers, cible}))}
   )) as $crit
 
 | def compter($statuts): [$crit[] | select(.statut as $s | $statuts | any(. == $s))] | length;

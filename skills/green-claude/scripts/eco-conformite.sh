@@ -178,7 +178,9 @@ while IFS= read -r -d '' f; do
 done < <(collect_files ${PERIMETRE[@]+"${PERIMETRE[@]}"})
 [ "${#FICHIERS[@]}" -gt 0 ] || erreur "aucun fichier auditable trouvé."
 
-# Audit par lots : l'échec d'un seul lot annule le certificat.
+# Audit par lots : l'échec d'un seul lot annule le certificat. Les exemptions
+# viennent des seuls fichiers .green-claude/ du dépôt, jamais de l'environnement.
+unset GREEN_CLAUDE_IGNORE GREEN_CLAUDE_DECISIONS GREEN_CLAUDE_SOURCE_FILE GREEN_CLAUDE_BASE_DIR
 printf '%s\0' "${FICHIERS[@]}" \
     | xargs -0 -n "$LOT" bash "$AUDIT_BIN" --findings > "$TRAVAIL/findings.tsv" \
     || erreur "un lot de l'audit a échoué ; Green Claude n'écrit aucun certificat."
@@ -226,9 +228,10 @@ if [ "$EN_GIT" -eq 1 ]; then
     [ -z "$origine" ] || DEPOT="$DEPOT ($origine)"
     COMMIT="$(git rev-parse HEAD 2>/dev/null || true)"
     # Sale : fichier suivi modifié, fichier audité non suivi, ou tout écart dans
-    # .green-claude/ (ignore, decisions.md, conformite.json changent le résultat).
+    # .green-claude/, y compris un fichier que Git ignore (ignore, decisions.md,
+    # conformite.json changent le résultat).
     if [ -n "$(git status --porcelain --untracked-files=no 2>/dev/null)" ] \
-       || [ -n "$(git status --porcelain --untracked-files=all -- .green-claude 2>/dev/null)" ] \
+       || [ -n "$(git status --porcelain --ignored --untracked-files=all -- .green-claude 2>/dev/null)" ] \
        || [ -n "$(printf '%s\0' "${FICHIERS[@]}" | xargs -0 git ls-files --others -- 2>/dev/null)" ]; then
         SALE="oui"
     fi

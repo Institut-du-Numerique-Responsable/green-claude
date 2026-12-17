@@ -186,7 +186,7 @@ test_regle_defaut_rend_critere_non_conforme() {
     local j; j="$(conf_eval "$CONF_R" "$CONF_C" "$CONF_X" "$DEFAUT_PY" '{}')"
     crit "$j" 1.1 | jq -e '.statut == "non_conforme" and .conflit == false
         and .regles == [{"id":"R-PY","titre":"Règle Python","gr491":"G1","statut":"non_conforme",
-                         "preuves":[{"fichier":"a.py","ligne":"3"}],"nb_fichiers":2}]' >/dev/null \
+                         "preuves":[{"fichier":"a.py","ligne":"3"}],"nb_fichiers":2,"cible":true}]' >/dev/null \
         || fail "1.1 non conforme : $(crit "$j" 1.1)"
     crit "$j" 1.10 | jq -e '.statut == "conforme_audit" and (.regles | map(.id)) == ["R-GEN"]
         and .regles[0].nb_fichiers == 3' >/dev/null \
@@ -374,7 +374,8 @@ test_e2e_au_dessus() {
     (cd "$d" && bash "$CONF") 2>"$TMP/e2e.err" || fail "sortie non nulle : $(cat "$TMP/e2e.err")"
     local c="$d/$CERT" sha; sha="$(git -C "$d" rev-parse --short HEAD)"
     grep -qF "Certificat de conformité à l'écoconception, délivré par Green Claude" "$c" || fail "titre absent"
-    grep -qF 'Verdict : conforme' "$c" || fail "verdict conforme absent"
+    grep -qF '**Verdict : conforme** au seuil de 60 %, au regard de Green Claude' "$c" || fail "verdict conforme absent"
+    grep -qF '| Taux de conformité au regard de Green Claude | 100 % |' "$c" || fail "libellé du taux"
     grep -qF 'RGESN 2024' "$c" || fail "RGESN 2024 absent"
     grep -qF "$sha" "$c" || fail "SHA court absent"
     grep -qF 'ni audit tiers, ni label, ni certification' "$c" || fail "nature absente"
@@ -570,6 +571,37 @@ test_aucun_fichier() {
     [ "$rc" = 2 ] || fail "aucun fichier auditable : sortie $rc au lieu de 2"
 }
 
+test_green_claude_ignore_par_git() {
+    local d="$TMP/gc-ignore-git"; mkdir -p "$d"
+    printf 'x = 1\n' > "$d/app.py"; echo '.green-claude/' > "$d/.gitignore"; mk_depot "$d"
+    mkdir -p "$d/.green-claude"; echo '{"seuil": 0, "criteres": {}}' > "$d/.green-claude/conformite.json"
+    local err; err="$(cd "$d" && bash "$CONF" 2>&1 >/dev/null)" || fail "sortie non nulle"
+    grep -qF 'modifications non commitées' "$d/$CERT" || fail "conformite.json ignoré par Git non signalé"
+    printf '%s' "$err" | grep -qF 'modifications non commitées' || fail "stderr sans avertissement : $err"
+}
+
+test_exemptions_env_ignorees() {
+    local d="$TMP/gc-env"; mkdir -p "$d"
+    echo 'SELECT * FROM t;' > "$d/query.sql"; mk_depot "$d"
+    echo 'ECO-BACK-01  query.sql  ACCEPTED  ailleurs' > "$TMP/decisions-env.md"
+    echo 'query\.sql' > "$TMP/ignore-env"
+    (cd "$d" && GREEN_CLAUDE_DECISIONS="$TMP/decisions-env.md" GREEN_CLAUDE_IGNORE="$TMP/ignore-env" \
+        bash "$CONF" 2>/dev/null) || fail "sortie non nulle"
+    grep -qF '`query.sql:1`' "$d/$CERT" || fail "exemption lue dans l'environnement"
+    ! grep -qF 'ailleurs' "$d/$CERT" || fail "décision de l'environnement dans le certificat"
+}
+
+test_preuve_sans_langage_cible() {
+    local d="$TMP/cible"; mkdir -p "$d"
+    printf 'x = 1\n' > "$d/app.py"; mk_depot "$d"
+    (cd "$d" && bash "$CONF" --sortie - 2>/dev/null) > "$TMP/cible.md" || fail "sortie non nulle"
+    grep -qF 'règle sans langage cible, appliquée aux 1 fichiers audités' "$TMP/cible.md" \
+        || fail "preuve des règles sans langage cible"
+    grep -qF "l'audit n'a trouvé aucun défaut dans les règles liées qu'il vérifie" "$TMP/cible.md" \
+        || fail "puce audit partiel"
+    grep -qF '(`conformite.json`, `decisions.md`, `ignore`)' "$TMP/cible.md" || fail "phrase de reproductibilité"
+}
+
 test_findings_defaut
 test_findings_decision
 test_findings_ignore
@@ -613,4 +645,7 @@ test_green_claude_non_suivi
 test_origine_locale_omise
 test_ancien_certificat_garde
 test_synthese_pris_en_compte
+test_green_claude_ignore_par_git
+test_exemptions_env_ignorees
+test_preuve_sans_langage_cible
 echo "OK: test-eco-conformite.sh"

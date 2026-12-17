@@ -50,7 +50,9 @@ def preuve_regle:
     (.preuves | map("`\(.fichier):\(.ligne)`" | cellule)) as $p
     | ($p[:10] | join(", "))
       + (if ($p | length) > 10 then " et \(($p | length) - 10) autre(s)" else "" end)
-  elif .statut == "conforme_audit" then "aucun motif de défaut détecté sur \(.nb_fichiers) fichier(s)"
+  elif .statut == "conforme_audit" then
+    if .cible then "aucun motif de défaut détecté sur \(.nb_fichiers) fichier(s)"
+    else "aucun motif de défaut détecté ; règle sans langage cible, appliquée aux \(.nb_fichiers) fichiers audités" end
   elif .statut == "exemptee" then "défauts exemptés, voir Exemptions"
   elif .statut == "sans_preuve" then "règle non détectable par l'audit"
   else "" end;
@@ -97,9 +99,9 @@ def critere_detail:
   "| Périmètre audité | \($perimetre | cellule) |",
   "| Fichiers audités | \($r.fichiers) |",
   "| Seuil | \($r.seuil) % |",
-  "| Taux de conformité | \($r.taux | pct) |",
+  "| Taux de conformité au regard de Green Claude | \($r.taux | pct) |",
   "",
-  "**Verdict : \($r.verdict | verdict_txt)** au seuil de \($r.seuil) %."
+  "**Verdict : \($r.verdict | verdict_txt)** au seuil de \($r.seuil) %, au regard de Green Claude (auto-évaluation outillée, voir Nature du certificat)."
   ]
 + (if $r.taux == null then
     ["", "Tous les critères sont non applicables. Green Claude n'a aucun critère à compter : il ne calcule pas de taux et rend un verdict non conforme."]
@@ -116,12 +118,12 @@ def critere_detail:
 + ["", "## Nature du certificat", "",
    "Nature : auto-évaluation outillée, reproductible sur le commit cité ; ni audit tiers, ni label, ni certification de l'INR ou des auteurs des référentiels.",
    "",
-   "Vous obtenez le même résultat en relançant `eco-conformite.sh` sur ce commit, avec la même version de Green Claude et le même fichier `.green-claude/conformite.json`. L'équipe répond de ses déclarations."]
+   "Vous obtenez le même résultat en relançant `eco-conformite.sh` sur ce commit, avec la même version de Green Claude et les mêmes fichiers `.green-claude/` (`conformite.json`, `decisions.md`, `ignore`). L'équipe répond de ses déclarations."]
 
 + ["", "## Méthode d'évaluation", "",
    "- Green Claude rattache chacune de ses règles d'écoconception à un ou plusieurs critères du RGESN 2024, puis lance son audit statique (`eco-audit.sh`) sur les fichiers du dépôt.",
    "- « Conforme (audit) » : l'audit n'a trouvé aucun motif de défaut connu dans les règles liées au critère. Ce statut ne prouve pas que l'équipe applique la bonne pratique.",
-   "- « Conforme (audit partiel) » : aucune règle liée n'est en défaut, mais une partie des règles du critère n'est pas vérifiable dans le code ; le certificat liste ces règles ; le critère compte comme conforme.",
+   "- « Conforme (audit partiel) » : l'audit n'a trouvé aucun défaut dans les règles liées qu'il vérifie. Les autres règles liées ne sont pas vérifiables dans le code, et le certificat les liste. Le critère compte comme conforme. Ce statut ne prouve pas que l'équipe applique la bonne pratique.",
    "- « Non conforme » : au moins une règle liée présente un défaut (`fichier:ligne`), ou l'équipe déclare le critère non conforme.",
    "- Green Claude range les constats d'efficacité du code sous le critère 2.6 (revue de conception et de code incluant la réduction des impacts) : le RGESN 2024 n'a pas de critère dédié à ces constats. Un seul de ces défauts rend le critère 2.6 non conforme.",
    "- « Non évalué » : aucune règle liée n'est vérifiable dans le code, ou aucune règle ne couvre le critère, et l'équipe ne l'a pas déclaré. Un critère non évalué compte comme non conforme.",
