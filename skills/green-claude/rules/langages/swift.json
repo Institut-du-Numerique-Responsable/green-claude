@@ -235,7 +235,7 @@
             "(Data|String)\\(contentsOf:[^)]*https?://"
           ],
           "recommendation": "Fetch with a shared URLSession (data(from:) or a download task for large files), which reuses connections, honours the HTTP cache and runs off the main thread.",
-          "rgesn_ref": "7.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "swift",
@@ -263,7 +263,7 @@
           ],
           "recommendation": "Share one session for the app or the service, configured once with its cache policy and timeouts.",
           "note": "A session held in a static let or a lazy var is exactly the recommendation, so the rule stays silent as soon as the file declares one.",
-          "rgesn_ref": "7.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Hébergement",
           "tags": [
             "swift",

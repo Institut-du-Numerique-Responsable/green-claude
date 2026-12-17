@@ -31,7 +31,7 @@
             "\\brealloc\\("
           ],
           "recommendation": "One identified free for every allocation, error paths included; reuse buffers inside loops instead of reallocating.",
-          "rgesn_ref": "9.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "c",
@@ -45,7 +45,7 @@
           "impact": "Low",
           "patterns": [],
           "recommendation": "Pass a pointer or an index; keep structures compact (types sized to the need, watch padding on massively instantiated structs).",
-          "rgesn_ref": "9.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "c",
@@ -71,7 +71,7 @@
             "bad": "for (i = 0; i < strlen(s); i++)",
             "good": "size_t n = strlen(s);\nfor (i = 0; i < n; i++)"
           },
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "c",
@@ -88,7 +88,7 @@
             "\\bstrcat\\("
           ],
           "recommendation": "Keep an end pointer or use memcpy with an offset; pick structures suited to the volume (hashing, binary search) rather than repeated linear scans.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "c",
@@ -114,7 +114,7 @@
             "\\bputchar\\("
           ],
           "recommendation": "Use buffered, block-based I/O (fread/fwrite, writev); always close and release resources.",
-          "rgesn_ref": "9.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "c",
@@ -136,7 +136,7 @@
             "bad": "while (!ready) { usleep(1000); }",
             "good": "pthread_cond_wait(&cond, &mutex);"
           },
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "c",

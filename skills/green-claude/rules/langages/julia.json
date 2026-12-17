@@ -34,7 +34,7 @@
           ],
           "recommendation": "Pass the value as an argument, or declare it const when it genuinely never changes. Check with @code_warntype before optimising anything else.",
           "note": "A top-level assignment is normal in a script and only costs inside a hot function. The pattern marks the place to run @code_warntype, not a defect.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "julia",
@@ -60,7 +60,7 @@
             "good": "r = Vector{Float64}(undef, length(xs))\n@inbounds for i in eachindex(xs); r[i] = f(xs[i]); end"
           },
           "note": "One sizehint! or one undef allocation anywhere in the file silences the rule. push! on a short, unknown-length collection is perfectly reasonable; the size is what settles it.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "julia",
@@ -78,7 +78,7 @@
             "Threads\\.@spawn"
           ],
           "recommendation": "Measure the sequential version first, then size the parallelism to the work per item and to what the machine can spare. Compile and warm up before comparing steady-state timings.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "julia",

@@ -35,7 +35,7 @@
             "good": "find . -type f -print0 | xargs -0 wc -l"
           },
           "note": "A substitution in the loop header is evaluated once and is fine; one in the body runs on every iteration. The pattern sees the line, not the position, so check which of the two you have.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "shell",
@@ -52,7 +52,7 @@
             "cat[[:space:]]+[^|]*\\|[[:space:]]*(grep|awk|sed|sort|wc|head|tail)"
           ],
           "recommendation": "Redirect instead: command < file, or pass the filename as an argument.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "shell",
@@ -71,7 +71,7 @@
             "grep[^|]*\\|[[:space:]]*(grep|cut|awk|sed)[^|]*\\|"
           ],
           "recommendation": "Collapse the chain into one awk or sed pass, as long as it stays readable. Readability wins over a saved fork.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "shell",

@@ -33,7 +33,7 @@
             "bad": "var users = db.Users.ToList().Where(u => u.Active);",
             "good": "var users = db.Users.Where(u => u.Active).Select(u => u.Id).Take(100).ToList();"
           },
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "csharp",
@@ -50,7 +50,7 @@
             "\\.Include\\("
           ],
           "recommendation": "AsNoTracking() as a matter of course on read-only queries, and a targeted Select(x => new Dto { ... }) rather than cascading Include.",
-          "rgesn_ref": "7.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "csharp",
@@ -67,7 +67,7 @@
             "\\.Count\\(\\)[[:space:]]*[><=]"
           ],
           "recommendation": "Any() for an existence test; avoid enumerating the same IEnumerable several times (materialise once when reused).",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "csharp",
@@ -94,7 +94,7 @@
             "bad": "var data = GetAsync().Result;",
             "good": "var data = await GetAsync();"
           },
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "csharp",
@@ -110,7 +110,7 @@
             "new[[:space:]]+HttpClient\\("
           ],
           "recommendation": "IHttpClientFactory (connections reused); enable response compression and cache headers (ResponseCache, ETag).",
-          "rgesn_ref": "7.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "csharp",
@@ -128,7 +128,7 @@
             "Task\\.Delay\\("
           ],
           "recommendation": "Event-driven triggering (message, webhook); failing that, widen the interval substantially.",
-          "rgesn_ref": "7.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "csharp",
@@ -150,7 +150,7 @@
             "static[[:space:]]+(readonly[[:space:]]+)?(Dictionary|ConcurrentDictionary)"
           ],
           "recommendation": "IMemoryCache with SizeLimit/AbsoluteExpiration, or a distributed cache with a TTL.",
-          "rgesn_ref": "7.3",
+          "rgesn_ref": "7.1",
           "gr491_famille": "Backend",
           "tags": [
             "csharp",
@@ -167,7 +167,7 @@
             "\\+=[[:space:]]*\""
           ],
           "recommendation": "StringBuilder for repeated concatenation; Span<T>/Memory<T> for heavy parsing; parameterised structured logging (_logger.LogDebug(\"x={X}\", x)).",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "csharp",

@@ -2471,7 +2471,7 @@
           "impact": "High",
           "patterns": [],
           "recommendation": "Pick the smallest model that does the job well for the task at hand, and adjust the reasoning effort level accordingly (for example /effort in Claude Code).",
-          "rgesn_ref": "9.2",
+          "rgesn_ref": "9.2, 9.7",
           "gr491_famille": "Back-end",
           "tags": [
             "ai",
@@ -2538,7 +2538,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Deduplicate and prune the dataset, keep the context to what the task needs, and cache stable prompts and outputs where privacy allows. Re-run the quality and privacy checks after any reduction, since removing data can remove signal.",
-          "rgesn_ref": "9.4",
+          "rgesn_ref": "9.4, 9.7",
           "gr491_famille": "Backend",
           "three_u": [
             "useful"
@@ -2740,7 +2740,7 @@
             "bad": "model = 'mistral-7b-instruct-v0.1'",
             "good": "model = 'mistral-7b-instruct-v0.1-int4'"
           },
-          "rgesn_ref": "9.6",
+          "rgesn_ref": "9.6, 9.7",
           "gr491_famille": "Backend",
           "tags": [
             "ai",
@@ -2907,7 +2907,7 @@
             "bad": "model = 'bert-base-uncased'",
             "good": "model = 'distilbert-base-uncased'"
           },
-          "rgesn_ref": "9.6",
+          "rgesn_ref": "9.6, 9.7",
           "gr491_famille": "Backend",
           "tags": [
             "ai",
@@ -2939,7 +2939,7 @@
           "impact": "High",
           "patterns": [],
           "recommendation": "Replace LLMs with: (1) regular expressions, (2) lightweight classifiers (scikit-learn, FastText), (3) rule engines (Drools), (4) exact search (Elasticsearch).",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "3.1, 9.7",
           "gr491_famille": "Backend",
           "tags": [
             "ai",
@@ -2958,7 +2958,7 @@
           "impact": "High",
           "patterns": [],
           "recommendation": "Use an LLM only if the task involves: (1) natural language understanding, (2) creative generation, or (3) multi-step reasoning. Otherwise, use a deterministic alternative.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "3.1, 9.7",
           "gr491_famille": "Backend",
           "tags": [
             "ai",

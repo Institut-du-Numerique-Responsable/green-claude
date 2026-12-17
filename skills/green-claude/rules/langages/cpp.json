@@ -33,7 +33,7 @@
             "\\([[:space:]]*std::vector<[^>]*>[[:space:]]+\\w+[[:space:]]*[,)]"
           ],
           "recommendation": "Pass by const&; std::move to transfer ownership; non-owning views (std::string_view, std::span) to read without copying.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "cpp",
@@ -49,7 +49,7 @@
             "\\.push_back\\("
           ],
           "recommendation": "reserve() when the size is predictable, emplace_back rather than push_back of a temporary; reuse buffers (clear() keeps the capacity).",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "cpp",
@@ -65,7 +65,7 @@
             "std::shared_ptr"
           ],
           "recommendation": "unique_ptr by default, shared_ptr only when ownership is genuinely shared; RAII throughout.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "cpp",
@@ -87,7 +87,7 @@
             "std::find\\("
           ],
           "recommendation": "unordered_map/unordered_set for frequent lookups; STL and ranges algorithms rather than successive copies.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "cpp",
@@ -109,7 +109,7 @@
             "std::istreambuf_iterator"
           ],
           "recommendation": "Buffered, block-based I/O, and streaming for large volumes.",
-          "rgesn_ref": "9.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "cpp",
@@ -131,7 +131,7 @@
             "bad": "while (!ready) { std::this_thread::sleep_for(1ms); }",
             "good": "cv.wait(lock, [&]{ return ready; });"
           },
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "cpp",

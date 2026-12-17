@@ -32,7 +32,7 @@ Transcription en Markdown des 78 critères du RGESN version 2024 (Arcep, Arcom, 
 | [2.8](#28) | Le service numérique impose-t-il à ses fournisseurs de garantir une démarche de réduction de leurs impacts environnementaux ? | `ECO-SPEC-07` |
 | [2.9](#29) | Le service numérique a-t-il pris en compte les impacts environnementaux des composants d’interface prêts à l’emploi utilisés ? | `ECO-SPEC-05` |
 | [2.10](#210) | Le service numérique a-t-il pris en compte les impacts environnementaux des services tiers utilisés lors de leur sélection ? | `ECO-SPEC-04` |
-| [3.1](#31) | Le service numérique repose-t-il sur une architecture, des ressources ou des composants conçus pour réduire leurs propres impacts environnementaux ? | `ECO-ARCH-01`, `ECO-ARCH-07`, `ECO-ARCH-09`, `ECO-BACK-12`, `ECO-HEB-07`, `ECO-ALGO-01`, `ECO-ALGO-08`, `ECO-ALGO-21` |
+| [3.1](#31) | Le service numérique repose-t-il sur une architecture, des ressources ou des composants conçus pour réduire leurs propres impacts environnementaux ? | `ECO-ARCH-01`, `ECO-ARCH-07`, `ECO-ARCH-09`, `ECO-BACK-12`, `ECO-HEB-07`, `ECO-ALGO-01`, `ECO-ALGO-08`, `ECO-ALGO-19`, `ECO-ALGO-20`, `ECO-ALGO-21` |
 | [3.2](#32) | Le service numérique fonctionne-t-il sur une architecture pouvant adapter la quantité de ressources utilisées à la consommation du service ? | `ECO-ARCH-02`, `ECO-ARCH-08`, `ECO-ARCH-11`, `ECO-HOST-02` |
 | [3.3](#33) | Le service numérique est-il en mesure de supporter l’évolution technique des protocoles ? | `ECO-ARCH-13`, `ECO-HEB-04`, `ECO-HEB-05` |
 | [3.4](#34) | Le service numérique garantit-il la mise à disposition de mises à jour correctives pendant toute la durée de vie prévue des équipements et des logiciels liés au service ? | `ECO-ARCH-03` |
@@ -83,13 +83,13 @@ Transcription en Markdown des 78 critères du RGESN version 2024 (Arcep, Arcom, 
 | [8.8](#88) | Le service numérique héberge-t-il de façon distincte les données « chaudes » et « froides » ? | `ECO-HEB-13` |
 | [8.9](#89) | Le service numérique duplique-t-il les données uniquement lorsque cela est nécessaire ? | `ECO-BACK-13` |
 | [8.10](#810) | Le service numérique tient-il compte des contraintes externes pour minimiser l’impact environnemental des calculs et transferts de données asynchrones ? | `ECO-HEB-08` |
-| [9.1](#91) | Le service numérique a-t-il interrogé la nécessité d’une phase d’entraînement pour éviter un usage non justifié et déraisonné ? | `ECO-ALGO-19`, `ECO-ALGO-20`, `ECO-ALGO-25`, `ECO-ALGO-27` |
+| [9.1](#91) | Le service numérique a-t-il interrogé la nécessité d’une phase d’entraînement pour éviter un usage non justifié et déraisonné ? | `ECO-ALGO-25`, `ECO-ALGO-27` |
 | [9.2](#92) | Le service numérique utilise-t-il une phase d’apprentissage avec un niveau de complexité minimisé et proportionné à l’usage effectif du service ? | `ECO-ALGO-02`, `ECO-ALGO-11` |
 | [9.3](#93) | Le service numérique a-t-il mis en place des mécanismes visant à limiter la quantité d’entraînement nécessaire à son fonctionnement ? | `ECO-ALGO-25`, `ECO-ALGO-27` |
 | [9.4](#94) | Le service numérique limite-il la quantité de données utilisées pour la phase d’apprentissage au strict nécessaire ? | `ECO-ALGO-06`, `ECO-ALGO-26` |
 | [9.5](#95) | Le service numérique optimise-t-il l’occurrence de mise à jour et de réentraînement des modèles en fonction de ses besoins et des cibles utilisatrices ? | `ECO-ALGO-28` |
 | [9.6](#96) | Le service numérique utilise-t-il des techniques de compression pour les modèles utilisés lors de la phase d’entraînement ? | `ECO-ALGO-12`, `ECO-ALGO-17` |
-| [9.7](#97) | Le service numérique utilise-t-il une stratégie d’inférence optimisée en termes de consommation de ressources et des cibles utilisatrices ? | `ECO-ALGO-01`, `ECO-ALGO-03`, `ECO-ALGO-04`, `ECO-ALGO-05`, `ECO-ALGO-07`, `ECO-ALGO-08`, `ECO-ALGO-09`, `ECO-ALGO-10`, `ECO-ALGO-11`, `ECO-ALGO-13`, `ECO-ALGO-14`, `ECO-ALGO-15`, `ECO-ALGO-16`, `ECO-ALGO-18`, `ECO-ALGO-21`, `ECO-ALGO-22`, `ECO-ALGO-23`, `ECO-ALGO-24`, `ECO-HOST-01`, `ECO-HOST-04` |
+| [9.7](#97) | Le service numérique utilise-t-il une stratégie d’inférence optimisée en termes de consommation de ressources et des cibles utilisatrices ? | `ECO-ALGO-01`, `ECO-ALGO-02`, `ECO-ALGO-03`, `ECO-ALGO-04`, `ECO-ALGO-05`, `ECO-ALGO-06`, `ECO-ALGO-07`, `ECO-ALGO-08`, `ECO-ALGO-09`, `ECO-ALGO-10`, `ECO-ALGO-11`, `ECO-ALGO-12`, `ECO-ALGO-13`, `ECO-ALGO-14`, `ECO-ALGO-15`, `ECO-ALGO-16`, `ECO-ALGO-17`, `ECO-ALGO-18`, `ECO-ALGO-19`, `ECO-ALGO-20`, `ECO-ALGO-21`, `ECO-ALGO-22`, `ECO-ALGO-23`, `ECO-ALGO-24`, `ECO-HOST-01`, `ECO-HOST-04` |
 <!-- crosswalk:end -->
 
 ## 1. Stratégie

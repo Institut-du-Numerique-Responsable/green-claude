@@ -39,7 +39,7 @@
             "bad": "import * as _ from 'lodash'",
             "good": "import debounce from 'lodash/debounce'"
           },
-          "rgesn_ref": "6.1, 6.2",
+          "rgesn_ref": "6.1, 6.5",
           "gr491_famille": "Frontend",
           "tags": [
             "javascript",
@@ -66,7 +66,7 @@
             "bad": "const data = fs.readFileSync(path)",
             "good": "const data = await fs.promises.readFile(path)"
           },
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "javascript",
@@ -91,7 +91,7 @@
             "bad": "setInterval(() => fetch('/api/stats'), 2000)",
             "good": "const es = new EventSource('/api/stats/stream')\ndocument.addEventListener('visibilitychange', () => document.hidden && es.close())"
           },
-          "rgesn_ref": "6.3, 7.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Frontend",
           "tags": [
             "javascript",
@@ -116,7 +116,7 @@
             "ResizeObserver"
           ],
           "recommendation": "Debounce or throttle the handler, or use IntersectionObserver / ResizeObserver as appropriate.",
-          "rgesn_ref": "6.3",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Frontend",
           "tags": [
             "javascript",
@@ -134,7 +134,7 @@
             "for[[:space:]]*\\(.*\\)[[:space:]]*\\{?.*\\.(includes|indexOf|find)\\("
           ],
           "recommendation": "Index into a Map or a Set before the loop.",
-          "rgesn_ref": "9.1",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "javascript",
@@ -157,7 +157,7 @@
             "fs\\.readFile\\("
           ],
           "recommendation": "stream/pipeline on Node, ReadableStream in the browser; process in chunks.",
-          "rgesn_ref": "9.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "javascript",
@@ -175,7 +175,7 @@
             "axios\\.create\\("
           ],
           "recommendation": "A shared HTTP client with a keep-alive agent; a reused database connection pool.",
-          "rgesn_ref": "7.2",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Backend",
           "tags": [
             "javascript",
@@ -199,7 +199,7 @@
             "\\bngOnDestroy\\b"
           ],
           "recommendation": "Detach the listener on unmount (effect cleanup, AbortController through the signal option); WeakMap for associations to objects.",
-          "rgesn_ref": "6.3",
+          "rgesn_ref": "2.6",
           "gr491_famille": "Frontend",
           "tags": [
             "javascript",
@@ -215,7 +215,7 @@
           "impact": "Medium",
           "patterns": [],
           "recommendation": "Bound (maximum size) and expire (TTL) every cache; state the invalidation strategy; paginate API responses.",
-          "rgesn_ref": "7.3",
+          "rgesn_ref": "7.1",
           "gr491_famille": "Backend",
           "tags": [
             "javascript",
