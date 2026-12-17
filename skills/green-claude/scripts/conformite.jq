@@ -14,14 +14,19 @@
 #   D : contenu de .green-claude/conformite.json, ou {}
 #   frameworks_regles : $FRAMEWORK_RULES de conformite-lib.sh, en tableau JSON
 #
+# Résultat : {seuil, fichiers, taux, verdict, compte, familles, criteres,
+#   exemptions, sources}. taux est arrondi à une décimale ; verdict compare le
+#   taux exact au seuil.
+#
 # Une déclaration dont le statut est "" compte comme absente.
 
 def arrondi: (. * 10 | round) / 10;
 
 def nums_rgesn: [(.rgesn_ref // "") | tostring | scan("[0-9]\\.[0-9]+")] | unique;
 
-def taux_de($conformes; $evalues):
-  if $evalues == 0 then null else ($conformes / $evalues * 100 | arrondi) end;
+# Taux exact, non arrondi : le verdict le compare au seuil (59.95 reste sous 60).
+def taux_brut($conformes; $evalues):
+  if $evalues == 0 then null else $conformes / $evalues * 100 end;
 
 ($regles[0]) as $R
 | ($criteres[0]) as $C
@@ -81,12 +86,15 @@ def taux_de($conformes; $evalues):
   def bilan($liste):
     ($liste | map(select(.statut == "conforme_audit" or .statut == "conforme_declare")) | length) as $ok
     | ($liste | map(select(.statut == "non_conforme" or .statut == "non_evalue")) | length) as $ko
-    | {conformes: $ok, evalues: ($ok + $ko), taux: taux_de($ok; $ok + $ko)};
+    | taux_brut($ok; $ok + $ko) as $brut
+    | {conformes: $ok, evalues: ($ok + $ko), brut: $brut,
+       taux: (if $brut == null then null else ($brut | arrondi) end)};
 
   bilan($crit) as $global
 | {seuil: $seuil,
+   fichiers: $X.nb_fichiers,
    taux: $global.taux,
-   verdict: (if $global.taux != null and $global.taux >= $seuil then "conforme" else "non_conforme" end),
+   verdict: (if $global.brut != null and $global.brut >= $seuil then "conforme" else "non_conforme" end),
    compte: {conforme_audit: compter(["conforme_audit"]),
             conforme_declare: compter(["conforme_declare"]),
             non_conforme: compter(["non_conforme"]),

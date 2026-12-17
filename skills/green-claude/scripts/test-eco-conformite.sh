@@ -300,6 +300,177 @@ test_familles() {
         || fail "familles : $(printf '%s' "$j" | jq -c .familles)"
 }
 
+test_contexte_sans_extension() {
+    . "$HERE/conformite-lib.sh"
+    local j; j="$(contexte_json Dockerfile a.py)"
+    printf '%s' "$j" | jq -e '.extensions == {"dockerfile":1,"py":1} and .nb_fichiers == 2' >/dev/null \
+        || fail "fichier sans extension non compté : $j"
+}
+
+# 2/3 = 66.666... s'affiche 66.7 mais reste sous un seuil de 66.7.
+test_verdict_taux_non_arrondi() {
+    local j; j="$(conf_taux 66.7)"
+    printf '%s' "$j" | jq -e '.taux == 66.7 and .verdict == "non_conforme"' >/dev/null \
+        || fail "verdict sur le taux arrondi : $(printf '%s' "$j" | jq -c '{taux,verdict}')"
+}
+
+
+# --- Commande eco-conformite.sh : dépôts git de test -----------------------
+
+CONF="$HERE/eco-conformite.sh"
+CERT=CERTIFICAT-ECOCONCEPTION.md
+
+# mk_depot <dossier> : initialise un dépôt git et commite tout son contenu.
+mk_depot() {
+    (cd "$1" && git init -q && git add -A \
+        && git -c user.name=t -c user.email=t@example.invalid -c commit.gpgsign=false \
+               -c core.hooksPath=/dev/null commit -qm init)
+}
+
+# declarer_conformes <dossier> : conformite.json qui déclare les 78 critères conformes.
+declarer_conformes() {
+    . "$HERE/conformite-lib.sh"
+    mkdir -p "$1/.green-claude"
+    criteres_json "$HERE/../references/rgesn-2024.md" | jq '{seuil: 60, criteres: (map({key: .num,
+        value: {statut: "conforme", justification: "revue faite", preuve: "docs/revue.md"}}) | from_entries)}' \
+        > "$1/.green-claude/conformite.json"
+}
+
+# section <fichier> <titre> : lignes de la section ### <titre>, jusqu'au titre suivant.
+section() {
+    awk -v t="### $2" '$0 == t { on = 1; next } on && /^#/ { exit } on' "$1"
+}
+
+test_e2e_au_dessus() {
+    local d="$TMP/e2e ok"; mkdir -p "$d"
+    printf 'x = 1\n' > "$d/app.py"
+    declarer_conformes "$d"; mk_depot "$d"
+    (cd "$d" && bash "$CONF") 2>"$TMP/e2e.err" || fail "sortie non nulle : $(cat "$TMP/e2e.err")"
+    local c="$d/$CERT" sha; sha="$(git -C "$d" rev-parse --short HEAD)"
+    grep -qF "Certificat de conformité à l'écoconception, délivré par Green Claude" "$c" || fail "titre absent"
+    grep -qF 'Verdict : conforme' "$c" || fail "verdict conforme absent"
+    grep -qF 'RGESN 2024' "$c" || fail "RGESN 2024 absent"
+    grep -qF "$sha" "$c" || fail "SHA court absent"
+    grep -qF 'ni audit tiers, ni label, ni certification' "$c" || fail "nature absente"
+    ! grep -qF 'modifications non commitées' "$c" || fail "dépôt propre signalé sale"
+    grep -qxF 'Taux de conformité RGESN : 100 % (seuil 60 %) : conforme. Certificat : CERTIFICAT-ECOCONCEPTION.md' \
+        "$TMP/e2e.err" || fail "ligne stderr : $(cat "$TMP/e2e.err")"
+    # Sections 1 à 7 dans l'ordre de la spec.
+    local ordre; ordre="$(grep -E '^## ' "$c" | tr '\n' '|')"
+    [ "$ordre" = "## Référentiels cités|## Nature du certificat|## Méthode d'évaluation|## Synthèse|## Détail par critère|## Conflits, exemptions et exclusions|" ] \
+        || fail "ordre des sections : $ordre"
+}
+
+test_e2e_sans_declaration() {
+    local d="$TMP/e2e nodecl"; mkdir -p "$d"
+    printf 'x = 1\n' > "$d/app.py"; mk_depot "$d"
+    (cd "$d" && bash "$CONF" 2>/dev/null) || fail "sortie non nulle sans déclaration"
+    grep -qF 'Verdict : non conforme' "$d/$CERT" || fail "verdict non conforme absent"
+    grep -qF -- '--init' "$d/$CERT" || fail "--init non suggéré"
+}
+
+test_declarations_invalides() {
+    local cas d err n=0
+    for cas in 'conformite.json|{"criteres": ' \
+               '99.9|{"criteres":{"99.9":{"statut":"conforme","justification":"j","preuve":"p"}}}' \
+               '1.3|{"criteres":{"1.3":{"statut":"non_conforme","justification":""}}}' \
+               '5.3|{"criteres":{"5.3":{"statut":"conforme","justification":"j"}}}' \
+               '4.1|{"criteres":{"4.1":{"statut":"oui","justification":"j"}}}'; do
+        n=$((n + 1)); d="$TMP/invalide$n"; mkdir -p "$d/.green-claude"
+        printf 'x = 1\n' > "$d/app.py"
+        printf '%s' "${cas#*|}" > "$d/.green-claude/conformite.json"
+        mk_depot "$d"
+        local rc=0
+        err="$(cd "$d" && bash "$CONF" 2>&1 >/dev/null)" || rc=$?
+        [ "$rc" = 2 ] || fail "cas ${cas%%|*} : sortie $rc au lieu de 2"
+        printf '%s' "$err" | grep -qF "${cas%%|*}" || fail "cas ${cas%%|*} non nommé : $err"
+        [ ! -e "$d/$CERT" ] || fail "cas ${cas%%|*} : certificat écrit"
+    done
+}
+
+test_worktree_sale() {
+    local d="$TMP/sale"; mkdir -p "$d"
+    printf 'x = 1\n' > "$d/app.py"; mk_depot "$d"
+    printf 'y = 2\n' >> "$d/app.py"
+    (cd "$d" && bash "$CONF" 2>/dev/null) || fail "sortie non nulle"
+    grep -qF 'modifications non commitées' "$d/$CERT" || fail "worktree sale non signalé"
+}
+
+test_exemption_dans_certificat() {
+    local d="$TMP/exemption"; mkdir -p "$d/.green-claude"
+    echo 'SELECT * FROM t;' > "$d/query.sql"
+    echo 'ECO-BACK-01  query.sql  ACCEPTED  export brut voulu' > "$d/.green-claude/decisions.md"
+    mk_depot "$d"
+    (cd "$d" && bash "$CONF" 2>/dev/null) || fail "sortie non nulle"
+    local s; s="$(section "$d/$CERT" Exemptions)"
+    printf '%s' "$s" | grep -F 'ECO-BACK-01' | grep -F 'query.sql' | grep -qF 'export brut voulu' \
+        || fail "exemption absente : $s"
+    ! grep -F '`ECO-BACK-01`' "$d/$CERT" | grep -qF 'Non conforme (audit)' || fail "défaut exempté compté comme défaut"
+}
+
+test_xargs_lots() {
+    local d="$TMP/lots" i; mkdir -p "$d"
+    for i in 1 2 3 4; do echo 'SELECT id FROM t;' > "$d/a$i.sql"; done
+    echo 'SELECT * FROM t;' > "$d/a5.sql"
+    mk_depot "$d"
+    (cd "$d" && GREEN_CLAUDE_XARGS_N=2 bash "$CONF" 2>/dev/null) || fail "sortie non nulle"
+    grep -qF 'a5.sql:1' "$d/$CERT" || fail "défaut du dernier lot perdu"
+    rm -f "$d/$CERT"
+    cat > "$TMP/faux-audit.sh" <<'EOF'
+n="$(cat "$COMPTEUR" 2>/dev/null || echo 0)"; n=$((n + 1)); echo "$n" > "$COMPTEUR"
+[ "$n" -lt 2 ] || exit 1
+EOF
+    local rc=0
+    (cd "$d" && GREEN_CLAUDE_XARGS_N=2 GREEN_CLAUDE_AUDIT_BIN="$TMP/faux-audit.sh" \
+        COMPTEUR="$TMP/compteur" bash "$CONF" 2>/dev/null) || rc=$?
+    [ "$rc" = 2 ] || fail "échec du 2e lot : sortie $rc au lieu de 2"
+    [ ! -e "$d/$CERT" ] || fail "certificat écrit malgré l'échec d'un lot"
+}
+
+test_init() {
+    local d="$TMP/init"; mkdir -p "$d"
+    printf 'x = 1\n' > "$d/app.py"; mk_depot "$d"
+    (cd "$d" && bash "$CONF" --init 2>/dev/null) || fail "--init en échec"
+    local f="$d/.green-claude/conformite.json"
+    jq -e '.seuil == 60 and (.criteres | length) > 0 and (.criteres | all(
+        .statut == "" and .justification == "" and .preuve == "" and (.question | length) > 0))' "$f" >/dev/null \
+        || fail "fichier --init : $(head -c 300 "$f")"
+    [ ! -e "$d/$CERT" ] || fail "--init a écrit un certificat"
+    local n; n="$(jq '.criteres | length' "$f")"
+    (cd "$d" && bash "$CONF" --sortie - 2>/dev/null) | grep -qxF "| Non évalués | $n |" \
+        || fail "--init : $n entrées, différent du nombre de critères non évalués"
+    local rc=0 avant; avant="$(cat "$f")"
+    (cd "$d" && bash "$CONF" --init 2>/dev/null) || rc=$?
+    [ "$rc" = 2 ] || fail "second --init : sortie $rc au lieu de 2"
+    [ "$(cat "$f")" = "$avant" ] || fail "second --init a écrasé le fichier"
+}
+
+test_seuil_cli() {
+    local d="$TMP/seuil"; mkdir -p "$d/.green-claude"
+    printf 'x = 1\n' > "$d/app.py"
+    echo '{"seuil": 75, "criteres": {}}' > "$d/.green-claude/conformite.json"
+    mk_depot "$d"
+    local err
+    err="$(cd "$d" && bash "$CONF" --sortie "$d/mon certificat.md" 2>&1 >/dev/null)" || fail "sortie non nulle"
+    printf '%s' "$err" | grep -qF '(seuil 75 %)' || fail "seuil du fichier ignoré : $err"
+    [ -s "$d/mon certificat.md" ] || fail "--sortie FICHIER non écrit"
+    err="$(cd "$d" && bash "$CONF" --seuil 90 --sortie - 2>&1 >"$TMP/seuil.md")" || fail "sortie non nulle"
+    printf '%s' "$err" | grep -qF '(seuil 90 %)' || fail "--seuil ne l'emporte pas : $err"
+    printf '%s' "$err" | grep -qF 'Certificat : sortie standard' || fail "stderr --sortie - : $err"
+    grep -qF 'Seuil | 90 %' "$TMP/seuil.md" || fail "seuil 90 absent du certificat"
+    [ ! -e "$d/$CERT" ] || fail "--sortie - a écrit un fichier"
+    local rc=0
+    (cd "$d" && bash "$CONF" --seuil abc 2>/dev/null) || rc=$?
+    [ "$rc" = 2 ] || fail "--seuil abc : sortie $rc au lieu de 2"
+}
+
+test_aucun_fichier() {
+    local d="$TMP/vide"; mkdir -p "$d"; echo '# doc' > "$d/README.md"; mk_depot "$d"
+    local rc=0
+    (cd "$d" && bash "$CONF" 2>/dev/null) || rc=$?
+    [ "$rc" = 2 ] || fail "aucun fichier auditable : sortie $rc au lieu de 2"
+}
+
 test_findings_defaut
 test_findings_decision
 test_findings_ignore
@@ -323,4 +494,15 @@ test_framework_absent
 test_taux
 test_denominateur_nul
 test_familles
+test_contexte_sans_extension
+test_verdict_taux_non_arrondi
+test_e2e_au_dessus
+test_e2e_sans_declaration
+test_declarations_invalides
+test_worktree_sale
+test_exemption_dans_certificat
+test_xargs_lots
+test_init
+test_seuil_cli
+test_aucun_fichier
 echo "OK: test-eco-conformite.sh"

@@ -39,9 +39,8 @@ _framework_de_package() {
 contexte_json() {
     local f ext fw found="" exts=""
     for f in "$@"; do
-        case "${f##*/}" in
-            *.*) ext="$(ext_of "$f")"; exts="$exts$ext"$'\n' ;;
-        esac
+        # ext_of comme is_auditable_file : Dockerfile compte en « dockerfile ».
+        ext="$(ext_of "$f")"; exts="$exts$ext"$'\n'
         case "${f##*/}" in
             package.json) [ -f "$f" ] && found="$found$(_framework_de_package "$f")"$'\n' ;;
         esac
@@ -54,7 +53,6 @@ contexte_json() {
                     done
                 fi ;;
         esac
-        ext=""
     done
     [ -f package.json ] && found="$found$(_framework_de_package package.json)"$'\n'
     jq -n --argjson n "$#" --arg exts "$exts" --arg fws "$found" '
