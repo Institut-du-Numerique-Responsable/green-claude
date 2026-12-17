@@ -74,6 +74,10 @@ def taux_brut($conformes; $evalues):
          elif $dec.statut == "conforme" then "conforme_declare"
          elif ($retenus | length) > 0 and ($retenus | all(. == "conforme_audit"))
            then "conforme_audit"
+         # Aucune règle en défaut, une partie vérifiée par l'audit, le reste non
+         # détectable : compte comme conforme.
+         elif ($retenus | any(. == "conforme_audit")) and ($retenus | any(. == "sans_preuve"))
+           then "conforme_audit_partiel"
          elif ($st | length) > 0 and ($st | all(. == "non_applicable" or . == "exemptee"))
            then "non_applicable_audit"
          else "non_evalue" end),
@@ -84,7 +88,7 @@ def taux_brut($conformes; $evalues):
 
 | def compter($statuts): [$crit[] | select(.statut as $s | $statuts | any(. == $s))] | length;
   def bilan($liste):
-    ($liste | map(select(.statut == "conforme_audit" or .statut == "conforme_declare")) | length) as $ok
+    ($liste | map(select(.statut == "conforme_audit" or .statut == "conforme_audit_partiel" or .statut == "conforme_declare")) | length) as $ok
     | ($liste | map(select(.statut == "non_conforme" or .statut == "non_evalue")) | length) as $ko
     | taux_brut($ok; $ok + $ko) as $brut
     | {conformes: $ok, evalues: ($ok + $ko), brut: $brut,
@@ -96,6 +100,7 @@ def taux_brut($conformes; $evalues):
    taux: $global.taux,
    verdict: (if $global.brut != null and $global.brut >= $seuil then "conforme" else "non_conforme" end),
    compte: {conforme_audit: compter(["conforme_audit"]),
+            conforme_audit_partiel: compter(["conforme_audit_partiel"]),
             conforme_declare: compter(["conforme_declare"]),
             non_conforme: compter(["non_conforme"]),
             non_evalue: compter(["non_evalue"]),
