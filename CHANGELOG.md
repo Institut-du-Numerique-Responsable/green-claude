@@ -6,6 +6,8 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-17
+
 ### Ajouté
 
 - Six références que Claude lit à la demande : RGAA 5 (126 critères, version bêta de la DINUM, régénérée par `scripts/rgaa-reference.py`), RIA31 de l'INR, chartes Numérique Responsable et IA Responsable, 35 règles Opquast d'écoconception, checklists Opquast Green IT, Webperf et Web mobile (139 règles), et passage du RGESN 2022 (feuille NumEcoDiag) au RGESN 2024. Aucun script ne vérifie ces référentiels.
@@ -251,7 +253,8 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 - Règles d'écoconception alignées sur le RGESN 2024 et le GR491.
 - Site GitHub Pages et documentation initiale.
 
-[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.2...v1.7.0
 [1.6.2]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.1...v1.6.2
