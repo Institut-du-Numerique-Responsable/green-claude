@@ -191,6 +191,17 @@ candidate's `Note` before relaying it (see *Reporting what you find*).
 Rules with no detectable pattern ("measure before optimizing", "environmental
 criteria in user stories"...) are process rules, listed via
 `bash "$SKILL_DIR/scripts/eco-audit.sh" --list-rules` rather than searched by grep.
+
+## Conformity certificate (on request only)
+
+`bash "$SKILL_DIR/scripts/eco-conformite.sh"` writes `CERTIFICAT-ECOCONCEPTION.md`, a conformity certificate against the 78 RGESN 2024 criteria. Options: `--seuil N` (threshold in %), `--sortie FILE|-`, `--init`, and paths to limit the scope.
+
+Run it only when the user asks for it explicitly ("délivre le certificat", "certificat de conformité", `/green-claude certificat`). Never run it on your own, after an edit, or from a hook. It is a cold audit for the end of a development. Do not repeat it while you code.
+
+The rate is conformes / (conformes + non conformes + non évalués), unweighted, against a 60 % threshold by default (`--seuil`, or `seuil` in `.green-claude/conformite.json`). A criterion nobody assessed counts as non conforme. When the rate is low because most criteria have no declaration, run `eco-conformite.sh --init`: it writes `.green-claude/conformite.json` with an empty entry for each unassessed criterion. Ask the user for the status, justification and proof of each one, then rerun. A declaration never overrides a defect the audit found.
+
+Hand the user the certificate path and the verdict exactly as printed. Do not round up the rate, soften a non-conformity or call the document an audit by a third party: it is a tooled self-assessment, reproducible on the cited commit.
+
 <!-- /full:scripts -->
 
 ## Language-specific rules

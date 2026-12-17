@@ -9,6 +9,7 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 ### Added
 
 - Édition annuaire dans `annuaire/` : le skill et ses 311 règles en Markdown, sans script, hook, HTML ni vidéo, pour l'annuaire de plugins d'Anthropic. `scripts/build-directory-edition.py` la génère depuis `skills/green-claude/`, et la CI vérifie qu'elle est à jour. `scripts/publish-directory-branch.sh` la publie à la racine de la branche `annuaire`, que suit l'annuaire.
+- Commande `eco-conformite.sh` : certificat de conformité aux 78 critères du RGESN 2024, écrit dans `CERTIFICAT-ECOCONCEPTION.md`. Le taux compte conformes / (conformes + non conformes + non évalués), sans pondération, face à un seuil de 60 % (`--seuil` ou `.green-claude/conformite.json`). Six statuts, dont « Conforme (audit partiel) » quand des règles liées échappent au code. Les défauts exemptés (`decisions.md`, `.green-claude/ignore`) sortent du calcul et figurent dans le certificat. Une déclaration ne l'emporte jamais sur un défaut trouvé. `--init` prépare le fichier de déclarations. Le certificat est une auto-évaluation outillée, reproductible sur le commit cité : ni audit tiers, ni label. La commande tourne à la demande, à la fin d'un développement ; la CI lance seulement ses tests.
 
 ## [1.7.0] - 2026-12-04
 

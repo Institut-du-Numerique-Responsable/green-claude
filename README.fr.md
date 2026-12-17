@@ -188,6 +188,53 @@ Deux autres points de contrôle, tous deux optionnels :
 - `hooks/green-claude-pre-commit.sh` audite le contenu indexé, même si la copie de travail diffère. Là où le hook Claude Code ne voit que ce que Claude écrit, celui-ci voit aussi ce que vous écrivez. Il signale sans bloquer, sauf si vous passez `GREEN_CLAUDE_STRICT=1`.
 - `.github/workflows/eco-audit.yml` fait tourner la suite de tests des règles sur chaque PR, et publie la densité du dépôt dans le résumé du job.
 
+## Certificat de conformité
+
+`eco-conformite.sh` audite le dépôt et écrit `CERTIFICAT-ECOCONCEPTION.md` : un certificat de conformité aux 78 critères du RGESN 2024. Il cite le dépôt, le commit, le périmètre et la date, signale les modifications non commitées et liste chaque critère avec son statut et ses preuves.
+
+```bash
+skills/green-claude/scripts/eco-conformite.sh                  # certificat dans CERTIFICAT-ECOCONCEPTION.md
+skills/green-claude/scripts/eco-conformite.sh --seuil 70 src/  # seuil à 70 %, périmètre limité à src/
+skills/green-claude/scripts/eco-conformite.sh --init           # prépare le fichier de déclarations
+```
+
+**Calcul.** Le taux vaut `conformes / (conformes + non conformes + non évalués)`, en pourcentage, sans pondération : chacun des 78 critères compte pour un. Le verdict est « conforme » quand le taux exact atteint le seuil, 60 % par défaut (`--seuil`, ou `seuil` dans `.green-claude/conformite.json`). Les fichiers de règles restent la source : le script lit `rules/ecoconception.json` et `rules/langages/*.json` et exclut les règles d’usage et de tokens. Le critère 2.6 regroupe les constats d’efficacité du code.
+
+**Statuts.**
+
+| Statut | Sens |
+|---|---|
+| Conforme (audit) | L’audit n’a trouvé aucun motif de défaut connu. Ce n’est pas une preuve. |
+| Conforme (audit partiel) | Aucun défaut trouvé, mais certaines règles liées ne se vérifient pas dans le code. Elles comptent comme conformes et le certificat les liste. |
+| Conforme (déclaré) | Vous avez déclaré le critère conforme et fourni une preuve. |
+| Non conforme | L’audit a trouvé un défaut, ou vous avez déclaré le critère non conforme. |
+| Non évalué | Rien ne l’a évalué. Il compte comme non conforme. |
+| Non applicable | Le critère ne s’applique pas. Il sort du calcul. |
+
+Une déclaration ne l’emporte jamais sur un défaut trouvé par l’audit : le critère reste non conforme et le certificat signale le conflit. Un défaut exempté (`ACCEPTED` dans `.green-claude/decisions.md`, ou une ligne de `.green-claude/ignore`) sort du calcul et figure dans le certificat.
+
+**Déclarations.** La plupart des critères touchent l’organisation, l’hébergement ou la conception, que le code ne montre pas. Déclarez-les dans `.green-claude/conformite.json`. `eco-conformite.sh --init` crée le fichier avec une entrée vide par critère non évalué et refuse d’écraser un fichier existant :
+
+```json
+{
+  "seuil": 60,
+  "criteres": {
+    "1.1": {
+      "statut": "conforme",
+      "justification": "Besoin validé avec les utilisateurs avant le développement.",
+      "preuve": "docs/cadrage.md"
+    },
+    "8.2": { "statut": "non_applicable", "justification": "Aucun hébergement propre." }
+  }
+}
+```
+
+`statut` prend `conforme`, `non_conforme` ou `non_applicable`. Un `conforme` exige une `preuve`. Une entrée au `statut` vide compte comme absente. Un fichier invalide (JSON cassé, critère inconnu, justification absente, `conforme` sans preuve) arrête la commande avec le code de sortie 2 et n’écrit aucun certificat.
+
+**Nature du certificat.** Une auto-évaluation outillée, reproductible sur le commit cité. Ce n’est ni un audit tiers, ni un label, ni une certification de l’INR ou des auteurs des référentiels.
+
+**Quand le lancer.** À la demande, à la fin d’un développement (audit à froid). Aucun hook, pre-commit ni job CI ne lance `eco-conformite.sh`. La CI du dépôt lance seulement `test-eco-conformite.sh`, les tests du script.
+
 ## Pratiques d’usage responsable de Claude Code
 
 Coder avec l’IA mobilise des ressources pendant la session. Green Claude maintient donc ses propres recommandations pour limiter les contextes, sorties, reprises et calculs inutiles. Le nombre de tokens reste un indicateur d’activité, pas une mesure directe de l’énergie ou des émissions : toute affirmation environnementale doit être mesurée dans son contexte d’exécution.
@@ -457,6 +504,15 @@ $ echo $?
 |---|---|
 | `eco-score.sh [chemin...]` | Densité de résultats pondérée par l’impact, sur le dépôt courant par défaut. |
 | `eco-score.sh --json [chemin...]` | Le même score sur une ligne JSON, pour l’historiser. |
+
+### `eco-conformite.sh`
+
+| Commande | Effet |
+|---|---|
+| `eco-conformite.sh [chemin...]` | Certificat de conformité RGESN dans `CERTIFICAT-ECOCONCEPTION.md`, pour les fichiers suivis ou les chemins donnés. |
+| `eco-conformite.sh --seuil N` | Seuil du verdict en % (60 par défaut). |
+| `eco-conformite.sh --sortie FICHIER` | Fichier du certificat ; `-` l’écrit sur la sortie standard. |
+| `eco-conformite.sh --init` | Écrit `.green-claude/conformite.json` avec une entrée vide par critère non évalué, sans certificat. |
 
 ### Variables d’environnement
 
