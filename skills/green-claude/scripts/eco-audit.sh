@@ -6,6 +6,7 @@
 #         eco-audit.sh --list-rules          (checklist des règles sans pattern grep-able)
 #         eco-audit.sh --rules               (familles et langages disponibles)
 #         eco-audit.sh --rules <nom>...      (vue compacte : famille, langage, fichier, usage, tokens, all)
+#         eco-audit.sh --findings <fichier>...  (sortie machine : etat, id, fichier, ligne, detail, séparés par une tabulation)
 
 set -euo pipefail
 
@@ -280,7 +281,7 @@ if [ "${1:-}" = "--list-rules" ]; then
 fi
 
 usage() {
-    echo "Usage: eco-audit.sh [--compact] <file> [file...]"
+    echo "Usage: eco-audit.sh [--compact|--findings] <file> [file...]"
     echo "        eco-audit.sh --list-rules [language]"
     echo "        eco-audit.sh --list-langs"
     echo "        eco-audit.sh --rules [family|language|file|usage|tokens|all]..."
@@ -301,6 +302,17 @@ esac
 COMPACT_OUT=0
 if [ "$1" = "--compact" ]; then
     COMPACT_OUT=1
+    shift
+    [ $# -gt 0 ] || { usage >&2; exit 1; }
+fi
+
+# --findings : une ligne par résultat, champs séparés par une tabulation
+# (etat, id, fichier, ligne, detail), sans total ni résumé. Pour les outils qui
+# lisent la sortie. etat : defaut, decision (décision ACCEPTED) ou ignore
+# (fichier listé dans .green-claude/ignore).
+FINDINGS_OUT=0
+if [ "$1" = "--findings" ]; then
+    FINDINGS_OUT=1
     shift
     [ $# -gt 0 ] || { usage >&2; exit 1; }
 fi
@@ -371,6 +383,34 @@ is_accepted() {
     printf '%s\n' "$DECISIONS" | awk -v r="$rid" -v f="$f" -v b="$base" '
         $1 == r && ($2 == f || $2 == b) { found = 1 }
         END { exit found ? 0 : 1 }'
+}
+
+# Motif de .green-claude/ignore qui fait écarter le fichier $1 (le premier qui
+# matche), pour la sortie --findings.
+ignored_by() {
+    [ -f "$IGNORE_FILE" ] || return 0
+    local pat
+    while IFS= read -r pat; do
+        if printf '%s' "$1" | grep -qE -- "$pat"; then printf '%s' "$pat"; return 0; fi
+    done < <(grep -vE '^[[:space:]]*(#|$)' "$IGNORE_FILE" 2>/dev/null || true)
+}
+
+# Texte qui suit ACCEPTED dans la décision de la règle $1 pour le fichier $2.
+accepted_reason() {
+    local rid="$1" f="$2" base="${2##*/}"
+    printf '%s\n' "$DECISIONS" | awk -v r="$rid" -v f="$f" -v b="$base" '
+        $1 == r && ($2 == f || $2 == b) {
+            out = ""
+            for (i = 4; i <= NF; i++) out = out (i > 4 ? " " : "") $i
+            print out; exit
+        }'
+}
+
+# Première ligne trouvée, vide si inconnue. Même lecture que l'affichage :
+# numéros de « match » ou premier « N: » d'un détecteur.
+findings_first_line() {
+    if [ "$matches" = "match" ]; then printf '%s' "${match_lines%% *}"
+    else printf '%s\n' "$matches" | head -1 | grep -oE '^[0-9]+' || true; fi
 }
 
 # Version nettoyée de chaque fichier, calculée une fois pour toutes plutôt qu'à
@@ -574,13 +614,20 @@ while IFS=$'\x1f' read -r -d $'\x1e' \
             matches=""
         fi
         if [ -n "$matches" ] && is_ignored "$filter_file"; then
+            [ "$FINDINGS_OUT" -eq 1 ] && printf 'ignore\t%s\t%s\t%s\t%s\n' "$id" "$source_file" "$(findings_first_line)" "$(ignored_by "$filter_file")"
             matches=""
         fi
         if [ -n "$matches" ] && is_accepted "$id" "$filter_file"; then
+            [ "$FINDINGS_OUT" -eq 1 ] && printf 'decision\t%s\t%s\t%s\t%s\n' "$id" "$source_file" "$(findings_first_line)" "$(accepted_reason "$id" "$filter_file")"
             suppressed=$((suppressed + 1))
             matches=""
         fi
         if [ -n "$matches" ]; then
+            if [ "$FINDINGS_OUT" -eq 1 ]; then
+                printf 'defaut\t%s\t%s\t%s\t\n' "$id" "$source_file" "$(findings_first_line)"
+                issues_found=$((issues_found + 1))
+                continue
+            fi
             if [ "$COMPACT_OUT" -eq 1 ]; then printf '[%s] %s %s — ' "$impact" "$id" "$title"
             else echo "[$impact] $id — $title"; fi
             # fichier:ligne (première occurrence), puis les suivantes, cinq au
@@ -633,6 +680,7 @@ done < <(jq -j --arg rs $'\x1e' "
     [ -s "$lang_rules" ] && jq -j --arg rs $'\x1e' "$RULE_FIELDS + \$rs" "$lang_rules"
     true)
 
+[ "$FINDINGS_OUT" -eq 1 ] && exit 0
 if [ "$issues_found" -eq 0 ]; then
     echo "No ecodesign issue found in the files analysed."
 else
