@@ -96,6 +96,60 @@ test_rgesn_ref_precis() {
     [ -z "$fautifs" ] || fail "rgesn_ref sans critère exact : $(printf '%s' "$fautifs" | tr '\n' ' ')"
 }
 
+test_criteres() {
+    . "$HERE/conformite-lib.sh"
+    local j; j="$(criteres_json "$HERE/../references/rgesn-2024.md")"
+    [ "$(printf '%s' "$j" | jq length)" = 78 ] || fail "criteres != 78"
+    [ "$(printf '%s' "$j" | jq -r '.[0].num')" = "1.1" ] || fail "premier critère != 1.1"
+    printf '%s' "$j" | jq -e 'map(.num) as $n | ($n|index("1.10")) != null and ($n|index("1.10")) > ($n|index("1.9"))' >/dev/null \
+        || fail "tri non numérique"
+}
+
+test_contexte_extensions() {
+    . "$HERE/conformite-lib.sh"
+    local j; j="$(contexte_json a.py b.py c.ts)"
+    printf '%s' "$j" | jq -e '.extensions == {"py":2,"ts":1} and .nb_fichiers == 3' >/dev/null \
+        || fail "extensions : $j"
+}
+
+test_contexte_sans_framework() {
+    . "$HERE/conformite-lib.sh"
+    local d="$TMP/nofw"; mkdir -p "$d"; echo 'let a = 1' > "$d/x.ts"
+    (cd "$d" && contexte_json x.ts) | jq -e '.frameworks == []' >/dev/null || fail "frameworks non vide"
+}
+
+test_contexte_react() {
+    . "$HERE/conformite-lib.sh"
+    local d="$TMP/fw"; mkdir -p "$d"
+    echo '{"dependencies":{"react":"^19"}}' > "$d/package.json"
+    echo "import { x } from 'solid-js'" > "$d/App.tsx"
+    (cd "$d" && contexte_json App.tsx) | jq -e '.frameworks == ["react","solid"]' >/dev/null \
+        || fail "react/solid non détectés"
+    local e="$TMP/fw2"; mkdir -p "$e"
+    echo '{"devDependencies":{"@angular/core":"1"}}' > "$e/package.json"
+    contexte_json "$e/package.json" | jq -e '.frameworks == ["angular"]' >/dev/null \
+        || fail "angular non détecté via package.json en argument"
+}
+
+test_contexte_chemin_espace() {
+    . "$HERE/conformite-lib.sh"
+    local d="$TMP/espace2"; mkdir -p "$d/mon dossier"
+    echo "import x from 'react'" > "$d/mon dossier/a.tsx"
+    (cd "$d" && contexte_json "mon dossier/a.tsx") \
+        | jq -e '.nb_fichiers == 1 and .extensions == {"tsx":1} and .frameworks == ["react"]' >/dev/null \
+        || fail "chemin avec espace mal géré"
+}
+
+test_regles_json() {
+    . "$HERE/conformite-lib.sh"
+    local j; j="$(regles_json "$HERE/../rules")"
+    printf '%s' "$j" | jq -e 'map(.id | test("^(NR-TOK|USAGE)")) | any | not' >/dev/null || fail "usage/tokens inclus"
+    printf '%s' "$j" | jq -e '.[] | select(.id=="ECO-PY-01")
+        | .langage=="python" and .extensions==["py"] and .detectable==true' >/dev/null || fail "ECO-PY-01"
+    printf '%s' "$j" | jq -e '.[] | select(.id=="ECO-STRAT-04")
+        | .detectable==false and .langage==null' >/dev/null || fail "ECO-STRAT-04"
+}
+
 test_findings_defaut
 test_findings_decision
 test_findings_ignore
@@ -103,4 +157,10 @@ test_chemin_espace
 test_chemin_tabulation
 test_findings_sans_resume
 test_rgesn_ref_precis
+test_criteres
+test_contexte_extensions
+test_contexte_sans_framework
+test_contexte_react
+test_contexte_chemin_espace
+test_regles_json
 echo "OK: test-eco-conformite.sh"
