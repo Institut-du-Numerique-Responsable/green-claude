@@ -378,9 +378,10 @@ test_e2e_au_dessus() {
     grep -qF '| Taux de conformité au regard de Green Claude | 100 % |' "$c" || fail "libellé du taux"
     grep -qF 'RGESN 2024' "$c" || fail "RGESN 2024 absent"
     grep -qF "$sha" "$c" || fail "SHA court absent"
-    grep -qF 'ni audit tiers, ni label, ni certification' "$c" || fail "nature absente"
+    grep -qF "> **Rappel : ce document n'est ni un audit, ni un certificat RGESN." "$c" || fail "rappel absent en tête"
+    grep -qF 'ni un audit, ni un certificat RGESN, ni un label' "$c" || fail "nature absente"
     ! grep -qF 'modifications non commitées' "$c" || fail "dépôt propre signalé sale"
-    grep -qxF 'Taux de conformité RGESN : 100 % (seuil 60 %) : conforme. Certificat : CERTIFICAT-ECOCONCEPTION.md' \
+    grep -qxF 'Taux de conformité au regard de Green Claude (évaluation de maturité, ni audit ni certificat RGESN) : 100 % (seuil 60 %) : conforme. Certificat : CERTIFICAT-ECOCONCEPTION.md' \
         "$TMP/e2e.err" || fail "ligne stderr : $(cat "$TMP/e2e.err")"
     # Sections 1 à 7 dans l'ordre de la spec.
     local ordre; ordre="$(grep -E '^## ' "$c" | tr '\n' '|')"
@@ -514,11 +515,11 @@ test_perimetre_sous_dossier() {
     local err
     err="$(cd "$d/sub" && bash "$CONF" 2>&1 >/dev/null)" || fail "depuis un sous-dossier : $err"
     printf '%s' "$err" | grep -qF '(seuil 75 %)' || fail ".green-claude lu hors de la racine : $err"
-    grep -qF '| Périmètre audité | tout le dépôt (fichiers suivis par Git) |' "$d/$CERT" || fail "périmètre complet absent"
+    grep -qF '| Périmètre évalué | tout le dépôt (fichiers suivis par Git) |' "$d/$CERT" || fail "périmètre complet absent"
     grep -qF '`q.sql:1`' "$d/$CERT" || fail "défaut à la racine manqué depuis sub/"
     rm -f "$d/$CERT"
     (cd "$d/sub" && bash "$CONF" x.sql 2>/dev/null) || fail "chemin depuis sub/"
-    grep -qF '| Périmètre audité | partiel : `sub/x.sql` |' "$d/$CERT" || fail "périmètre partiel : $(grep Périmètre "$d/$CERT")"
+    grep -qF '| Périmètre évalué | partiel : `sub/x.sql` |' "$d/$CERT" || fail "périmètre partiel : $(grep Périmètre "$d/$CERT")"
     ! grep -qF 'q.sql:1' "$d/$CERT" || fail "fichier hors périmètre audité"
     local rc=0
     (cd "$d" && bash "$CONF" absent.sql 2>/dev/null) || rc=$?
@@ -596,15 +597,30 @@ test_exemptions_env_ignorees() {
     ! grep -qF 'ailleurs' "$d/$CERT" || fail "décision de l'environnement dans le certificat"
 }
 
+test_aide() {
+    local h; h="$(bash "$CONF" --help)" || fail "--help en échec"
+    [ "$(printf '%s\n' "$h" | head -1)" = "Usage : eco-conformite.sh [--seuil N] [--sortie FICHIER|-] [--init] [chemin...]" ] \
+        || fail "--help : première ligne $(printf '%s\n' "$h" | head -1)"
+    printf '%s\n' "$h" | tail -1 | grep -qF 'le certificat cite ce périmètre' || fail "--help tronqué"
+}
+
+test_green_codex_hors_referentiels() {
+    local d="$TMP/referentiels"; mkdir -p "$d"
+    printf 'x = 1\n' > "$d/app.py"; mk_depot "$d"
+    (cd "$d" && bash "$CONF" --sortie - 2>/dev/null) > "$TMP/referentiels.md" || fail "sortie non nulle"
+    ! grep -qi 'codex' "$TMP/referentiels.md" || fail "Green Codex cité comme référentiel"
+    grep -qF 'RGESN, Référentiel général' "$TMP/referentiels.md" || fail "RGESN absent des référentiels"
+}
+
 test_preuve_sans_langage_cible() {
     local d="$TMP/cible"; mkdir -p "$d"
     printf 'x = 1\n' > "$d/app.py"; mk_depot "$d"
     (cd "$d" && bash "$CONF" --sortie - 2>/dev/null) > "$TMP/cible.md" || fail "sortie non nulle"
-    grep -qF 'règle sans langage cible, appliquée au seul fichier audité' "$TMP/cible.md" \
+    grep -qF 'règle sans langage cible, appliquée au seul fichier analysé' "$TMP/cible.md" \
         || fail "preuve des règles sans langage cible"
     printf 'y = 2\n' > "$d/b.py"; (cd "$d" && git add b.py && git -c user.name=t -c user.email=t@example.invalid -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -qm b)
     (cd "$d" && bash "$CONF" --sortie - 2>/dev/null) > "$TMP/cible2.md" || fail "sortie non nulle (2 fichiers)"
-    grep -qF 'règle sans langage cible, appliquée aux 2 fichiers audités' "$TMP/cible2.md" \
+    grep -qF 'règle sans langage cible, appliquée aux 2 fichiers analysés' "$TMP/cible2.md" \
         || fail "preuve des règles sans langage cible (pluriel)"
     grep -qF "l'audit n'a trouvé aucun défaut dans les règles liées qu'il vérifie" "$TMP/cible.md" \
         || fail "puce audit partiel"
@@ -657,4 +673,6 @@ test_synthese_pris_en_compte
 test_green_claude_ignore_par_git
 test_exemptions_env_ignorees
 test_preuve_sans_langage_cible
+test_green_codex_hors_referentiels
+test_aide
 echo "OK: test-eco-conformite.sh"

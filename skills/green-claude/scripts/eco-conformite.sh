@@ -1,6 +1,7 @@
 #!/bin/bash
-# Certificat de conformité à l'écoconception (RGESN 2024), délivré par Green
-# Claude. À lancer à la demande, en fin de développement : aucun hook ni job CI
+# Certificat de conformité à l'écoconception, délivré par Green Claude : une
+# évaluation de maturité sur la grille du RGESN 2024, ni audit ni certificat
+# RGESN. À lancer à la demande, en fin de développement : aucun hook ni job CI
 # ne l'appelle. Le script travaille depuis la racine du dépôt Git : il y lit
 # .green-claude/ et y écrit le certificat par défaut.
 #
@@ -11,7 +12,7 @@
 #                  « - » : sortie standard)
 #   --init         écrit .green-claude/conformite.json avec un statut vide pour
 #                  chaque critère non évalué, sans écrire de certificat
-#   chemin...      fichiers ou dossiers à auditer, dans le dépôt (défaut : tous les
+#   chemin...      fichiers ou dossiers à évaluer, dans le dépôt (défaut : tous les
 #                  fichiers suivis par Git) ; le certificat cite ce périmètre
 #
 # Sortie 0 dès que le certificat est écrit, quel que soit le verdict ;
@@ -36,7 +37,7 @@ erreur() {
     exit 2
 }
 
-usage() { sed -n '7,15s/^# \{0,1\}//p' "${BASH_SOURCE[0]}"; }
+usage() { sed -n '8,16s/^# \{0,1\}//p' "${BASH_SOURCE[0]}"; }
 
 command -v jq >/dev/null 2>&1 || erreur "jq est requis."
 # shellcheck source=conformite-lib.sh
@@ -270,7 +271,7 @@ else
     DEST="$SORTIE_AFFICHEE"
 fi
 
-jq -r --arg dest "$DEST" --arg sale "$SALE" '"Taux de conformité RGESN : "
+jq -r --arg dest "$DEST" --arg sale "$SALE" '"Taux de conformité au regard de Green Claude (évaluation de maturité, ni audit ni certificat RGESN) : "
     + (if .taux == null then "non calculable" else "\(.taux) %" end)
     + " (seuil \(.seuil) %) : "
     + (if .verdict == "conforme" then "conforme" else "non conforme" end)

@@ -35,12 +35,14 @@ def statut_declare:
   {conforme: "conforme", non_conforme: "non conforme", non_applicable: "non applicable"}[.] // .;
 
 # Référentiels connus : nom, version et éditeur à partir de l'URL de metadata.sources.
+# Green Codex, l'édition Codex de Green Claude, n'est pas un référentiel : son
+# dépôt figure dans metadata.sources pour la provenance des règles, pas ici.
+def GREEN_CODEX_URL: "https://github.com/Institut-du-Numerique-Responsable/green-codex";
 def RGESN_URL: "https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/";
 def referentiel:
   {(RGESN_URL): "RGESN, Référentiel général d'écoconception de services numériques (Arcep, Arcom, ADEME, DINUM, CNIL, Inria)",
    "https://gr491.isit-europe.org/": "GR491, Guide de référence de conception responsable de services numériques (ISIT)",
    "https://greensoftware.foundation/": "Green Software Foundation",
-   "https://github.com/Institut-du-Numerique-Responsable/green-codex": "Green Codex (Institut du Numérique Responsable)",
    "https://developer.apple.com/library/archive/documentation/Performance/Conceptual/EnergyGuide-iOS/": "Energy Efficiency Guide for iOS Apps (Apple), pour Swift"}[.]
   // "Source citée par les règles";
 def version_ref: if . == RGESN_URL then "2024" else "non précisée par les règles" end;
@@ -52,7 +54,7 @@ def preuve_regle:
       + (if ($p | length) > 10 then " et \(($p | length) - 10) autre(s)" else "" end)
   elif .statut == "conforme_audit" then
     if .cible then "aucun motif de défaut détecté sur \(.nb_fichiers) fichier(s)"
-    else "aucun motif de défaut détecté ; règle sans langage cible, appliquée \(if .nb_fichiers == 1 then "au seul fichier audité" else "aux \(.nb_fichiers) fichiers audités" end)" end
+    else "aucun motif de défaut détecté ; règle sans langage cible, appliquée \(if .nb_fichiers == 1 then "au seul fichier analysé" else "aux \(.nb_fichiers) fichiers analysés" end)" end
   elif .statut == "exemptee" then "défauts exemptés, voir Exemptions"
   elif .statut == "sans_preuve" then "règle non détectable par l'audit"
   else "" end;
@@ -83,10 +85,12 @@ def critere_detail:
 | ($conformes + $r.compte.non_conforme + $r.compte.non_evalue) as $evalues
 | ($r.criteres | map({key: .num, value: .statut}) | from_entries) as $statut_de
 | ([$r.criteres[].regles[] | {key: .id, value: .statut}] | from_entries) as $regle_statut
-| ([RGESN_URL] + ($r.sources | map(select(. != RGESN_URL)))) as $sources
+| ([RGESN_URL] + ($r.sources | map(select(. != RGESN_URL and . != GREEN_CODEX_URL)))) as $sources
 
 | [
   "# Certificat de conformité à l'écoconception, délivré par Green Claude",
+  "",
+  "> **Rappel : ce document n'est ni un audit, ni un certificat RGESN. C'est une évaluation outillée qui situe le niveau de maturité en écoconception du service numérique, au regard des règles de Green Claude. Elle peut aider une démarche RGESN et y contribuer.**",
   "",
   "| Élément | Valeur |",
   "|---|---|",
@@ -96,12 +100,12 @@ def critere_detail:
   "| Version de Green Claude | \($version_gc | cellule) |",
   "| Version des règles | \($version_regles | cellule) |",
   "| Référentiel d'évaluation | RGESN 2024 (\($r.criteres | length) critères) |",
-  "| Périmètre audité | \($perimetre | cellule) |",
-  "| Fichiers audités | \($r.fichiers) |",
+  "| Périmètre évalué | \($perimetre | cellule) |",
+  "| Fichiers analysés | \($r.fichiers) |",
   "| Seuil | \($r.seuil) % |",
   "| Taux de conformité au regard de Green Claude | \($r.taux | pct) |",
   "",
-  "**Verdict : \($r.verdict | verdict_txt)** au seuil de \($r.seuil) %, au regard de Green Claude (auto-évaluation outillée, voir Nature du certificat)."
+  "**Verdict : \($r.verdict | verdict_txt)** au seuil de \($r.seuil) %, au regard de Green Claude (évaluation de maturité, voir Nature du certificat)."
   ]
 + (if $r.taux == null then
     ["", "Tous les critères sont non applicables. Green Claude n'a aucun critère à compter : il ne calcule pas de taux et rend un verdict non conforme."]
@@ -116,7 +120,7 @@ def critere_detail:
    "Dans le détail, chaque règle cite son critère RGESN (`rgesn_ref`) et sa famille GR491 (`gr491_famille`). Green Claude fournit les règles (version \($version_regles | cellule)). Le texte des critères reprend le RGESN 2024."]
 
 + ["", "## Nature du certificat", "",
-   "Nature : auto-évaluation outillée, reproductible sur le commit cité ; ni audit tiers, ni label, ni certification de l'INR ou des auteurs des référentiels.",
+   "Nature : évaluation outillée du niveau de maturité en écoconception, reproductible sur le commit cité. Ce n'est ni un audit, ni un certificat RGESN, ni un label, ni une certification de l'INR ou des auteurs des référentiels. Elle peut aider une démarche RGESN et y contribuer.",
    "",
    "Vous obtenez le même résultat en relançant `eco-conformite.sh` sur ce commit, avec la même version de Green Claude et les mêmes fichiers `.green-claude/` (`conformite.json`, `decisions.md`, `ignore`). L'équipe répond de ses déclarations."]
 

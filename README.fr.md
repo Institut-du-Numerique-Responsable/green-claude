@@ -190,9 +190,9 @@ Deux autres points de contrôle, tous deux optionnels :
 
 ## Certificat de conformité
 
-> **En cours d’évaluation.** Nous évaluons cette fonctionnalité sur des projets réels. Ses règles, ses statuts et son seuil peuvent changer dans les prochaines versions. Faites-nous part de vos retours dans une issue.
+> **En cours d’évaluation.** Ce n’est ni un audit, ni un certificat RGESN. C’est une évaluation qui situe le niveau de maturité en écoconception des outils et services numériques sur lesquels vous travaillez. Elle peut aider une démarche RGESN et y contribuer. Nous testons la fonctionnalité sur des projets réels. Ses règles, ses statuts et son seuil peuvent changer dans les prochaines versions. Faites-nous part de vos retours dans une issue.
 
-`eco-conformite.sh` audite le dépôt et écrit `CERTIFICAT-ECOCONCEPTION.md` : un certificat de conformité aux 78 critères du RGESN 2024. Il cite le dépôt, le commit, le périmètre et la date, signale les modifications non commitées et liste chaque critère avec son statut et ses preuves.
+`eco-conformite.sh` analyse le dépôt et écrit `CERTIFICAT-ECOCONCEPTION.md` : un taux de conformité aux règles de Green Claude, lu sur la grille des 78 critères du RGESN 2024. Il cite le dépôt, le commit, le périmètre et la date, signale les modifications non commitées et liste chaque critère avec son statut et ses preuves.
 
 ```bash
 skills/green-claude/scripts/eco-conformite.sh                  # certificat dans CERTIFICAT-ECOCONCEPTION.md
@@ -233,9 +233,9 @@ Une déclaration ne l’emporte jamais sur un défaut trouvé par l’audit : le
 
 `statut` prend `conforme`, `non_conforme` ou `non_applicable`. Un `conforme` exige une `preuve`. Une entrée au `statut` vide compte comme absente. Un fichier invalide (JSON cassé, critère inconnu, justification absente, `conforme` sans preuve) arrête la commande avec le code de sortie 2 et n’écrit aucun certificat.
 
-**Nature du certificat.** Une auto-évaluation outillée, reproductible sur le commit cité. Ce n’est ni un audit tiers, ni un label, ni une certification de l’INR ou des auteurs des référentiels.
+**Nature du certificat.** Une évaluation outillée du niveau de maturité en écoconception, reproductible sur le commit cité. Ce n’est ni un audit, ni un certificat RGESN, ni un label, ni une certification de l’INR ou des auteurs des référentiels.
 
-**Quand le lancer.** À la demande, à la fin d’un développement (audit à froid). Aucun hook, pre-commit ni job CI ne lance `eco-conformite.sh`. La CI du dépôt lance seulement `test-eco-conformite.sh`, les tests du script.
+**Quand le lancer.** À la demande, à la fin d’un développement. Aucun hook, pre-commit ni job CI ne lance `eco-conformite.sh`. La CI du dépôt lance seulement `test-eco-conformite.sh`, les tests du script.
 
 ## Pratiques d’usage responsable de Claude Code
 
@@ -511,7 +511,7 @@ $ echo $?
 
 | Commande | Effet |
 |---|---|
-| `eco-conformite.sh [chemin...]` | Certificat de conformité RGESN dans `CERTIFICAT-ECOCONCEPTION.md`, pour les fichiers suivis ou les chemins donnés. |
+| `eco-conformite.sh [chemin...]` | Évaluation de maturité en écoconception (grille RGESN 2024) dans `CERTIFICAT-ECOCONCEPTION.md`, pour les fichiers suivis ou les chemins donnés. |
 | `eco-conformite.sh --seuil N` | Seuil du verdict en % (60 par défaut). |
 | `eco-conformite.sh --sortie FICHIER` | Fichier du certificat ; `-` l’écrit sur la sortie standard. |
 | `eco-conformite.sh --init` | Écrit `.green-claude/conformite.json` avec une entrée vide par critère non évalué, sans certificat. |
