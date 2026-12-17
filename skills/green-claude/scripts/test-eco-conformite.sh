@@ -1,4 +1,3 @@
-    ! printf '%s\n' "$out" | grep -q "^defaut${TAB}ECO-BACK-01${TAB}" || fail "defaut restant pour un fichier ignoré"
 #!/bin/bash
 # Vérifie la chaîne de conformité RGESN : sortie machine --findings d'eco-audit.sh,
 # puis les outils qui s'appuient dessus.
@@ -47,6 +46,8 @@ test_findings_ignore() {
     out="$(cd "$d" && bash "$HERE/eco-audit.sh" --findings query.sql)"
     printf '%s\n' "$out" | grep -qE "^ignore${TAB}ECO-BACK-01${TAB}.*${TAB}query\\\\.sql\$" \
         || fail "ligne ignore absente : $out"
+    ! printf '%s\n' "$out" | grep -q "^defaut${TAB}ECO-BACK-01${TAB}" \
+        || fail "defaut restant pour un fichier ignoré"
 }
 
 test_chemin_espace() {
