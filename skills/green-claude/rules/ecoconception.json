@@ -882,7 +882,7 @@
             "good": "<button type=\"submit\">Envoyer</button>"
           },
           "note": "The patterns catch four frequent, mechanical defects: an img with no alt on the same line, a click handler on a div, a role=\"button\" with no tabindex, a suppressed focus outline. They say nothing about the rest of the RGAA, which no static audit can assess. A clean run here is not a conformance claim.",
-          "rgesn_ref": "4.5, 4.x",
+          "rgesn_ref": "4.3, 4.x",
           "gr491_famille": "UX/UI",
           "three_u": [
             "usable"

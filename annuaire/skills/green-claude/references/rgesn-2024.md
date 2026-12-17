@@ -41,9 +41,9 @@ Transcription en Markdown des 78 critères du RGESN version 2024 (Arcep, Arcom, 
 | [3.7](#37) | Le service numérique optimise-t-il la sollicitation des environnements de développement, de préproduction ou de test en fonction de ses besoins ? | `ECO-ARCH-04`, `ECO-ARCH-06` |
 | [4.1](#41) | Le service numérique comporte-t-il uniquement des animations, vidéos et sons dont la lecture automatique est désactivée ? | `ECO-UX-01`, `ECO-UX-07` |
 | [4.2](#42) | Le service numérique affiche-t-il uniquement des contenus sans défilement infini ? | `ECO-UX-02` |
-| [4.3](#43) | Le service numérique optimise-t-il le parcours de navigation pour chaque fonctionnalité principale ? | `ECO-UX-09`, `ECO-UX-10` |
+| [4.3](#43) | Le service numérique optimise-t-il le parcours de navigation pour chaque fonctionnalité principale ? | `ECO-UX-08`, `ECO-UX-09`, `ECO-UX-10` |
 | [4.4](#44) | Le service numérique permet-il à l’utilisateur de décider de l’activation d’un service tiers ? | `ECO-UX-04` |
-| [4.5](#45) | Le service numérique utilise-t-il majoritairement des composants fonctionnels natifs du système d’exploitation, du navigateur ou du langage utilisé ? | `ECO-UX-03`, `ECO-UX-08` |
+| [4.5](#45) | Le service numérique utilise-t-il majoritairement des composants fonctionnels natifs du système d’exploitation, du navigateur ou du langage utilisé ? | `ECO-UX-03` |
 | [4.6](#46) | Le service numérique utilise-t-il uniquement du contenu vidéo, audio et animé porteur d’informations ? | `ECO-UX-06` |
 | [4.7](#47) | Le service numérique opte-t-il pour les choix les plus sobres entre le texte, l’image, l’audio ou la vidéo, selon les besoins utilisateurs ? | `ECO-UX-06` |
 | [4.8](#48) | Le service numérique limite-t-il le nombre des polices de caractères téléchargées ? | `ECO-UX-05` |
