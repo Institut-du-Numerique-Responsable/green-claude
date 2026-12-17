@@ -200,7 +200,7 @@ Run it only when the user asks for it explicitly ("délivre le certificat", "cer
 
 The rate is conformes / (conformes + non conformes + non évalués), unweighted, against a 60 % threshold by default (`--seuil`, or `seuil` in `.green-claude/conformite.json`). A criterion nobody assessed counts as non conforme. When the rate is low because most criteria have no declaration, run `eco-conformite.sh --init`: it writes `.green-claude/conformite.json` with an empty entry for each unassessed criterion. Ask the user for the status, justification and proof of each one, then rerun. A declaration never overrides a defect the audit found.
 
-The feature is under evaluation: its rules, statuts and threshold may change. When you hand over the document, tell the user it is neither an audit nor an RGESN certificate but an evaluation of eco-design maturity.
+The feature is in testing: its rules, statuts and threshold may change. When you hand over the document, tell the user it evaluates eco-design maturity and counts as neither an audit nor an RGESN certificate.
 
 Hand the user the certificate path and the verdict exactly as printed. Do not round up the rate, soften a non-conformity or call the document an audit or an RGESN certificate: it is a tooled evaluation of eco-design maturity, reproducible on the cited commit.
 

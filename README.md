@@ -123,7 +123,7 @@ The skill can help Claude avoid these patterns while writing; use the audit to c
 
 [`skills/green-claude/rules/ecoconception.json`](skills/green-claude/rules/ecoconception.json) covers all **9 families** of [RGESN 2024](https://www.arcep.fr/mes-demarches-et-services/entreprises/fiches-pratiques/referentiel-general-ecoconception-services-numeriques.html) (78 official criteria) **plus a new "Hosting for AI" category**. Every rule carries an RGESN reference (`rgesn_ref`) and a [GR491](https://gr491.isit-europe.org/) family (`gr491_famille`).
 
-How precise that reference is: **81 rules** point at specific criteria (e.g. `4.8`), **48 rules** point at their family only (`1.x` to `9.x`) because they span several criteria or go beyond the RGESN, and two rules follow the Green Software Foundation. Every one of the 78 RGESN criteria maps to at least one rule: [`references/rgesn-2024.md`](skills/green-claude/references/rgesn-2024.md) transcribes the RGESN (CC BY-SA 4.0) with the criterion-to-rule table, and `scripts/rgesn-crosswalk.py --check` fails in CI if a criterion loses its rule.
+How precise that reference is: all **131 rules** cite at least one specific criterion (e.g. `4.8`). Every one of the 78 RGESN criteria maps to at least one rule: [`references/rgesn-2024.md`](skills/green-claude/references/rgesn-2024.md) transcribes the RGESN (CC BY-SA 4.0) with the criterion-to-rule table, and `scripts/rgesn-crosswalk.py --check` fails in CI if a criterion loses its rule.
 
 | RGESN family | Rules | Examples |
 |---|---|---|
@@ -193,7 +193,7 @@ Two more checkpoints, both optional:
 
 ## Conformity certificate
 
-> **Under evaluation.** This is neither an audit nor an RGESN certificate. It is an evaluation that sets the eco-design maturity level of the digital tools and services you work on. It can support an RGESN approach and feed into it. We are testing the feature on real projects. Its rules, statuses and threshold may change in later versions. Send us your feedback in an issue.
+> **Feature in testing.** Green Claude sets the eco-design maturity level of the digital tools and services you work on. The result counts as neither an audit nor an RGESN certificate; it can feed your RGESN approach. We are testing the feature on real projects. Its rules, statuses and threshold may change in later versions. Send us your feedback in an issue.
 
 `eco-conformite.sh` analyses the repository and writes `CERTIFICAT-ECOCONCEPTION.md`: a conformity rate against Green Claude's rules, read on the grid of the 78 RGESN 2024 criteria. It cites the repository, the commit, the scope and the date, flags uncommitted changes, and lists each criterion with its status and proof.
 
@@ -236,7 +236,7 @@ A declaration never overrides a defect the audit found: the criterion stays non 
 
 `statut` takes `conforme`, `non_conforme` or `non_applicable`. A `conforme` needs a `preuve`. An entry with an empty `statut` counts as absent. An invalid file (broken JSON, unknown criterion, missing justification, `conforme` without proof) stops the command with exit code 2 and writes no certificate.
 
-**What the certificate is.** A tooled evaluation of eco-design maturity, reproducible on the cited commit. It is neither an audit, an RGESN certificate, a label, nor a certification from INR or the authors of the reference frameworks.
+**What the certificate is.** A tooled evaluation of eco-design maturity, reproducible on the cited commit. It counts as neither an audit, an RGESN certificate nor a label, and it binds neither INR nor the authors of the reference frameworks.
 
 **When to run it.** On demand, at the end of a development. No hook, pre-commit or CI job runs `eco-conformite.sh`. The repository's CI runs only `test-eco-conformite.sh`, the script's own tests.
 

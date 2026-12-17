@@ -90,7 +90,7 @@ def critere_detail:
 | [
   "# Certificat de conformité à l'écoconception, délivré par Green Claude",
   "",
-  "> **Rappel : ce document n'est ni un audit, ni un certificat RGESN. C'est une évaluation outillée qui situe le niveau de maturité en écoconception du service numérique, au regard des règles de Green Claude. Elle peut aider une démarche RGESN et y contribuer.**",
+  "> **Rappel : Green Claude situe ici le niveau de maturité en écoconception du service, au regard de ses règles. Ce document ne vaut ni audit ni certificat RGESN ; il peut nourrir une démarche RGESN.**",
   "",
   "| Élément | Valeur |",
   "|---|---|",
@@ -120,7 +120,7 @@ def critere_detail:
    "Dans le détail, chaque règle cite son critère RGESN (`rgesn_ref`) et sa famille GR491 (`gr491_famille`). Green Claude fournit les règles (version \($version_regles | cellule)). Le texte des critères reprend le RGESN 2024."]
 
 + ["", "## Nature du certificat", "",
-   "Nature : évaluation outillée du niveau de maturité en écoconception, reproductible sur le commit cité. Ce n'est ni un audit, ni un certificat RGESN, ni un label, ni une certification de l'INR ou des auteurs des référentiels. Elle peut aider une démarche RGESN et y contribuer.",
+   "Nature : évaluation outillée du niveau de maturité en écoconception, reproductible sur le commit cité. Elle ne vaut ni audit, ni certificat RGESN, ni label, et n'engage ni l'INR ni les auteurs des référentiels. Elle peut nourrir une démarche RGESN.",
    "",
    "Vous obtenez le même résultat en relançant `eco-conformite.sh` sur ce commit, avec la même version de Green Claude et les mêmes fichiers `.green-claude/` (`conformite.json`, `decisions.md`, `ignore`). L'équipe répond de ses déclarations."]
 
