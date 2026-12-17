@@ -610,6 +610,11 @@ test_green_codex_hors_referentiels() {
     (cd "$d" && bash "$CONF" --sortie - 2>/dev/null) > "$TMP/referentiels.md" || fail "sortie non nulle"
     ! grep -qi 'codex' "$TMP/referentiels.md" || fail "Green Codex cité comme référentiel"
     grep -qF 'RGESN, Référentiel général' "$TMP/referentiels.md" || fail "RGESN absent des référentiels"
+    grep -qF "Green Claude n'en vérifie pas les exigences" "$TMP/referentiels.md" || fail "portée des démarches voisines absente"
+    local r
+    for r in '- RGAA, ' '- RIA31, ' '- Charte Numérique Responsable' '- Charte IA Responsable' '- Opquast, '; do
+        grep -qF -- "$r" "$TMP/referentiels.md" || fail "démarche voisine absente : $r"
+    done
 }
 
 test_preuve_sans_langage_cible() {

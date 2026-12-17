@@ -204,6 +204,20 @@ The feature is in testing: its rules, statuts and threshold may change. When you
 
 Hand the user the certificate path and the verdict exactly as printed. Do not round up the rate, soften a non-conformity or call the document an audit or an RGESN certificate: it is a tooled evaluation of eco-design maturity, reproducible on the cited commit.
 
+## Related frameworks (on request only)
+
+Green Claude checks code against the RGESN and the GR491. These files give you the neighbouring frameworks to advise from. Read one when the user names the framework or when the decision falls in its scope, and only the section you need:
+
+| File in `references/` | Content |
+|---|---|
+| `rgaa-5.md` | 126 accessibility criteria of the RGAA 5. Beta: RGAA 4.1.2 stays in force |
+| `ria31.md` | INR framework for ethical and responsible AI, 41 questions with expected proof |
+| `chartes-inr.md` | Commitments of the INR charters, Numérique Responsable and IA Responsable |
+| `opquast-ecoconception.md` | 35 Opquast rules tagged eco-design |
+| `rgesn-2022.md` | From the 79 criteria of 2022 (NumEcoDiag sheet) to the 78 of 2024 |
+
+No script checks these frameworks. Cite the framework and the criterion number, ask for the proof you cannot see in the code, and never state that a project complies with them.
+
 <!-- /full:scripts -->
 
 ## Language-specific rules

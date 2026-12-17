@@ -117,7 +117,17 @@ def critere_detail:
 + ["", "## Référentiels cités", ""]
 + ($sources | map("- \(referentiel) ; version : \(version_ref) ; <\(.)>"))
 + ["",
-   "Dans le détail, chaque règle cite son critère RGESN (`rgesn_ref`) et sa famille GR491 (`gr491_famille`). Green Claude fournit les règles (version \($version_regles | cellule)). Le texte des critères reprend le RGESN 2024."]
+   "Dans le détail, chaque règle cite son critère RGESN (`rgesn_ref`) et sa famille GR491 (`gr491_famille`). Green Claude fournit les règles (version \($version_regles | cellule)). Le texte des critères reprend le RGESN 2024.",
+   "",
+   "### Démarches voisines, non évaluées ici",
+   "",
+   "Cette évaluation peut nourrir les démarches suivantes. Green Claude n'en vérifie pas les exigences, et le taux n'en tient pas compte.",
+   "",
+   "- RGAA, accessibilité (DINUM) ; version 4.1.2 en vigueur, version 5 en bêta au 17 décembre 2026 ; <https://accessibilite.numerique.gouv.fr/>",
+   "- RIA31, Référentiel IA éthique et responsable (INR) ; <https://ref-ia.isit-europe.org/>",
+   "- Charte Numérique Responsable (INR) ; <https://charter.isit-europe.org/charte-numerique-responsable/>",
+   "- Charte IA Responsable (INR) ; <https://charter.isit-europe.org/charte-ia/>",
+   "- Opquast, Assurance qualité numérique ; <https://checklists.opquast.com/fr/qualite-numerique/>"]
 
 + ["", "## Nature du certificat", "",
    "Nature : évaluation outillée du niveau de maturité en écoconception, reproductible sur le commit cité. Elle ne vaut ni audit, ni certificat RGESN, ni label, et n'engage ni l'INR ni les auteurs des référentiels. Elle peut nourrir une démarche RGESN.",
