@@ -7,9 +7,12 @@ ce dossier à la main : modifiez la source puis relancez le script.
 Cette édition contient le skill et ses 311 règles en
 Markdown. Elle ne contient ni script d'audit ni hook.
 
+Données : ce plugin n'envoie aucune donnée et n'appelle aucun serveur. Il ne
+contient que du texte, que Claude lit pendant la session.
+
 Installation depuis l'annuaire :
 
-    /plugin install green-claude@anthropic-plugin-directory
+    /plugin install green-skill@anthropic-plugin-directory
 
 Pour l'édition complète, avec audit et hooks :
 

@@ -51,7 +51,7 @@ edition (https://github.com/Institut-du-Numerique-Responsable/green-claude).
 |---|---|---|
 | Proactive (default) | Always, as soon as you write or modify code, or produce another deliverable | Apply the relevant families, unprompted; read `rules/<family>.md` |
 | Audit | "eco-design audit", "check the sobriety", `--eco-check` | Review the files against the family and language rules (see *Audit mode*) |
-| Browse | `/green-claude` (`/green-claude:green-claude` when installed as a plugin) | Full checklist: every file in `rules/` |
+| Browse | `/green-claude` (`/green-skill:green-claude` when installed as a plugin) | Full checklist: every file in `rules/` |
 
 ## Before you write anything
 
@@ -138,8 +138,7 @@ of each line.
 
 ## When the deliverable is not code
 
-The rules are worded for services. They hold for anything someone stores,
-sends and opens:
+The rules name services. Apply them to any file someone will send or store:
 
 | Deliverable | Apply |
 |---|---|
@@ -307,7 +306,7 @@ user write it: a decision recorded on their behalf is a decision they never made
 
 ## Browse mode (`/green-claude`)
 
-Installed as a plugin, the command is `/green-claude:green-claude`.
+Installed as a plugin, the command is `/green-skill:green-claude`.
 
 Checklist of the 9 RGESN families plus Hosting for AI, the 13 responsible-use practices and the 30
 token sobriety rules, with each rule's
