@@ -70,6 +70,7 @@ Trois façons de s’en servir :
 |---|---|
 | Que Claude code sobrement par défaut | Installer le skill ; demander explicitement son application si nécessaire |
 | Auditer un fichier existant | Demande simplement : *« audit éco-conception de ce fichier »* |
+| Préparer un document, un e-mail ou une présentation sobre | Demande-le comme d’habitude : Claude choisit le format le plus léger et cite la règle |
 | Voir la checklist complète | Tape `/green-claude` |
 
 L’audit utilise des motifs et des détecteurs locaux, sans appel à un modèle pour la détection. L’interprétation de ses résultats par Claude consomme des tokens.
@@ -235,7 +236,7 @@ Une déclaration ne l’emporte jamais sur un défaut trouvé par l’audit : le
 
 **Nature du certificat.** Une évaluation outillée du niveau de maturité en écoconception, reproductible sur le commit cité. Elle ne vaut ni audit, ni certificat RGESN, ni label, et n’engage ni l’INR ni les auteurs des référentiels.
 
-**Référentiels voisins.** Claude peut aussi s’appuyer, à la demande, sur le [RGAA 5](skills/green-claude/references/rgaa-5.md) (version bêta ; le RGAA 4.1.2 reste en vigueur), le [RIA31](skills/green-claude/references/ria31.md), les [chartes NR et IA de l’INR](skills/green-claude/references/chartes-inr.md) [35 règles Opquast](skills/green-claude/references/opquast-ecoconception.md) et les [checklists Opquast Green IT, Webperf et Web mobile](skills/green-claude/references/opquast-checklists.md). Vous avez un diagnostic NumEcoDiag ? La [table RGESN 2022 vers 2024](skills/green-claude/references/rgesn-2022.md) vous aide à le reprendre. Green Claude ne vérifie pas ces référentiels : le certificat les cite sans les évaluer.
+**Référentiels voisins.** Claude ouvre un référentiel voisin dès que la tâche entre dans son périmètre : le [RGAA 5](skills/green-claude/references/rgaa-5.md) pour une interface (version bêta ; le RGAA 4.1.2 reste en vigueur), le [RIA31](skills/green-claude/references/ria31.md) pour une fonction qui appelle un modèle, les [35 règles Opquast](skills/green-claude/references/opquast-ecoconception.md) pour une page publique, les [checklists Opquast Green IT, Webperf et Web mobile](skills/green-claude/references/opquast-checklists.md) pour le matériel, l’impression et l’e-mail, et les [chartes NR et IA de l’INR](skills/green-claude/references/chartes-inr.md). Il cite le référentiel et le numéro de l’entrée (`RGAA 5 11.1`, `RIA31 25`, `Opquast 124`) et liste ce qui demande un test humain. Vous avez un diagnostic NumEcoDiag ? La [table RGESN 2022 vers 2024](skills/green-claude/references/rgesn-2022.md) vous aide à le reprendre. Green Claude ne vérifie pas ces référentiels : le certificat les cite sans les évaluer.
 
 **Quand le lancer.** À la demande, à la fin d’un développement. Aucun hook, pre-commit ni job CI ne lance `eco-conformite.sh`. La CI du dépôt lance seulement `test-eco-conformite.sh`, les tests du script.
 
@@ -472,7 +473,7 @@ Ces hooks se câblent dans `~/.claude/settings.json`. Si on répond « o », `in
 |---|---|
 | `eco-audit.sh <fichier>...` | Audit complet : un bloc par résultat avec `fichier:ligne`, recommandation, exemple corrigé et `Note` de la règle. |
 | `eco-audit.sh --compact <fichier>...` | Une ligne par résultat : `[impact] ID titre — fichier:ligne — recommandation`. Le skill l’utilise d’abord, puis l’audit complet sur les fichiers retenus. |
-| `eco-audit.sh --rules [nom...]` | Règles compactes d’une famille (`backend`, `ux`…), d’un langage (`python`), d’un fichier (`src/App.tsx`), `usage`, `tokens` ou `all`. Sans nom, liste ce qui existe. |
+| `eco-audit.sh --rules [nom...]` | Règles compactes d’une famille (`backend`, `ux`…), d’un langage (`python`), d’un fichier (`src/App.tsx`), `usage`, `tokens` ou `all`. Chaque ligne se termine par le critère RGESN de la règle (`[RGESN 4.1]`). Sans nom, liste ce qui existe. |
 | `eco-audit.sh --list-rules [langage]` | Règles de démarche sans motif détectable, ou checklist complète d’un langage. |
 | `eco-audit.sh --list-langs` | Langages couverts et leurs globs. |
 | `eco-audit.sh -h`, `--help` | Usage. |

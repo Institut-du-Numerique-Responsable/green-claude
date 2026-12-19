@@ -6,6 +6,24 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-19
+
+### Ajouté
+
+- `eco-audit.sh --rules` termine chaque ligne par le critère RGESN de la règle (`[RGESN 4.1]`). Claude cite l'entrée du référentiel sans ouvrir `references/rgesn-2024.md`.
+- SKILL.md : section « When the deliverable is not code » pour les documents, images, e-mails et présentations, avec les règles et les entrées Opquast Green IT à appliquer.
+- `references/opquast-ecoconception.md` : table des 11 règles Opquast qu'une règle Green Claude couvre déjà.
+
+### Modifié
+
+- SKILL.md : Claude ouvre les référentiels voisins (RGAA 5, RIA31, Opquast, chartes INR) dès que la tâche entre dans leur périmètre, sans attendre que l'utilisateur les nomme. La description du skill cite ces périmètres.
+- Le détail de `eco-conformite.sh` passe de SKILL.md à `references/certificat.md`, lu à la demande.
+- README, page web et `llms.txt` décrivent la lecture des référentiels voisins par périmètre et l'application des règles aux documents, e-mails et présentations.
+
+### Corrigé
+
+- `rules/ecoconception.json` : les métadonnées annonçaient encore un renvoi à la famille seule pour les familles 5 à 9. Chaque règle cite un critère précis depuis la version 1.8.0.
+
 ## [1.9.0] - 2026-12-17
 
 ### Ajouté
@@ -253,7 +271,8 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 - Règles d'écoconception alignées sur le RGESN 2024 et le GR491.
 - Site GitHub Pages et documentation initiale.
 
-[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.6.2...v1.7.0

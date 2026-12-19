@@ -1349,6 +1349,10 @@ done
 OUT="$(bash eco-audit.sh --rules backend)"
 echo "$OUT" | grep -q '^\[High\] ECO-BACK-01 ' || fail "--rules backend omet ECO-BACK-01"
 echo "$OUT" | grep -q 'ECO-FRONT-' && fail "--rules backend déborde sur une autre famille"
+# Chaque ligne se termine par le critère RGESN de la règle, sans le renvoi de
+# famille « N.x » : le modèle cite l'entrée sans ouvrir rgesn-2024.md.
+echo "$OUT" | grep -q '^\[High\] ECO-BACK-01 .* \[RGESN 2\.6\]$' || fail "--rules backend n'affiche pas le critère RGESN de ECO-BACK-01"
+echo "$OUT" | grep -q '[0-9]\.x' && fail "--rules affiche un renvoi de famille N.x"
 N=$(echo "$OUT" | grep -c '^\[')
 EXPECTED=$(jq '[.categories[] | select(.name == "7. Backend") | .rules[]] | length' ../rules/ecoconception.json)
 [ "$N" -eq "$EXPECTED" ] || fail "--rules backend : $EXPECTED règles attendues, $N affichées"

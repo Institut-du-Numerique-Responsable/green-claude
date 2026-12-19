@@ -46,7 +46,7 @@
   "@id": "https://institut-du-numerique-responsable.github.io/green-claude/#software",
   "name": "Green Claude",
   "description": "Skill open source pour Claude Code : règles d'éco-conception RGESN/GR491, audit déterministe et pratiques d'usage responsable. 311 règles : 131 transverses, 137 pour 24 langages et frameworks, 13 pratiques d'usage, 30 règles de sobriété des tokens.",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "url": "https://institut-du-numerique-responsable.github.io/green-claude/",
   "codeRepository": "https://github.com/Institut-du-Numerique-Responsable/green-claude",
   "license": [
@@ -457,6 +457,14 @@
           <h3>À chaque écriture, sans y penser</h3>
           <p>Un hook optionnel relance l'audit après chaque fichier écrit par Claude Code, sans passer par une décision du modèle. Charger un skill dépend du modèle ; exécuter un hook, non.</p>
         </div>
+        <div>
+          <h3>Les référentiels voisins, selon la tâche</h3>
+          <p>Une interface fait ouvrir le RGAA 5, une fonction qui appelle un modèle le RIA31, une page publique les règles Opquast. Claude cite le référentiel et le numéro de l'entrée, et liste ce qui demande un test humain : contraste mesuré, lecteur d'écran. Aucun script ne vérifie ces référentiels.</p>
+        </div>
+        <div>
+          <h3>Aussi pour ce qui n'est pas du code</h3>
+          <p>Un compte rendu, un e-mail à quarante personnes, trois captures d'écran : Claude choisit le texte avant le fichier joint, le lien partagé avant quarante copies, l'image recadrée et compressée. Il cite la règle ou l'entrée Opquast Green IT qu'il applique.</p>
+        </div>
       </div>
     </section>
 
@@ -494,7 +502,8 @@ cd green-claude && ./install.sh</code></pre>
     <section aria-labelledby="contenu-titre">
       <h2 id="contenu-titre">Ce que contient le projet</h2>
       <ul>
-        <li>Un skill Claude Code qui s'invoque tout seul dès qu'il s'agit d'écrire ou de revoir du code.</li>
+        <li>Un skill Claude Code qui s'invoque tout seul dès qu'il s'agit d'écrire ou de revoir du code, de construire une interface, d'ajouter une fonction d'IA ou de préparer un document.</li>
+        <li>Six référentiels voisins que Claude lit selon la tâche : RGAA 5 (bêta), RIA31, chartes Numérique Responsable et IA Responsable de l'INR, règles et checklists Opquast, passage du RGESN 2022 au RGESN 2024.</li>
         <li>131 règles d'éco-conception couvrant les 9 familles du <a href="https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/">RGESN 2024</a>, dont l'Algorithmie et l'IA frugale, reliées au <a href="https://gr491.isit-europe.org/">GR491</a>, avec des règles complémentaires sourcées du <a href="https://w3c.github.io/sustainableweb-wsg/">W3C Web Sustainability Guidelines</a> et des seuils repris de <a href="https://github.com/YellowLabTools/YellowLabTools">YellowLabTools</a>.</li>
         <li>137 règles propres à un langage ou un framework, chargées seulement quand un fichier de ce langage est en jeu.</li>
         <li>13 pratiques d'usage responsable maintenues par le projet, sans attribution personnelle non vérifiée.</li>
@@ -534,7 +543,7 @@ skills/green-claude/scripts/eco-conformite.sh --init   # préparer les déclarat
           <p>Vous lancez la commande à la fin d'un développement. Aucun hook ni job CI ne la déclenche. Si vous la relancez sur le même commit avec les mêmes fichiers <code>.green-claude/</code>, vous obtenez le même résultat.</p>
         </div>
       </div>
-      <p>L'évaluation peut aussi nourrir vos travaux sur le GR491, le RGAA, Opquast, le <a href="https://ref-ia.isit-europe.org/">RIA31</a> et les chartes <a href="https://charter.isit-europe.org/charte-numerique-responsable/">Numérique Responsable</a> et <a href="https://charter.isit-europe.org/charte-ia/">IA Responsable</a> de l'INR. Claude consulte ces référentiels à votre demande, y compris le RGAA 5 en version bêta. Le taux porte sur le seul RGESN 2024.</p>
+      <p>L'évaluation peut aussi nourrir vos travaux sur le GR491, le RGAA, Opquast, le <a href="https://ref-ia.isit-europe.org/">RIA31</a> et les chartes <a href="https://charter.isit-europe.org/charte-numerique-responsable/">Numérique Responsable</a> et <a href="https://charter.isit-europe.org/charte-ia/">IA Responsable</a> de l'INR. Claude ouvre ces référentiels quand la tâche entre dans leur périmètre, y compris le RGAA 5 en version bêta. Le taux porte sur le seul RGESN 2024.</p>
       <p>Le document n'engage ni l'INR ni les auteurs des référentiels. Détails : <a href="https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.fr.md#certificat-de-conformité">Certificat de conformité</a>.</p>
     </section>
 

@@ -4,13 +4,17 @@ description: |
   Use when Claude writes, modifies or reviews code, and especially when the task
   touches performance or weight: "it's slow", "optimise this query", N+1
   queries, pagination, caching, polling, bundle or image size, payloads,
-  dependencies, file formats, or the choice of a framework or AI model. Also
-  use for a sobriety audit ("eco-design audit", "check this code for sobriety",
+  dependencies, file formats, or the choice of a framework or AI model. Use
+  when the task builds or changes a user interface (accessibility, RGAA), adds
+  or evaluates an AI feature (RIA31, responsible AI), or produces a deliverable
+  that is not code: a document, slides, an e-mail, a data export. Also use for
+  a sobriety audit ("eco-design audit", "check this code for sobriety",
   "--eco-check", "RGESN", "GR491", "green IT", "audit éco-conception",
-  "vérifie la sobriété de ce code", "écoconception"), or via /green-claude to
+  "vérifie la sobriété de ce code", "écoconception", "numérique responsable",
+  "Opquast"), or via /green-claude to
   walk through the rule checklist.
 author: Institut du Numérique Responsable
-version: 1.9.0
+version: 1.10.0
 license: CC-BY-4.0 (content); Apache-2.0 (scripts); see LICENSE
 user-invocable: true
 ---
@@ -45,7 +49,7 @@ edition (https://github.com/Institut-du-Numerique-Responsable/green-claude).
 
 | Mode | Trigger | Action |
 |---|---|---|
-| Proactive (default) | Always, as soon as you write or modify code | Apply the relevant families, unprompted; read `rules/<family>.md` |
+| Proactive (default) | Always, as soon as you write or modify code, or produce another deliverable | Apply the relevant families, unprompted; read `rules/<family>.md` |
 | Audit | "eco-design audit", "check the sobriety", `--eco-check` | Review the files against the family and language rules (see *Audit mode*) |
 | Browse | `/green-claude` (`/green-claude:green-claude` when installed as a plugin) | Full checklist: every file in `rules/` |
 
@@ -127,8 +131,28 @@ and **deliver what was asked**. A user who requested two-second polling with
 their eyes open is making a decision, not a mistake.
 
 While writing code, stay quiet: apply the rules and mention only what the user
-would otherwise be surprised by. One line at the end, naming the rule id, beats
-a running commentary on every rule you honoured.
+would otherwise be surprised by. One line at the end, naming the rule id and
+the framework entry it serves (`ECO-UX-01`, RGESN 4.1), beats a running
+commentary on every rule you honoured. `--rules` prints that entry at the end
+of each line.
+
+## When the deliverable is not code
+
+The rules are worded for services. They hold for anything someone stores,
+sends and opens:
+
+| Deliverable | Apply |
+|---|---|
+| Document, report, minutes | Text first: Markdown, HTML or CSV before docx or xlsx, and PDF when the layout must stay fixed (`ECO-CONT-06`, RGESN 5.7). Real headings, lists and tables, so a screen reader and a search both work (`ECO-UX-08`). |
+| Image, screenshot, chart | Crop to the part that informs, size it to its display slot, compress it. Twelve numbers stay a table (`ECO-CONT-01`, `ECO-UX-06`). |
+| E-mail, message | Only the people concerned, one link to a shared copy in place of an attachment per recipient, the earlier thread trimmed, any attachment compressed (Opquast Green IT 53, 54, 56, 59, 60). |
+| Slides, audio, video | The lightest medium that carries the information: text, then image, then audio, then video (`ECO-UX-06`, RGESN 4.7). Printed slides go several to a page, both sides (Opquast Green IT 43, 48). |
+| Anything a model would generate | Check that the task needs a model, and take the smallest that clears the quality bar (`ECO-ALGO-08`, `ECO-ALGO-19`). |
+
+State a weight or a size limit as your own choice unless a framework entry
+gives it.
+
+## The conversation itself
 
 For the conversation itself, apply the project-maintained responsible-use
 practices: keep only useful context and retrieve details on demand. Present them
