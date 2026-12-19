@@ -29,6 +29,10 @@ REPO = "https://github.com/Institut-du-Numerique-Responsable/green-claude"
 # instead (refusal of 9d6534c, 2026-12-14). The author keeps no url, as in the
 # live v1.4.0. Headings use the name shown on the listing.
 DISPLAY_NAME = "Green Skill"
+# A submission from an organization that does not own the live listing is
+# refused under the name "green-claude" (validation of a4df748, 2026-12-19):
+# this edition carries its own plugin name. The skill keeps its name.
+PLUGIN_NAME = "green-skill"
 FAMILIES = ["strategy", "specifications", "architecture", "ux", "content",
             "frontend", "backend", "hosting", "algorithms", "hosting for ai"]
 ALLOWED = {".md", ".txt", ".json", ".yaml", ".yml", ".png"}
@@ -115,6 +119,7 @@ def skill_md(repl: dict) -> str:
     text, n = re.subn(r"<!-- full:(\w+) -->\n(.*?)\n<!-- /full:\1 -->", swap, text, flags=re.S)
     if n != 8:
         sys.exit(f"SKILL.md: expected 8 full: blocks, found {n}")
+    text = text.replace("/green-claude:green-claude", f"/{PLUGIN_NAME}:green-claude")
     return text.replace("\n# Green Claude\n", f"\n# {DISPLAY_NAME}\n", 1)
 
 
@@ -140,6 +145,7 @@ def build(dest: Path) -> None:
         skill_md(replacements(n_eco, n_lang, len(lang_files), n_usage, n_tok)), encoding="utf-8")
 
     manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    manifest["name"] = PLUGIN_NAME
     manifest["displayName"] = DISPLAY_NAME
     manifest["author"] = {"name": manifest["author"]["name"]}
     manifest["license"] = "CC-BY-4.0"  # no Apache-2.0 code in this edition
@@ -160,9 +166,12 @@ ce dossier à la main : modifiez la source puis relancez le script.
 Cette édition contient le skill et ses {n_eco + n_lang + n_usage + n_tok} règles en
 Markdown. Elle ne contient ni script d'audit ni hook.
 
+Données : ce plugin n'envoie aucune donnée et n'appelle aucun serveur. Il ne
+contient que du texte, que Claude lit pendant la session.
+
 Installation depuis l'annuaire :
 
-    /plugin install green-claude@anthropic-plugin-directory
+    /plugin install {PLUGIN_NAME}@anthropic-plugin-directory
 
 Pour l'édition complète, avec audit et hooks :
 

@@ -144,8 +144,7 @@ of each line.
 
 ## When the deliverable is not code
 
-The rules are worded for services. They hold for anything someone stores,
-sends and opens:
+The rules name services. Apply them to any file someone will send or store:
 
 | Deliverable | Apply |
 |---|---|
@@ -220,13 +219,13 @@ criteria in user stories"...) are process rules, listed via
 
 `bash "$SKILL_DIR/scripts/eco-conformite.sh"` writes `CERTIFICAT-ECOCONCEPTION.md`, an eco-design maturity evaluation read on the grid of the 78 RGESN 2024 criteria. Run it only when the user asks for it explicitly ("délivre le certificat", "certificat de conformité", `/green-claude certificat`). Never run it on your own, after an edit, or from a hook.
 
-Read `references/certificat.md` before you run it: options, how the rate is computed, and what to do when most criteria have no declaration.
+Read `references/certificat.md` before you run it. It gives the options, the rate formula and the steps to take when most criteria have no declaration.
 
 Hand the user the certificate path and the verdict exactly as printed. Do not round up the rate or soften a non-conformity. Tell the user the document evaluates eco-design maturity and counts as neither an audit nor an RGESN certificate.
 
 ## Related frameworks (read by scope)
 
-`eco-audit.sh` checks code against the RGESN and the GR491. No script checks the frameworks below, so you apply their entries yourself. When a task enters one of these scopes, load the family and language rules first (`--rules`), then open the file before you write and read only the sections the task touches (`grep -n "^## " <file>` lists them):
+`eco-audit.sh` checks code against the RGESN and the GR491. No script checks the frameworks below: you apply their entries. When a task enters one of these scopes, load the family and language rules first (`--rules`), then open the file before you write and read only the sections the task touches (`grep -n "^## " <file>` lists them):
 
 | The task | Read in `references/` | What to do with it |
 |---|---|---|
