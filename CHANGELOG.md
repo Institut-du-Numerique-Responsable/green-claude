@@ -9,7 +9,7 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 ### Modifié
 
 - Page web et SKILL.md : phrases ajoutées en 1.10.0 réécrites à la voix active, sans énumération à trois termes.
-- Édition annuaire : le plugin s'appelle `green-skill`, car l'annuaire refuse le nom `green-claude` à une organisation qui ne détient pas la fiche en ligne. Son README précise qu'il n'envoie aucune donnée. Le skill garde son nom.
+- Édition annuaire : le plugin s'appelle `ecodesign` (nom affiché « Ecodesign · INR »), car l'annuaire refuse `green-claude` et `green-skill` à une organisation qui ne détient pas la fiche en ligne. Son README précise qu'il n'envoie aucune donnée. Le skill garde son nom.
 
 ## [1.10.0] - 2026-12-19
 
