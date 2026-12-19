@@ -19,7 +19,7 @@ license: CC-BY-4.0 (content); Apache-2.0 (scripts); see LICENSE
 user-invocable: true
 ---
 
-# Green Skill
+# Ecodesign · INR
 
 **What this skill is for.** Deliver code that consumes as little as possible:
 the fewest tokens during the session, the least CPU time and memory at runtime,
@@ -51,7 +51,7 @@ edition (https://github.com/Institut-du-Numerique-Responsable/green-claude).
 |---|---|---|
 | Proactive (default) | Always, as soon as you write or modify code, or produce another deliverable | Apply the relevant families, unprompted; read `rules/<family>.md` |
 | Audit | "eco-design audit", "check the sobriety", `--eco-check` | Review the files against the family and language rules (see *Audit mode*) |
-| Browse | `/green-claude` (`/green-skill:green-claude` when installed as a plugin) | Full checklist: every file in `rules/` |
+| Browse | `/green-claude` (`/ecodesign:green-claude` when installed as a plugin) | Full checklist: every file in `rules/` |
 
 ## Before you write anything
 
@@ -306,7 +306,7 @@ user write it: a decision recorded on their behalf is a decision they never made
 
 ## Browse mode (`/green-claude`)
 
-Installed as a plugin, the command is `/green-skill:green-claude`.
+Installed as a plugin, the command is `/ecodesign:green-claude`.
 
 Checklist of the 9 RGESN families plus Hosting for AI, the 13 responsible-use practices and the 30
 token sobriety rules, with each rule's
