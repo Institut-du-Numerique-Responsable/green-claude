@@ -151,9 +151,10 @@ def build(dest: Path) -> None:
     manifest["author"] = {"name": manifest["author"]["name"]}
     manifest["license"] = "CC-BY-4.0"  # no Apache-2.0 code in this edition
     manifest["description"] = (
-        "Éco-conception de services numériques (RGESN 2024 / GR491 / Green Software Foundation) "
-        "appliquée pendant que Claude écrit ou revoit du code. Édition annuaire, règles en texte ; "
-        f"l'édition complète avec audit déterministe et hooks : {REPO}")
+        "Green IT et éco-conception par l'Institut du Numérique Responsable (INR) : "
+        f"{n_eco + n_lang + n_usage + n_tok} règles RGESN 2024 / GR491 appliquées pendant que Claude "
+        "écrit ou revoit du code. Anciennement Green Claude. Édition annuaire, règles en texte ; "
+        f"édition complète avec audit et hooks : {REPO}")
     (dest / ".claude-plugin" / "plugin.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copy(ROOT / ".claude-plugin" / "icon.png", dest / ".claude-plugin" / "icon.png")
