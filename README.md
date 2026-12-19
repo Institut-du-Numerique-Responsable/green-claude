@@ -73,6 +73,7 @@ Three ways to use it:
 |---|---|
 | Have Claude write sober code by default | Install the skill; explicitly request its use when needed |
 | Audit an existing file | Just ask: *"eco-design audit of this file"* |
+| Prepare a sober document, e-mail or slide deck | Ask as usual: Claude picks the lightest format and cites the rule |
 | See the full checklist | Type `/green-claude` |
 
 The audit uses local patterns and detectors, without calling a model for detection. Interpreting its results with Claude consumes tokens.
@@ -238,7 +239,7 @@ A declaration never overrides a defect the audit found: the criterion stays non 
 
 **What the certificate is.** A tooled evaluation of eco-design maturity, reproducible on the cited commit. It counts as neither an audit, an RGESN certificate nor a label, and it binds neither INR nor the authors of the reference frameworks.
 
-**Neighbouring frameworks.** On request, Claude can also draw on the [RGAA 5](skills/green-claude/references/rgaa-5.md) (beta; RGAA 4.1.2 stays in force), the INR's [RIA31](skills/green-claude/references/ria31.md), the [INR charters on digital responsibility and AI](skills/green-claude/references/chartes-inr.md) [35 Opquast rules](skills/green-claude/references/opquast-ecoconception.md) and the [Opquast Green IT, Webperf and mobile checklists](skills/green-claude/references/opquast-checklists.md). If you hold a NumEcoDiag diagnosis, the [RGESN 2022 to 2024 table](skills/green-claude/references/rgesn-2022.md) helps you carry it over. Green Claude does not check these frameworks: the certificate cites them without assessing them.
+**Neighbouring frameworks.** Claude opens a neighbouring framework as soon as the task enters its scope: the [RGAA 5](skills/green-claude/references/rgaa-5.md) for an interface (beta; RGAA 4.1.2 stays in force), the INR's [RIA31](skills/green-claude/references/ria31.md) for a feature that calls a model, the [35 Opquast rules](skills/green-claude/references/opquast-ecoconception.md) for a public page, the [Opquast Green IT, Webperf and mobile checklists](skills/green-claude/references/opquast-checklists.md) for equipment, printing and e-mail, and the [INR charters on digital responsibility and AI](skills/green-claude/references/chartes-inr.md). It cites the framework and the entry number (`RGAA 5 11.1`, `RIA31 25`, `Opquast 124`) and lists what needs a human test. If you hold a NumEcoDiag diagnosis, the [RGESN 2022 to 2024 table](skills/green-claude/references/rgesn-2022.md) helps you carry it over. Green Claude does not check these frameworks: the certificate cites them without assessing them.
 
 **When to run it.** On demand, at the end of a development. No hook, pre-commit or CI job runs `eco-conformite.sh`. The repository's CI runs only `test-eco-conformite.sh`, the script's own tests.
 
@@ -475,7 +476,7 @@ These hooks wire into `~/.claude/settings.json`. If you answer "y", `install.sh`
 |---|---|
 | `eco-audit.sh <file>...` | Full audit: one block per finding with `file:line`, recommendation, corrected example and the rule's `Note`. |
 | `eco-audit.sh --compact <file>...` | One line per finding: `[impact] ID title — file:line — recommendation`. The skill uses it first, then the full audit on the files it keeps. |
-| `eco-audit.sh --rules [name...]` | Compact rules for a family (`backend`, `ux`…), a language (`python`), a file (`src/App.tsx`), `usage`, `tokens` or `all`. With no name, lists what exists. |
+| `eco-audit.sh --rules [name...]` | Compact rules for a family (`backend`, `ux`…), a language (`python`), a file (`src/App.tsx`), `usage`, `tokens` or `all`. Each line ends with the rule's RGESN criterion (`[RGESN 4.1]`). With no name, lists what exists. |
 | `eco-audit.sh --list-rules [language]` | Process rules with no detectable pattern, or the full checklist of one language. |
 | `eco-audit.sh --list-langs` | Covered languages and their globs. |
 | `eco-audit.sh -h`, `--help` | Usage. |

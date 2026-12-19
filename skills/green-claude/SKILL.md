@@ -4,13 +4,17 @@ description: |
   Use when Claude writes, modifies or reviews code, and especially when the task
   touches performance or weight: "it's slow", "optimise this query", N+1
   queries, pagination, caching, polling, bundle or image size, payloads,
-  dependencies, file formats, or the choice of a framework or AI model. Also
-  use for a sobriety audit ("eco-design audit", "check this code for sobriety",
+  dependencies, file formats, or the choice of a framework or AI model. Use
+  when the task builds or changes a user interface (accessibility, RGAA), adds
+  or evaluates an AI feature (RIA31, responsible AI), or produces a deliverable
+  that is not code: a document, slides, an e-mail, a data export. Also use for
+  a sobriety audit ("eco-design audit", "check this code for sobriety",
   "--eco-check", "RGESN", "GR491", "green IT", "audit éco-conception",
-  "vérifie la sobriété de ce code", "écoconception"), or via /green-claude to
+  "vérifie la sobriété de ce code", "écoconception", "numérique responsable",
+  "Opquast"), or via /green-claude to
   walk through the rule checklist.
 author: Institut du Numérique Responsable
-version: 1.9.0
+version: 1.10.0
 license: CC-BY-4.0 (content); Apache-2.0 (scripts); see LICENSE
 user-invocable: true
 ---
@@ -48,7 +52,7 @@ themselves. `eco-audit.sh --rules` prints what you need, one line per rule (see
 <!-- full:quickref -->
 | Mode | Trigger | Action |
 |---|---|---|
-| Proactive (default) | Always, as soon as you write or modify code | Apply the relevant families from `ecoconception.json`, unprompted; load them with `eco-audit.sh --rules <family>` |
+| Proactive (default) | Always, as soon as you write or modify code, or produce another deliverable | Apply the relevant families from `ecoconception.json`, unprompted; load them with `eco-audit.sh --rules <family>` |
 | Audit | "eco-design audit", "check the sobriety", `--eco-check` | `bash "$SKILL_DIR/scripts/eco-audit.sh" --compact file1 file2 ...` (see *Finding the scripts*) |
 | Browse | `/green-claude` (`/green-claude:green-claude` when installed as a plugin) | Full checklist of the 9 RGESN families plus Hosting for AI, 13 responsible-use practices and 30 token sobriety rules: `eco-audit.sh --rules all` |
 <!-- /full:quickref -->
@@ -133,8 +137,28 @@ and **deliver what was asked**. A user who requested two-second polling with
 their eyes open is making a decision, not a mistake.
 
 While writing code, stay quiet: apply the rules and mention only what the user
-would otherwise be surprised by. One line at the end, naming the rule id, beats
-a running commentary on every rule you honoured.
+would otherwise be surprised by. One line at the end, naming the rule id and
+the framework entry it serves (`ECO-UX-01`, RGESN 4.1), beats a running
+commentary on every rule you honoured. `--rules` prints that entry at the end
+of each line.
+
+## When the deliverable is not code
+
+The rules are worded for services. They hold for anything someone stores,
+sends and opens:
+
+| Deliverable | Apply |
+|---|---|
+| Document, report, minutes | Text first: Markdown, HTML or CSV before docx or xlsx, and PDF when the layout must stay fixed (`ECO-CONT-06`, RGESN 5.7). Real headings, lists and tables, so a screen reader and a search both work (`ECO-UX-08`). |
+| Image, screenshot, chart | Crop to the part that informs, size it to its display slot, compress it. Twelve numbers stay a table (`ECO-CONT-01`, `ECO-UX-06`). |
+| E-mail, message | Only the people concerned, one link to a shared copy in place of an attachment per recipient, the earlier thread trimmed, any attachment compressed (Opquast Green IT 53, 54, 56, 59, 60). |
+| Slides, audio, video | The lightest medium that carries the information: text, then image, then audio, then video (`ECO-UX-06`, RGESN 4.7). Printed slides go several to a page, both sides (Opquast Green IT 43, 48). |
+| Anything a model would generate | Check that the task needs a model, and take the smallest that clears the quality bar (`ECO-ALGO-08`, `ECO-ALGO-19`). |
+
+State a weight or a size limit as your own choice unless a framework entry
+gives it.
+
+## The conversation itself
 
 For the conversation itself, apply the project-maintained responsible-use
 practices: keep only useful context and retrieve details on demand. Present them
@@ -194,30 +218,28 @@ criteria in user stories"...) are process rules, listed via
 
 ## Conformity certificate (on request only)
 
-`bash "$SKILL_DIR/scripts/eco-conformite.sh"` writes `CERTIFICAT-ECOCONCEPTION.md`, an eco-design maturity evaluation read on the grid of the 78 RGESN 2024 criteria. It is neither an audit nor an RGESN certificate; it can support an RGESN approach. Options: `--seuil N` (threshold in %), `--sortie FILE|-`, `--init`, and paths to limit the scope.
+`bash "$SKILL_DIR/scripts/eco-conformite.sh"` writes `CERTIFICAT-ECOCONCEPTION.md`, an eco-design maturity evaluation read on the grid of the 78 RGESN 2024 criteria. Run it only when the user asks for it explicitly ("délivre le certificat", "certificat de conformité", `/green-claude certificat`). Never run it on your own, after an edit, or from a hook.
 
-Run it only when the user asks for it explicitly ("délivre le certificat", "certificat de conformité", `/green-claude certificat`). Never run it on your own, after an edit, or from a hook. It is an evaluation for the end of a development. Do not repeat it while you code.
+Read `references/certificat.md` before you run it: options, how the rate is computed, and what to do when most criteria have no declaration.
 
-The rate is conformes / (conformes + non conformes + non évalués), unweighted, against a 60 % threshold by default (`--seuil`, or `seuil` in `.green-claude/conformite.json`). A criterion nobody assessed counts as non conforme. When the rate is low because most criteria have no declaration, run `eco-conformite.sh --init`: it writes `.green-claude/conformite.json` with an empty entry for each unassessed criterion. Ask the user for the status, justification and proof of each one, then rerun. A declaration never overrides a defect the audit found.
+Hand the user the certificate path and the verdict exactly as printed. Do not round up the rate or soften a non-conformity. Tell the user the document evaluates eco-design maturity and counts as neither an audit nor an RGESN certificate.
 
-The feature is in testing: its rules, statuts and threshold may change. When you hand over the document, tell the user it evaluates eco-design maturity and counts as neither an audit nor an RGESN certificate.
+## Related frameworks (read by scope)
 
-Hand the user the certificate path and the verdict exactly as printed. Do not round up the rate, soften a non-conformity or call the document an audit or an RGESN certificate: it is a tooled evaluation of eco-design maturity, reproducible on the cited commit.
+`eco-audit.sh` checks code against the RGESN and the GR491. No script checks the frameworks below, so you apply their entries yourself. When a task enters one of these scopes, load the family and language rules first (`--rules`), then open the file before you write and read only the sections the task touches (`grep -n "^## " <file>` lists them):
 
-## Related frameworks (on request only)
+| The task | Read in `references/` | What to do with it |
+|---|---|---|
+| Writes or changes HTML, a component, a form, a media player or a mobile screen | `rgaa-5.md`, the themes touched: 1 images, 3 colours, 5 tables, 7 scripts, 8 mandatory elements, 11 forms, 12 navigation | Satisfy in code every criterion the code can satisfy. List the ones that need a human test: measured contrast, screen reader |
+| Adds, buys or evaluates a feature that calls a model | `ria31.md`: questions 4 to 6 before building, 25 and 28 for the interface, 33 to 41 for the backend and the data | Build what the code can carry: the AI role announced, generated content labelled, a human way out. Ask the user for the proofs |
+| Builds a page or a site for the public | `opquast-ecoconception.md` | Its first table names the entries a Green Claude rule already covers. Apply the others by hand |
+| Touches equipment, printing, e-mail, governance or the mobile web | `opquast-checklists.md`, its list of outdated rules first | Cite the checklist and the number |
+| Names a commitment of an INR charter | `chartes-inr.md` | Say what Green Claude brings and what proof the organisation still owes |
+| Resumes a NumEcoDiag or RGESN 2022 diagnostic | `rgesn-2022.md` | Map each criterion through the table, never by its number |
 
-Green Claude checks code against the RGESN and the GR491. These files give you the neighbouring frameworks to advise from. Read one when the user names the framework or when the decision falls in its scope, and only the section you need:
+When two entries disagree, the RGESN 2024 wins over an Opquast checklist of 2012 or 2015. The RGAA 4.1.2 stays the version in force for an accessibility declaration: the RGAA 5 is a beta. No sobriety gain justifies a loss of accessibility or security (NR-TOK-027).
 
-| File in `references/` | Content |
-|---|---|
-| `rgaa-5.md` | 126 accessibility criteria of the RGAA 5. Beta: RGAA 4.1.2 stays in force |
-| `ria31.md` | INR framework for ethical and responsible AI, 41 questions with expected proof |
-| `chartes-inr.md` | Commitments of the INR charters, Numérique Responsable and IA Responsable |
-| `opquast-ecoconception.md` | 35 Opquast rules tagged eco-design (version 5) |
-| `opquast-checklists.md` | Opquast Green IT, Webperf (2012) and mobile web (2015): equipment, print, email, governance. Read its list of outdated rules first |
-| `rgesn-2022.md` | From the 79 criteria of 2022 (NumEcoDiag sheet) to the 78 of 2024 |
-
-No script checks these frameworks. Cite the framework and the criterion number, ask for the proof you cannot see in the code, and never state that a project complies with them.
+Cite an entry as framework and number: `RGAA 5 11.1`, `RIA31 25`, `Opquast 124`. Ask for the proof you cannot see in the code, and never state that a project complies with one of these frameworks.
 
 <!-- /full:scripts -->
 

@@ -72,7 +72,7 @@ as text, without the deterministic audit script and the hooks of the full
 edition ({REPO}).""",
         "quickref": """| Mode | Trigger | Action |
 |---|---|---|
-| Proactive (default) | Always, as soon as you write or modify code | Apply the relevant families, unprompted; read `rules/<family>.md` |
+| Proactive (default) | Always, as soon as you write or modify code, or produce another deliverable | Apply the relevant families, unprompted; read `rules/<family>.md` |
 | Audit | "eco-design audit", "check the sobriety", `--eco-check` | Review the files against the family and language rules (see *Audit mode*) |
 | Browse | `/green-claude` (`/green-claude:green-claude` when installed as a plugin) | Full checklist: every file in `rules/` |""",
         "scripts": f"""## Audit mode

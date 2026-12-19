@@ -172,7 +172,11 @@ fi
 # compacte, pour la même information utile.
 if [ "${1:-}" = "--rules" ]; then
     shift
-    COMPACT='.categories[] | "## \(.name)", (.rules[] | "[\(.impact)] \(.id) \(.title) — \(.recommendation // .how)")'
+    # Le critère RGESN ferme la ligne : le modèle cite l'entrée du référentiel
+    # sans ouvrir les 1 959 lignes de references/rgesn-2024.md. Un renvoi « N.x »
+    # (la famille seule) est omis, le titre de section le donne déjà.
+    REF='def ref: ([(.rgesn_ref // "") | scan("[0-9]+\\.[0-9]+")] | if length > 0 then " [RGESN " + join(", ") + "]" else "" end);'
+    COMPACT="$REF"' .categories[] | "## \(.name)", (.rules[] | "[\(.impact)] \(.id) \(.title) — \(.recommendation // .how)\(ref)")'
     # Les règles de sobriété des tokens portent une priorité, pas un impact,
     # et le format du bilan de session exigé par NR-TOK-030.
     TOKENS='(.categories[] | "## \(.name)", (.rules[] | "[\(.priority)] \(.id) \(.title) — \(.recommendation)")), "## Session report (NR-TOK-030)", .metadata.report_format'
@@ -219,10 +223,10 @@ EOF
             [ "$found" -eq 1 ] || echo "No language rules for $name: the cross-cutting families still apply."
         else
             # Famille transverse, par préfixe : « ux » pour « 4. UX/UI ».
-            out="$(jq -r --arg f "$key" '
+            out="$(jq -r --arg f "$key" "$REF"'
                 .categories[]
                 | select(.name | sub("^[0-9]+\\. "; "") | ascii_downcase | startswith($f))
-                | "## \(.name)", (.rules[] | "[\(.impact)] \(.id) \(.title) — \(.recommendation)")' "$RULES_FILE")"
+                | "## \(.name)", (.rules[] | "[\(.impact)] \(.id) \(.title) — \(.recommendation)\(ref)")' "$RULES_FILE")"
             if [ -n "$out" ]; then
                 printf '%s\n' "$out"
             elif [ "$base" != "$name" ] || { load_audit_extensions && is_auditable_file "$name"; }; then

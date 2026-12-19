@@ -4,8 +4,22 @@
 
 - Source : © Opquast, <https://checklists.opquast.com/fr/qualite-numerique/>, extraction du 17 juillet 2026.
 - Licence de ce fichier : CC BY-SA 4.0, <https://creativecommons.org/licenses/by-sa/4.0/>.
-- Modifications : sélection de règles, regroupement par thème. Format : numéro Opquast, règle, phases.
+- Modifications : sélection de règles, regroupement par thème, table de correspondance avec les règles Green Claude (lecture de ce projet, non validée par Opquast). Format : numéro Opquast, règle, phases.
 - `eco-audit.sh` ne vérifie pas cette checklist.
+
+## Règles qu'une règle Green Claude couvre déjà
+
+| Opquast | Règle Green Claude | Vérifiée par `eco-audit.sh` |
+|---|---|---|
+| 20, 175 | `ECO-UX-11` (résilier aussi vite que s'inscrire) | non, à lire dans le parcours |
+| 119 | `ECO-CONT-01` (image à la taille d'affichage) | en partie |
+| 124, 125 | `ECO-UX-01` (pas de lecture automatique) | oui |
+| 147, 148 | `ECO-CONT-06` (format et poids affichés près du lien) | non |
+| 226 | `ECO-HEB-02` (compression HTTP) | non, à lire dans la configuration du serveur |
+| 227 | `ECO-HEB-03` (cache HTTP) | non, à lire dans la configuration du serveur |
+| 229, 230 | `ECO-FRONT-03` (minification) | non, à lire dans la configuration du build |
+
+Les 24 autres règles n'ont pas d'équivalent : appliquez-les à la main quand la page les concerne, et citez le numéro Opquast.
 
 ## Contenus et éditorial
 
