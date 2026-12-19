@@ -1,5 +1,5 @@
 {
-  "name": "green-claude",
+  "name": "green-skill",
   "description": "Éco-conception de services numériques (RGESN 2024 / GR491 / Green Software Foundation) appliquée pendant que Claude écrit ou revoit du code. Édition annuaire, règles en texte ; l'édition complète avec audit déterministe et hooks : https://github.com/Institut-du-Numerique-Responsable/green-claude",
   "keywords": [
     "eco-design",
