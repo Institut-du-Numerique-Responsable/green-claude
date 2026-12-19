@@ -1,6 +1,6 @@
 {
   "name": "ecodesign",
-  "description": "Éco-conception de services numériques (RGESN 2024 / GR491 / Green Software Foundation) appliquée pendant que Claude écrit ou revoit du code. Édition annuaire, règles en texte ; l'édition complète avec audit déterministe et hooks : https://github.com/Institut-du-Numerique-Responsable/green-claude",
+  "description": "Green IT et éco-conception par l'Institut du Numérique Responsable (INR) : 311 règles RGESN 2024 / GR491 appliquées pendant que Claude écrit ou revoit du code. Anciennement Green Claude. Édition annuaire, règles en texte ; édition complète avec audit et hooks : https://github.com/Institut-du-Numerique-Responsable/green-claude",
   "keywords": [
     "eco-design",
     "sustainable AI",
