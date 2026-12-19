@@ -28,11 +28,12 @@ REPO = "https://github.com/Institut-du-Numerique-Responsable/green-claude"
 # publisher that is not Verified to keep the live name and set displayName
 # instead (refusal of 9d6534c, 2026-12-14). The author keeps no url, as in the
 # live v1.4.0. Headings use the name shown on the listing.
-DISPLAY_NAME = "Green Skill"
+DISPLAY_NAME = "Ecodesign · INR"
 # A submission from an organization that does not own the live listing is
-# refused under the name "green-claude" (validation of a4df748, 2026-12-19):
-# this edition carries its own plugin name. The skill keeps its name.
-PLUGIN_NAME = "green-skill"
+# refused under "green-claude", and under "green-skill" as NAME_CONFUSABLE
+# (validations of a4df748 and 0c0c987, 2026-12-19): this edition carries a
+# plugin name that does not reduce to "green". The skill keeps its name.
+PLUGIN_NAME = "ecodesign"
 FAMILIES = ["strategy", "specifications", "architecture", "ux", "content",
             "frontend", "backend", "hosting", "algorithms", "hosting for ai"]
 ALLOWED = {".md", ".txt", ".json", ".yaml", ".yml", ".png"}

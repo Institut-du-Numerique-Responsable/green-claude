@@ -1,4 +1,4 @@
-# Green Skill, édition annuaire
+# Ecodesign · INR, édition annuaire
 
 Version générée par `scripts/build-directory-edition.py` à partir de
 `skills/green-claude/` pour l'annuaire de plugins d'Anthropic. Ne modifiez pas
@@ -12,7 +12,7 @@ contient que du texte, que Claude lit pendant la session.
 
 Installation depuis l'annuaire :
 
-    /plugin install green-skill@anthropic-plugin-directory
+    /plugin install ecodesign@anthropic-plugin-directory
 
 Pour l'édition complète, avec audit et hooks :
 
