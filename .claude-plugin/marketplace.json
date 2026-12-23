@@ -25,8 +25,8 @@
     {
       "name": "perf-sentinel",
       "source": {
-        "source": "github",
-        "repo": "Institut-du-Numerique-Responsable/perf-sentinel-claude"
+        "source": "url",
+        "url": "https://github.com/Institut-du-Numerique-Responsable/perf-sentinel-claude.git"
       },
       "description": "Writes performance integration tests that surface N+1, redundant and slow I/O before production, and ranks production findings from Perf Sentinel Hub to fix.",
       "category": "performance",
