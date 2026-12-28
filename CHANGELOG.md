@@ -8,6 +8,11 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- `eco-live.sh <url>` mesure une page en ligne : réponses servies sans compression, cache absent ou trop court, police d'icônes complète. L'audit statique ne lit que le code et ne voyait pas la réponse du serveur.
+- `ECO-UX-17` signale un champ de formulaire sans étiquette (RGAA 11.1), y compris dans les gabarits PHP.
+- `ECO-HEB-02` lit les fichiers `.htaccess` et `.conf`, et signale une compression qui oublie le HTML, le CSS ou le JavaScript. La règle n'avait aucune détection.
+- `ECO-CONT-03` signale une police d'icônes chargée en entier (Dashicons, Font Awesome, Material Icons, Bootstrap Icons).
+- SKILL.md : mesurer la page après déploiement, et ne déclarer une compression ou un contraste conforme qu'avec une mesure.
 - Guide en français et en anglais dans `docs/guide/` : 13 pages par langue pour les utilisateurs et les contributeurs, publiées sur le site et ajoutées au sitemap. `scripts/publish-wiki.py` les recopie dans le wiki GitHub.
 
 ### Modifié

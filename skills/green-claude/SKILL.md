@@ -35,7 +35,7 @@ code you leave behind runs on every user's machine, on every request, for years.
 Both matter; only one of them stops when the conversation does.
 
 <!-- full:rulesets -->
-Four rule sets: `rules/ecoconception.json` (131 rules, RGESN 2024 / GR491 /
+Four rule sets: `rules/ecoconception.json` (132 rules, RGESN 2024 / GR491 /
 Green Software Foundation / W3C WSG) while you write or modify code,
 `rules/langages/*.json` (137 rules across 24 languages and frameworks) for the language you're
 working in, and, during the conversation itself, `rules/usage.json` (13
@@ -206,7 +206,7 @@ deterministic script (grep/awk) with no reasoning cost for detection. It prints
 one line per candidate: impact, rule id, title, `file:line` and the fix. Rerun
 without `--compact` on the files you keep: the full block adds the corrected
 example and the rule's `Note`, which you need before giving a verdict. Run it rather than
-grepping by hand: it carries 311 rules, their thresholds, their per-language
+grepping by hand: it carries 312 rules, their thresholds, their per-language
 scoping and their known false positives, none of which a hand-written grep
 reproduces. Interpret and prioritize its output (High impact first), and read each
 candidate's `Note` before relaying it (see *Reporting what you find*).
@@ -214,6 +214,25 @@ candidate's `Note` before relaying it (see *Reporting what you find*).
 Rules with no detectable pattern ("measure before optimizing", "environmental
 criteria in user stories"...) are process rules, listed via
 `bash "$SKILL_DIR/scripts/eco-audit.sh" --list-rules` rather than searched by grep.
+
+### After deployment, measure the page
+
+`eco-audit.sh` reads source files. It cannot see what the server sends, the
+computed contrast of a link, or a field that JavaScript reveals. When a task
+builds or changes a public site, or its server configuration, measure the page
+once it is online:
+
+`bash "$SKILL_DIR/scripts/eco-live.sh" https://example.org/page/`
+
+It fetches the page and its own CSS and JS, then reports responses served
+uncompressed, short or missing cache policies, and full icon fonts. Run it only
+on a URL the user named. On a 403, say the page was not read; `--user-agent` is
+for a site the user runs.
+
+Before you write "compression enabled" or "WCAG contrast met" in a page or a
+report, hold the measurement that shows it. For contrast, images and rendered
+fields, use a browser audit such as `nr-analysis-cli`. If nobody measured, say
+"not measured".
 
 ## Conformity certificate (on request only)
 

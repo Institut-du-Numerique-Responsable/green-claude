@@ -17,7 +17,7 @@
 
 Le projet fait du numérique responsable, ou du Green IT, *by design* : Claude applique les règles au moment où il écrit le code, quand les choix se font et ne coûtent encore rien à changer. Un audit mené après la mise en ligne relève les mêmes défauts quand les corriger coûte bien plus cher. Beaucoup de ces règles relèvent du bon sens paysan, que le numérique a souvent perdu en route : on ne sort pas le tracteur pour planter trois radis (une bibliothèque entière pour une seule fonction), on ne retourne pas au puits pour chaque seau (une requête SQL par ligne affichée).
 
-Un projet de l’[Institut du Numérique Responsable](https://institutnr.org) : **131 règles générales, 137 règles pour 24 langages et frameworks, 13 pratiques d’usage responsable et 30 règles de sobriété des tokens**. La démarche est présentée sur le site de l’INR : [Écoconcevoir avec un assistant de code](https://institutnr.org/ecoconcevoir-avec-un-assistant-de-code).
+Un projet de l’[Institut du Numérique Responsable](https://institutnr.org) : **132 règles générales, 137 règles pour 24 langages et frameworks, 13 pratiques d’usage responsable et 30 règles de sobriété des tokens**. La démarche est présentée sur le site de l’INR : [Écoconcevoir avec un assistant de code](https://institutnr.org/ecoconcevoir-avec-un-assistant-de-code).
 
 Le skill guide le modèle lorsqu’il est chargé ; son application n’est pas garantie à chaque réponse. L’audit détecte des problèmes potentiels à examiner, sans certifier la conformité RGESN ni mesurer une économie d’énergie. Les hooks optionnels permettent de lancer cet audit après les écritures de code prises en charge.
 
@@ -124,11 +124,11 @@ Le skill peut aider Claude à éviter ces problèmes lors de l’écriture ; l�
 
 ---
 
-## Les règles : 131 règles alignées sur les 9 familles du RGESN 2024
+## Les règles : 132 règles alignées sur les 9 familles du RGESN 2024
 
 [`skills/green-claude/rules/ecoconception.json`](skills/green-claude/rules/ecoconception.json) couvre les **9 familles** du [RGESN 2024](https://www.arcep.fr/mes-demarches-et-services/entreprises/fiches-pratiques/referentiel-general-ecoconception-services-numeriques.html) (78 critères officiels) **et une nouvelle catégorie "Hébergement pour l'IA"**. Chaque règle porte un renvoi RGESN (`rgesn_ref`) et une famille [GR491](https://gr491.isit-europe.org/) (`gr491_famille`).
 
-Précision du renvoi RGESN : les **131 règles** citent au moins un critère précis (ex. `4.8`). Chacun des 78 critères du RGESN a au moins une règle : [`references/rgesn-2024.md`](skills/green-claude/references/rgesn-2024.md) transcrit le RGESN (CC BY-SA 4.0) avec la table critère par règle, et `scripts/rgesn-crosswalk.py --check` fait échouer la CI si un critère perd sa règle.
+Précision du renvoi RGESN : les **132 règles** citent au moins un critère précis (ex. `4.8`). Chacun des 78 critères du RGESN a au moins une règle : [`references/rgesn-2024.md`](skills/green-claude/references/rgesn-2024.md) transcrit le RGESN (CC BY-SA 4.0) avec la table critère par règle, et `scripts/rgesn-crosswalk.py --check` fait échouer la CI si un critère perd sa règle.
 
 | Famille RGESN | Règles | Exemples |
 |---|---|---|
@@ -149,7 +149,7 @@ Les règles sans motif détectable (démarche, gouvernance) sont ignorées par l
 
 ## Les règles par langage : 137 règles chargées à la demande
 
-Les 131 règles ci-dessus valent quel que soit le langage. Elles fixent l'objectif sans dire comment l'atteindre en Python ou en Java : « éviter les requêtes N+1 » ne tranche pas entre `select_related`, `JOIN FETCH`, `Include` et `with()`.
+Les 132 règles ci-dessus valent quel que soit le langage. Elles fixent l'objectif sans dire comment l'atteindre en Python ou en Java : « éviter les requêtes N+1 » ne tranche pas entre `select_related`, `JOIN FETCH`, `Include` et `with()`.
 
 [`skills/green-claude/rules/langages/`](skills/green-claude/rules/langages/) descend d'un cran, avec un fichier par langage appliqué **uniquement aux fichiers de ce langage** :
 
