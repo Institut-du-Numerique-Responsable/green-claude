@@ -5,13 +5,15 @@ ref: read
 order: 4
 section: users
 nav: "Read an audit"
-title: "Read a code eco-design audit"
-description: "Understand each field of a Green Claude finding, choose what to fix first and know the limits of the audit."
+title: "How to read a code eco-design audit"
+description: "What each line of a Green Claude finding means, which defects to fix first, and why an audit with no findings does not prove your code is fine."
 ---
 
-A Green Claude audit lists likely eco-design defects, each with its impact, file, line and a sample fix. You still need to check each result in its context.
+When Green Claude audits a file, it returns a list of likely defects, each with the rule involved, the line, an estimated impact and a suggested fix. They are only likely because the script recognises patterns in the code without knowing what your application does. The final call is yours.
 
-## A finding, line by line
+## What a finding looks like
+
+Here is the audit of a file that contains an overly broad SQL query:
 
 ```
 [High] ECO-BACK-01 — Optimise SQL queries
@@ -24,39 +26,35 @@ A Green Claude audit lists likely eco-design defects, each with its impact, file
   Note           : The patterns work line by line: a SELECT * spread over several lines (SELECT\n  *\nFROM ...) is not detected, only the single-line form is.
 ```
 
-| Field | Meaning |
+The first line gives the impact (`High`, `Medium` or `Low`), the rule identifier and its title. The other fields are:
+
+| Field | What it holds |
 | ----- | ------- |
-| `[High]` | Estimated impact: `High`, `Medium` or `Low` |
-| `ECO-BACK-01` | Rule identifier |
-| `File` | File and line |
-| `RGESN` | RGESN 2024 criteria. `7.x` means the whole family 7 |
-| `Recommendation` | What to do |
-| `Instead of` and `Write` | A generic example, before and after. It is not your code |
-| `Note` | The limits of the rule. Read it before you fix anything |
+| `File` | The file and line where the pattern was found |
+| `Category` | The family of rules |
+| `RGESN` | The RGESN 2024 criteria involved. `7.x` means the whole of family 7 |
+| `Recommendation` | What the rule advises |
+| `Instead of` and `Write` | A before and after example. It illustrates the rule and is not taken from your code |
+| `Note` | The known limits of the rule |
 
-## Choose what to fix
+It is worth reading the `Note` before you change anything. It often tells you when a finding doesn't apply, or what the rule is unable to detect.
 
-1. Start with the `High` findings.
-2. Open the cited line. The audit reports a pattern; you confirm the defect.
-3. Fix the code your users hit most: a home page before a yearly script.
-4. If you keep the code as it is, [record your decision](recipes.md#accept-a-defect). The audit will stop reporting it.
+## Where to start
 
-## Which number to use
+`High` findings deserve attention first, but impact isn't the whole story. A slightly heavy query on a home page that is called thousands of times a day costs more than a serious defect in a script you run once a year. Think about how the code is used before you work down the list.
 
-| Your need | Command |
-| --------- | ------- |
-| Fix a file | `eco-audit.sh` |
-| Track a repository over time | `eco-score.sh` |
-| Place a project against RGESN | `eco-conformite.sh` |
+Then open the line and check that the problem is real. Sometimes the code is justified: reading a small settings table in full is perfectly reasonable. When that happens, [record your decision](recipes.md#accept-a-defect) in the project. The audit will stop raising it, and your colleagues will know the choice was deliberate.
 
-`eco-score.sh` gives three points to a `High` defect, two to a `Medium`, one to a `Low`. It divides the total by 1,000 lines of code. Compare this density with last month's: on a small file, a single defect makes it jump.
+## Tracking a score or placing a project
 
-`eco-conformite.sh` counts a criterion nobody evaluated as non-compliant. A low first rate often points to criteria you still have to declare, such as hosting or organisation.
+Auditing a file with `eco-audit.sh` tells you what to fix in it. Two other scripts look at the project as a whole.
 
-## Limits
+`eco-score.sh` computes a defect density. A `High` counts for three points, a `Medium` for two and a `Low` for one, and the total is scaled to 1,000 lines of code. Its main use is comparing a project with itself from one month to the next. In a small file, one defect is enough to send it soaring.
 
-- An audit with no finding means no known pattern appears. Other defects may remain.
-- A lower density does not prove lower consumption. Measure the running code too: number of queries, bytes transferred, CPU time, EcoIndex.
-- The maturity evaluation is neither an RGESN audit nor a certificate.
+`eco-conformite.sh` places a repository against the RGESN criteria. Expect a fairly low rate the first time, because any criterion nobody has assessed yet counts as non-compliant. Hosting and organisation are often among them, and only you can fill those in. [RGESN evaluation](rgesn-evaluation.md) covers the statuses and the calculation.
 
-[RGESN evaluation](rgesn-evaluation.md) explains the statuses and the rate.
+## What an audit does not prove
+
+If an audit finds nothing, no known pattern appears in the file. There may still be defects the script cannot see.
+
+In the same way, a falling density doesn't prove that the application uses less. To find out, measure the code while it runs: number of queries, bytes transferred, CPU time, EcoIndex. And the maturity evaluation replaces neither an RGESN audit nor a certificate.

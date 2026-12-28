@@ -6,23 +6,20 @@ order: 8
 section: users
 nav: "Sobriété des tokens"
 title: "Réduire les tokens consommés par Claude Code"
-description: "Les 30 règles NR-TOK de l'INR, les bons gestes dans Claude Code et le mode économe de Green Claude pour des sessions plus courtes."
+description: "Pourquoi une session Claude Code grossit, quelles habitudes la gardent légère, et comment les 30 règles NR-TOK de Green Claude y contribuent."
 ---
 
-Claude traite des tokens à chaque échange : votre demande, les fichiers lus, les sorties de commandes, sa réponse. Moins de tokens, c'est moins de calcul. Green Claude contient 30 règles sur ce sujet, nommées NR-TOK, et 13 pratiques d'usage.
+Un assistant de code a lui aussi un coût. À chaque échange, Claude traite votre demande, les fichiers qu'il a lus, la sortie des commandes et sa propre réponse. Moins il y a de tokens à traiter, moins il y a de calcul. Green Claude y consacre 30 règles, nommées NR-TOK, et 13 conseils d'usage.
 
-## Vos gestes
+## Ce que vous pouvez faire
 
-| Situation | Geste |
-| --------- | ----- |
-| Vous changez de tâche | Tapez `/clear` |
-| Vous continuez une longue tâche liée | Tapez `/compact` suivi de ce qu'il faut garder |
-| Claude part dans une mauvaise direction | Revenez en arrière avec `/rewind`, puis reformulez |
-| Vous répétez la même correction | Écrivez la règle dans `CLAUDE.md` |
-| Vous savez quel fichier est concerné | Nommez-le dans la demande |
-| Vous attendez un résultat précis | Donnez la commande qui le vérifie |
+Une grande partie se joue dans votre façon de travailler. Une conversation garde tout ce qui s'y est dit : si vous passez à un autre sujet sans repartir de zéro, Claude continue de traîner l'historique du précédent. Tapez `/clear` quand vous changez de tâche. Si la tâche est longue et que vous avez besoin du contexte, `/compact`, suivi de ce qu'il faut garder, en conserve l'essentiel.
 
-## Les règles que Claude suit
+Quand Claude part dans une mauvaise direction, le corriger message après message alourdit la session. Il vaut souvent mieux revenir en arrière avec `/rewind` et reformuler. Et si vous répétez la même correction d'une session à l'autre, écrivez-la une bonne fois dans `CLAUDE.md`.
+
+La précision aide aussi. Si vous savez quel fichier est concerné, nommez-le, et Claude n'aura pas à le chercher. Si vous attendez un résultat précis, donnez la commande qui permet de le vérifier.
+
+## Ce que les règles demandent à Claude
 
 | Famille | Règles | Exemple |
 | ------- | ------ | ------- |
@@ -32,7 +29,7 @@ Claude traite des tokens à chaque échange : votre demande, les fichiers lus, l
 | Modèles | NR-TOK-023 à 026 | Choisir un modèle à la taille de la tâche |
 | Qualité et mesure | NR-TOK-027 à 030 | Ne jamais échanger la sécurité contre des tokens |
 
-Pour les lire toutes :
+La dernière famille pose une limite : économiser des tokens ne justifie pas de bâcler le travail. Pour lire les 30 règles :
 
 ```bash
 bash ~/green-claude/skills/green-claude/scripts/eco-audit.sh --rules tokens
@@ -40,7 +37,7 @@ bash ~/green-claude/skills/green-claude/scripts/eco-audit.sh --rules tokens
 
 ## Le mode économe
 
-Green Claude ajoute lui-même du texte à vos sessions. Ce texte aide au début. Quand vous connaissez les règles, coupez-le dans `~/.claude/settings.json`, puis relancez Claude Code :
+Green Claude ajoute lui-même du texte à vos sessions, avec ses rappels et ses explications. C'est utile au début, moins quand vous connaissez les règles. Vous pouvez alors le rendre plus discret dans `~/.claude/settings.json`, puis relancer Claude Code :
 
 ```json
 {
@@ -52,11 +49,11 @@ Green Claude ajoute lui-même du texte à vos sessions. Ce texte aide au début.
 | ------ | ------------------ |
 | `report` | Le bilan à la fin de chaque tâche |
 | `brief` | Le rappel des trois questions avant une demande de code |
-| `audit` | Le détail des résultats du hook d'audit. Il garde une ligne par défaut |
+| `audit` | Le détail des résultats du hook d'audit, qui garde une ligne par défaut |
 | `all` | Les trois |
 
-La détection ne change pas.
+Les défauts détectés restent les mêmes.
 
-## Tokens et carbone
+## Pourquoi nous n'affichons pas de CO₂
 
-Green Claude ne convertit pas les tokens en grammes de CO₂. Le cache, la taille du modèle, le matériel et l'électricité utilisée pèsent trop sur le résultat. Méfiez-vous d'un chiffre donné sans méthode.
+Convertir des tokens en grammes de CO₂ serait tentant, mais le résultat dépend du cache, de la taille du modèle, du matériel et de l'électricité utilisée, que nous ne connaissons pas. Green Claude ne donne donc aucun chiffre. Si un outil vous en propose un, demandez comment il a été calculé.

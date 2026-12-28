@@ -5,58 +5,56 @@ ref: faq
 order: 10
 section: users
 nav: "FAQ"
-title: "Green Claude FAQ: rules, audit, privacy, RGESN"
-description: "False positives, tokens, privacy, licence, RGESN compliance: answers to common questions about Green Claude."
+title: "Green Claude FAQ: rules, privacy, tokens, RGESN"
+description: "Ignored rules, false positives, where your code goes, token use, commercial use and RGESN compliance: common questions about Green Claude answered."
 ---
 
-This page answers common questions about Green Claude: rules not applied, an audit that fails, false positives, privacy, tokens and RGESN compliance.
+These are the questions people often ask about Green Claude: why Claude sometimes ignores the rules, what to do about a false positive, where your code goes, what the tool uses and what it lets you say about RGESN. If yours is missing, the links at the bottom of the page will reach us.
 
 ## Why does Claude not apply the rules?
 
-Claude chooses whether to load the skill. Tell it "apply Green Claude", or [add a line to your `CLAUDE.md`](recipes.md#load-the-rules-more-often). The [audit hook](getting-started.md#4-audit-each-write-optional) checks the code without waiting for that choice.
+Because Claude decides when to load them, and it doesn't always think of it. The simplest fix is to tell it "apply Green Claude". To avoid repeating yourself, [add a line to your `CLAUDE.md`](recipes.md#load-the-rules-more-often). You can also turn on the [audit hook](getting-started.md#audit-what-claude-writes-automatically), which checks the code whatever Claude decided.
 
 ## Why does the audit not start?
 
-Check that `jq` answers: `jq --version`. If not, install it with `brew install jq` or `sudo apt install jq`.
+Most of the time, `jq` is missing. Type `jq --version`, and if the command is unknown, install it with `brew install jq` or `sudo apt install jq`.
 
 ## What if the audit prints `File not found or unreadable`?
 
-You gave a folder or a wrong path. `eco-audit.sh` expects files. For a whole repository, use `eco-score.sh`.
+Check the path. Either it is wrong, or it points to a folder when `eco-audit.sh` expects files. To look at a whole repository, use `eco-score.sh` instead.
 
 ## What if the audit reports correct code?
 
-The audit searches for patterns and can be wrong. [Record your decision](recipes.md#accept-a-defect) to hide this finding, then [report the false positive](https://github.com/Institut-du-Numerique-Responsable/green-claude/issues/new/choose).
+[Record your decision](recipes.md#accept-a-defect) in the project and the finding will go away. The audit looks for patterns, and it does get things wrong. If you think the rule itself is badly designed, [report the false positive](https://github.com/Institut-du-Numerique-Responsable/green-claude/issues/new/choose), because that is how we improve it.
 
 ## Why does the skill appear twice?
 
-You installed the plugin and a copy in `~/.claude/skills/green-claude`. Keep the plugin and delete the copy.
+You probably installed the plugin when a copy already existed in `~/.claude/skills/green-claude`. Keep the plugin and delete the copy.
 
 ## Why does my hook ignore new features?
 
-`install.sh` copies the hooks to `~/.claude/hooks/`. After you update the repository, run `./install.sh` again.
+Because it is a copy. `install.sh` puts the hooks in `~/.claude/hooks/`, and updating the repository doesn't touch them. Run `./install.sh` again after each update.
 
 ## Does Green Claude send my code anywhere?
 
-No. The audit scripts run on your machine, with no network call and no telemetry. Claude Code sends your code to Anthropic, as in any session. See the [privacy page](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/PRIVACY.md).
+No. The audit scripts run on your machine, with no network call and no telemetry. Claude Code does send your code to Anthropic, as it does in any session, with or without Green Claude. The [privacy page](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/PRIVACY.md) has the details.
 
 ## Does Green Claude use tokens?
 
-Yes: `SKILL.md` adds about 22 KB to the context, and Claude reads the audit findings. Detection uses none. [Token sobriety](token-sobriety.md) explains how to reduce the rest.
+Yes. The `SKILL.md` file adds about 22 KB to the context, and Claude reads the audit findings. Detection itself uses none, since it calls no model. [Token sobriety](token-sobriety.md) explains how to reduce the rest.
 
 ## Is my project RGESN compliant if the audit finds nothing?
 
-You cannot conclude that. Many criteria cover organisation, hosting or design, which the audit does not see.
+You can't conclude that. Many criteria are about organisation, hosting or the design of the service, and the audit reads only code. [RGESN evaluation](rgesn-evaluation.md) shows how to take the rest into account.
 
 ## Can I use Green Claude for clients?
 
-Yes. The Apache-2.0 (code) and CC BY 4.0 (rules and documentation) licences allow commercial use. If you redistribute the project, keep the notices and the attribution. See the [licence](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/LICENSE).
+Yes, commercial use is allowed. The code is under Apache-2.0, the rules and documentation under CC BY 4.0. If you redistribute the project, keep the notices and the attribution. The full text is in the [licence](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/LICENSE).
 
 ## Is there a version for other assistants?
 
-INR develops [regles-ecoconception-ia](https://github.com/Institut-du-Numerique-Responsable/regles-ecoconception-ia), a portable version of the rules.
+Yes. INR maintains [Green Skill](https://github.com/Institut-du-Numerique-Responsable/green-skill), a portable version of the rules for several assistants.
 
 ## Where can I ask another question?
 
-- Usage question: [open a discussion](https://github.com/Institut-du-Numerique-Responsable/green-claude/discussions)
-- Bug or new rule: [open an issue](https://github.com/Institut-du-Numerique-Responsable/green-claude/issues/new/choose)
-- Security flaw: follow the [security policy](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/SECURITY.md), without a public issue
+For a question about using the tool, [open a discussion](https://github.com/Institut-du-Numerique-Responsable/green-claude/discussions). For a bug or a rule idea, [open an issue](https://github.com/Institut-du-Numerique-Responsable/green-claude/issues/new/choose). If you think you have found a security flaw, please keep it out of public issues and follow the [security policy](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/SECURITY.md).

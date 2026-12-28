@@ -6,40 +6,32 @@ order: 1
 section: users
 nav: "Home"
 title: "Green Claude guide: eco-design with Claude Code"
-description: "Install the Green Claude plugin, audit your code for eco-design, evaluate a project against RGESN 2024 and contribute rules."
+description: "Install Green Claude, audit code for eco-design, assess a project against RGESN 2024 and help improve the rules: the guide to the Claude Code plugin."
 ---
 
-Green Claude helps [Claude Code](https://claude.com/claude-code) write code that uses fewer resources. It gives Claude eco-design rules to follow, then audits the code on your machine.
+Green Claude is a plugin for [Claude Code](https://claude.com/claude-code) that helps it write leaner code: fewer queries, lighter pages, and no processing that runs for nothing.
+
+AI assistants are good at producing code that works. They rarely stop to ask what that code will cost once it is in production, so you end up with a whole table loaded to show twenty rows, or a library added to format one date. Green Claude gives Claude rules that steer it away from those choices, then checks the result with a script that runs on your machine.
 
 [![Video: Green Claude demo in 2 minutes, silent, with French captions](https://institut-du-numerique-responsable.github.io/green-claude/assets/video/green-claude-demo-poster.webp)](https://institut-du-numerique-responsable.github.io/green-claude/#demo)
 
-## Use Green Claude
+## Where to start
 
-| You want to | Page |
-| ----------- | ---- |
-| Install the plugin and make a first request | [Getting started](getting-started.md) |
-| Know what the project contains and what it does | [How it works](how-it-works.md) |
-| Understand a finding and choose what to fix | [Read an audit](read-an-audit.md) |
-| Copy a command for your case | [Recipes](recipes.md) |
-| Evaluate a project against RGESN 2024 | [RGESN evaluation](rgesn-evaluation.md) |
-| Know the frameworks behind the rules: RGESN, GR491, RGAA, RIA31, Opquast | [Frameworks](frameworks.md) |
-| Cut the tokens Claude Code uses | [Token sobriety](token-sobriety.md) |
-| Track a score on each pull request | [Continuous integration](continuous-integration.md) |
-| Solve a problem | [FAQ](faq.md) |
+If you are new here, [install the plugin](getting-started.md) first; it takes two commands. [How it works](how-it-works.md) then explains what it does for you, and where it stops.
 
-## Contribute
+Once you have run an audit, [Read an audit](read-an-audit.md) helps you tell the real problems from the ones that can wait. The [recipes](recipes.md) cover everyday needs such as auditing a whole repository or checking every commit, and the [FAQ](faq.md) is the place to look when something misbehaves.
 
-| You want to | Page |
-| ----------- | ---- |
-| Propose a fix, a rule or a translation | [Contributing](contributing.md) |
-| Add a rule, from JSON to tests | [Write a rule](write-a-rule.md) |
-| Understand the audit engine and the repository layout | [Engine architecture](architecture.md) |
+Other pages deal with more specific needs:
 
-## Reference documentation
+- [assessing a project against RGESN 2024](rgesn-evaluation.md), the French eco-design framework;
+- [tracking a score on every pull request](continuous-integration.md);
+- [reducing the tokens Claude Code uses](token-sobriety.md);
+- [understanding the frameworks](frameworks.md) the rules refer to.
 
-The repository holds the full documentation, updated with the code:
+## Taking part
 
-- [README](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.md): every option and environment variable
-- [Language rules](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/docs/languages/README.md): one page for each of the 24 languages and frameworks
-- [Contribution guide](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/CONTRIBUTING.md) (in French): rule format, tests, releases
-- [Changelog](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/CHANGELOG.md) (in French)
+Green Claude is open source, and you can help without writing code. Telling us about a rule that gets it wrong, or fixing a translation, is a real contribution. [Contributing](contributing.md) explains how. To add a rule, read [Write a rule](write-a-rule.md); to find your way around the code, read [Engine architecture](architecture.md).
+
+## Further reading
+
+This guide sticks to the essentials. The [README](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.md) describes every option, and the [language pages](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/docs/languages/README.md) list the rules for the 24 languages and frameworks covered. Each release is described in the [changelog](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/CHANGELOG.md), which is in French.

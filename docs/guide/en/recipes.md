@@ -5,17 +5,17 @@ ref: recipes
 order: 5
 section: users
 nav: "Recipes"
-title: "Eco-design audit commands to copy"
-description: "Audit files, score a repository, accept a defect, set up a pre-commit hook: Green Claude commands ready to copy."
+title: "Green Claude audit commands, ready to copy"
+description: "Audit a file, score a whole repository, accept a defect or check every commit: Green Claude commands with a short explanation of when to use each."
 ---
 
-The commands expect a clone of Green Claude in `~/green-claude`:
+Here are the Green Claude commands you will need day to day, from auditing one file to checking every commit. You can ask Claude for any of this in your own words. The commands come in handy when you are working without it, or writing a script.
+
+They assume that the repository is cloned in `~/green-claude` and that you are at the root of your own project. If you haven't cloned it yet:
 
 ```bash
 git clone https://github.com/Institut-du-Numerique-Responsable/green-claude.git ~/green-claude
 ```
-
-Run them from the root of your project. You can also ask Claude for the same thing in your own words.
 
 ## Audit files
 
@@ -23,9 +23,11 @@ Run them from the root of your project. You can also ask Claude for the same thi
 bash ~/green-claude/skills/green-claude/scripts/eco-audit.sh src/api.js src/app.py
 ```
 
-Add `--compact` before the files to get one line per finding. The command expects files, not a folder.
+The command takes files, not folders. If you find the output too long, add `--compact` before the file names to get one line per finding.
 
 ## Read the rules of a language
+
+Before writing some Python, you may want to know what the audit looks for in it:
 
 ```bash
 bash ~/green-claude/skills/green-claude/scripts/eco-audit.sh --rules python
@@ -37,36 +39,38 @@ bash ~/green-claude/skills/green-claude/scripts/eco-audit.sh --rules python
 bash ~/green-claude/skills/green-claude/scripts/eco-score.sh
 ```
 
-Add `--json` to get one line you can keep in a history.
+This gives you a defect density for the repository. With `--json`, the result fits on one line that you can store to follow progress over time.
 
 ## Place a project against RGESN
+
+Some of the criteria can't be seen in the code. This first command creates `.green-claude/conformite.json`, where you fill them in with a justification. If you declare a criterion `conforme` (compliant), you also need to provide proof.
 
 ```bash
 bash ~/green-claude/skills/green-claude/scripts/eco-conformite.sh --init
 ```
 
-The command creates `.green-claude/conformite.json`. Fill in the criteria that code does not show, with a justification. A `conforme` (compliant) criterion also needs a proof. Then:
+Once the file is filled in, run the evaluation:
 
 ```bash
 bash ~/green-claude/skills/green-claude/scripts/eco-conformite.sh
 ```
 
-The script writes the result, in French, to `CERTIFICAT-ECOCONCEPTION.md`. [RGESN evaluation](rgesn-evaluation.md) explains the statuses and the calculation.
+The result is written, in French, to `CERTIFICAT-ECOCONCEPTION.md`. [RGESN evaluation](rgesn-evaluation.md) explains what the statuses mean.
 
 ## Accept a defect
 
-Create `.green-claude/decisions.md` at the root of your project:
+Sometimes the audit is right in principle and you still have a good reason to leave the code alone. Write it down in `.green-claude/decisions.md`, at the root of your project, with the rule, the file and the reason:
 
 ```
 ECO-CONT-01  docs/index.html  ACCEPTED  logo.jpg kept as the og:image fallback
 ECO-SH-05    install.sh       TODO      two mktemp with no trap
 ```
 
-`ACCEPTED` hides this rule for this file. `TODO` keeps it visible.
+`ACCEPTED` hides the rule for that file only. `TODO` keeps it visible, as a reminder of something you intend to fix later.
 
 ## Exclude files
 
-Create `.green-claude/ignore`, with one pattern per line:
+Some files have no reason to be audited, such as test data or third-party code. List them in `.green-claude/ignore`, one pattern per line:
 
 ```
 tests/fixtures/
@@ -74,13 +78,15 @@ tests/fixtures/
 
 ## Audit before each commit
 
+This Git hook checks what you are about to commit, whether Claude wrote it or you did:
+
 ```bash
 cp -i ~/green-claude/hooks/green-claude-pre-commit.sh .git/hooks/pre-commit
 ```
 
-`cp -i` warns you if a hook already exists. The Green Claude hook looks for the audit in the installed plugin or skill; without them, it does nothing.
+With `-i`, `cp` asks before overwriting a hook you already have. The hook uses the audit from the installed plugin or skill; if it can't find one, it does nothing.
 
-It warns and lets the commit through. To block on a defect:
+By default it warns you and lets the commit through. If you would rather have defects block the commit, use strict mode:
 
 ```bash
 GREEN_CLAUDE_STRICT=1 git commit -m "Add pagination"
@@ -88,7 +94,7 @@ GREEN_CLAUDE_STRICT=1 git commit -m "Add pagination"
 
 ## Shorten the messages
 
-Do you know the rules and find Green Claude too talkative? Add this to `~/.claude/settings.json`, then restart Claude Code:
+Once you know the rules well, Green Claude's explanations get repetitive. You can cut them down in `~/.claude/settings.json`, then restart Claude Code:
 
 ```json
 {
@@ -96,8 +102,8 @@ Do you know the rules and find Green Claude too talkative? Add this to `~/.claud
 }
 ```
 
-Detection does not change. [Token sobriety](token-sobriety.md#lean-mode) lists the other values.
+The audit still detects the same defects and simply says less about them. [Token sobriety](token-sobriety.md#lean-mode) lists the other values.
 
 ## Load the rules more often
 
-Add a line to your `CLAUDE.md` to tell Claude when to use Green Claude. Copy [the one in the README](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.md#loading-the-skill-at-the-right-time-a-line-in-claudemd).
+If Claude keeps forgetting about Green Claude, a line in your `CLAUDE.md` will remind it when to use it. The README has [one you can copy](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.md#loading-the-skill-at-the-right-time-a-line-in-claudemd).

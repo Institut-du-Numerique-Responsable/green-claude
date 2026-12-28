@@ -5,62 +5,42 @@ ref: how
 order: 3
 section: users
 nav: "How it works"
-title: "How Green Claude reduces the impact of AI-written code"
-description: "Skill, eco-design rules, local audit and hooks: what Green Claude contains and what it does not do."
+title: "How Green Claude makes AI-written code leaner"
+description: "Rules that Claude reads before writing, a local audit that checks the result, optional hooks: how Green Claude works and what it cannot promise."
 ---
 
-Green Claude acts at two moments: it gives Claude eco-design rules before the code is written, then a script on your machine searches for known defects.
+Green Claude steps in twice. Before writing, Claude reads eco-design rules and takes them into account. Once the code exists, a script on your machine goes through it and reports the defects it recognises.
 
-## Two moments
-
-| Moment | Who acts | What happens |
-| ------ | -------- | ------------ |
-| Before and during writing | Claude, with the skill | Claude reads the rules the task needs and applies them |
-| After writing | The audit, on your machine | A script searches the code for known patterns, without calling a model |
-
-Claude can forget a rule. The audit reads the code without relying on Claude, but it finds only the patterns it knows.
+You need both. Claude understands what you are asking for and can adapt a rule to the situation, but it can also forget one. The script never forgets what it knows, although all it does is look for specific patterns in the text of the code. It has no idea what your application is for.
 
 ## The rules
 
-| Rule set | Count | Example |
-| -------- | ----- | ------- |
-| General | 131 | Paginate a list, compress images, justify the use of AI |
-| Per language or framework | 137 | In Python, avoid Django N+1 queries |
-| Claude Code usage | 13 | Start a fresh session for a new task |
-| Token sobriety | 30 | Search before reading a whole file |
+There are 131 general rules, which apply to any project: paginate a list, compress images, ask whether a feature really needs AI. Another 137 belong to a particular language or framework, such as the one that helps you avoid N+1 queries in Django. Claude loads only those for the language it is working on.
 
-The general rules follow the 9 families of [RGESN 2024](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/), the French eco-design framework for digital services, plus one family on hosting for AI. Each rule cites an RGESN criterion and a [GR491](https://gr491.isit-europe.org/) family.
+The general rules follow the nine themes of [RGESN 2024](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/), the French public framework for eco-designed digital services, plus one more on AI hosting. Each rule cites the RGESN criterion and the [GR491](https://gr491.isit-europe.org/) family it comes from, so you can go back to the source.
 
-The audit loads the rules of a language for the files of that language only. Some rules cover organisation or hosting, which code does not show: they serve as a checklist. Type `/green-claude` to browse it.
+The project also includes 13 rules on using Claude Code and 30 on [token use](token-sobriety.md), since the assistant has a cost of its own.
 
-## The tools
+Some rules concern hosting or the way a project is run. Code says nothing about those, so no script can check them. Type `/green-claude` to go through them with Claude as a list of points to consider.
 
-| Tool | Role |
-| ---- | ---- |
-| `eco-audit.sh` | Lists the defects of a file |
-| `eco-score.sh` | Computes a defect density to track over time |
-| `eco-conformite.sh` | Places the repository on the 78 RGESN criteria (in testing) |
+## The audit
+
+Three scripts read your code without calling an AI model:
+
+- `eco-audit.sh` lists the defects in a file. This is the one you will use most.
+- `eco-score.sh` relates the number of defects to the amount of code. The figure means little by itself, but it shows whether a project is improving from month to month.
+- `eco-conformite.sh` places a repository on the 78 RGESN criteria. It is still being tested.
 
 ## The hooks
 
-Claude Code or Git runs these scripts without waiting for the model to decide. You choose which ones to enable.
+A hook is a script that Claude Code or Git runs by itself at a given moment, so that nobody has to remember to do it. None is active until you choose it.
 
-| Hook | When | Effect |
-| ---- | ---- | ------ |
-| Audit | After Claude writes code | Sends the defects back to Claude |
-| Brief | Before a code request | Recalls three design questions |
-| Cache | On a question that starts with `[cache] ` | Reuses an answer for one hour |
-| Pre-commit | On `git commit` | Also audits the code you write |
+The audit hook is the most useful: as soon as Claude writes a code file, it sends back the defects it found. The brief hook comes earlier and raises three design questions before a request for code. The cache hook keeps an answer for one hour and reuses it if you ask the same question again, starting with `[cache] `. The `install.sh` script offers you these three.
 
-`install.sh` offers the first three. [Recipes](recipes.md#audit-before-each-commit) covers the last one.
+A fourth hook plugs into Git and checks each commit, including code you wrote yourself. The [recipes](recipes.md#audit-before-each-commit) explain how to set it up.
 
-## What Green Claude does not do
+## What not to expect from it
 
-- It measures neither energy nor carbon.
-- It does not certify RGESN compliance.
-- It does not guarantee that Claude applies a rule in each answer.
+Green Claude measures neither energy nor carbon. It spots practices known to waste resources; to put a figure on what you saved, you have to measure your own application.
 
-## Go further
-
-- [Frameworks](frameworks.md): the texts the rules cite
-- [Engine architecture](architecture.md): the internals, for contributors
+It doesn't issue RGESN compliance certificates either, and it can't guarantee that Claude will follow a rule every time. Review what it produces as you would any other code.

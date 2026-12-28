@@ -6,22 +6,22 @@ order: 6
 section: users
 nav: "Évaluer un projet"
 title: "Évaluer un projet face au RGESN 2024"
-description: "Situez la maturité en écoconception d'un dépôt sur les 78 critères du RGESN 2024 : commandes, statuts, calcul du taux et limites."
+description: "Comment situer un dépôt sur les 78 critères du RGESN 2024 avec Green Claude : ce que le code montre, ce que vous déclarez et le calcul du taux."
 ---
 
-`eco-conformite.sh` situe un dépôt sur les 78 critères du [RGESN 2024](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/), le référentiel français d'écoconception des services numériques.
+Le [RGESN 2024](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/), référentiel français d'écoconception des services numériques, compte 78 critères. Le script `eco-conformite.sh` de Green Claude vous aide à voir où en est un dépôt : il vérifie ce qui se lit dans le code, puis complète avec ce que vous déclarez.
 
-Le résultat ne vaut ni audit ni certificat RGESN. Il peut nourrir votre démarche. La fonction est en test : ses règles, ses statuts et son seuil peuvent changer.
+Prenez le résultat comme un point d'étape. Il ne vaut ni audit ni certificat RGESN, même si le fichier produit s'appelle « certificat ». La fonction est d'ailleurs encore en test, et ses règles, ses statuts ou son seuil peuvent changer.
 
-## 1. Préparer les déclarations
+## 1. Déclarer ce que le code ne montre pas
 
-Le code ne montre ni votre hébergeur ni vos choix d'organisation. Depuis la racine de votre projet, créez le fichier où vous les déclarez :
+Aucun script ne devinera qui héberge votre service, ni si vous avez vérifié le besoin auprès des utilisateurs. Depuis la racine de votre projet, créez le fichier qui recueille ces informations :
 
 ```bash
 bash ~/green-claude/skills/green-claude/scripts/eco-conformite.sh --init
 ```
 
-Ouvrez `.green-claude/conformite.json` et remplissez les critères que vous connaissez :
+Ouvrez ensuite `.green-claude/conformite.json` et remplissez les critères que vous connaissez, par exemple :
 
 ```json
 {
@@ -37,43 +37,43 @@ Ouvrez `.green-claude/conformite.json` et remplissez les critères que vous conn
 }
 ```
 
-`statut` accepte `conforme`, `non_conforme` ou `non_applicable`. Un critère `conforme` demande une preuve.
+Pour chaque critère, `statut` peut valoir `conforme`, `non_conforme` ou `non_applicable`. Déclarer un critère `conforme` demande une preuve : un document, une page, quelque chose qu'une autre personne pourra consulter.
 
 ## 2. Lancer l'évaluation
+
+Committez d'abord vos changements. Le document produit cite le commit évalué, et signale tout écart entre ce commit et vos fichiers.
 
 ```bash
 bash ~/green-claude/skills/green-claude/scripts/eco-conformite.sh
 ```
 
-Le script écrit `CERTIFICAT-ECOCONCEPTION.md`, avec le commit évalué, la date, le périmètre et le détail de chaque critère. Committez vos changements avant : le document signale tout écart avec le commit cité.
+Le script écrit `CERTIFICAT-ECOCONCEPTION.md`, avec la date, le périmètre et le détail de chaque critère.
 
-## 3. Lire les statuts
+## 3. Comprendre les statuts
 
-| Statut | Sens |
+| Statut | Ce qu'il veut dire |
 | ------ | ---- |
 | Conforme (audit) | L'audit n'a trouvé aucun motif de défaut connu |
 | Conforme (audit partiel) | Aucun défaut trouvé, mais le code ne permet pas de vérifier toutes les règles du critère |
-| Conforme (déclaré) | Vous l'avez déclaré, avec une preuve |
+| Conforme (déclaré) | Vous l'avez déclaré, preuve à l'appui |
 | Non conforme | L'audit a trouvé un défaut, ou vous avez déclaré le critère non conforme |
-| Non évalué | Personne ne l'a évalué. Il compte comme non conforme |
-| Non applicable | Le critère sort du calcul |
+| Non évalué | Personne ne s'est prononcé. Le critère compte comme non conforme |
+| Non applicable | Le critère ne vous concerne pas et sort du calcul |
 
-Si vous déclarez conforme un critère où l'audit trouve un défaut, le critère reste non conforme et le document signale le conflit.
+Votre déclaration ne peut pas effacer un défaut trouvé dans le code. Si vous déclarez conforme un critère où l'audit relève un problème, il reste non conforme et le document signale la contradiction.
 
-## Le calcul du taux
+## Comment le taux est calculé
 
 ```
 conformes / (conformes + non conformes + non évalués) × 100
 ```
 
-Chaque critère compte pour un. Le verdict est « conforme » à partir de 60 %. Pour changer ce seuil, ajoutez `--seuil 70` ou modifiez `seuil` dans le fichier de déclarations.
+Tous les critères ont le même poids. Le verdict passe à « conforme » à partir de 60 %. Vous pouvez choisir un autre seuil avec l'option `--seuil 70`, ou en modifiant `seuil` dans le fichier de déclarations.
 
-## Faire monter le taux
+## Que faire d'un taux bas
 
-1. Déclarez les critères « non évalué » que vous pouvez prouver.
-2. Marquez « non applicable » ceux qui ne vous concernent pas, avec une justification.
-3. Corrigez les défauts que l'audit cite avec leur fichier et leur ligne.
+Un premier résultat décevant vient souvent des critères « non évalué », pas du code. Commencez donc par là : déclarez ceux que vous pouvez prouver, et marquez « non applicable » ceux qui ne concernent pas votre service, en expliquant pourquoi. Il restera les défauts que l'audit cite avec leur fichier et leur ligne, et ceux-là demandent une vraie correction.
 
-## Vous avez un diagnostic NumEcoDiag ?
+## Si vous avez déjà un diagnostic NumEcoDiag
 
-NumEcoDiag suit le RGESN 2022, dont la numérotation diffère. Utilisez la [table de passage de 2022 à 2024](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/skills/green-claude/references/rgesn-2022.md), établie par Green Claude.
+NumEcoDiag suit le RGESN 2022, dont les critères ne portent pas les mêmes numéros. Green Claude fournit une [table de passage de 2022 à 2024](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/skills/green-claude/references/rgesn-2022.md) pour réutiliser votre travail. Cette table a été établie par le projet et n'a rien d'officiel.

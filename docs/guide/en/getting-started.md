@@ -6,39 +6,43 @@ order: 2
 section: users
 nav: "Getting started"
 title: "Install Green Claude in Claude Code"
-description: "Install the Green Claude eco-design plugin, make a first request to Claude Code and audit a file."
+description: "Add the Green Claude eco-design plugin to Claude Code with two commands, try it on a first request, then audit a file you have already written."
 ---
 
-You install Green Claude in Claude Code with two `/plugin` commands. Claude then applies the eco-design rules while it writes, and you can ask it to audit a file.
+You install Green Claude from inside Claude Code, with two commands. After that you keep working the way you do now: Claude takes the eco-design rules into account as it writes, and you can ask it to audit a file whenever you like.
 
-## 1. Install
+## Install the plugin
 
-You need [Claude Code](https://claude.com/claude-code), and `jq` for the audit (`brew install jq` or `sudo apt install jq`).
+You need [Claude Code](https://claude.com/claude-code). The audit also relies on `jq`, a small tool that reads JSON. If you don't have it, run `brew install jq` on macOS or `sudo apt install jq` on Debian and Ubuntu.
 
-In Claude Code, type these two commands:
+Open Claude Code and type:
 
 ```
 /plugin marketplace add Institut-du-Numerique-Responsable/green-claude
 /plugin install green-claude@green-claude
 ```
 
-Do you use Claude.ai or the API? Follow [this README section](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.md#claudeai-and-claude-api).
+The steps are different for Claude.ai and the API; you will find them [in the README](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.md#claudeai-and-claude-api).
 
-## 2. Work as usual
+## Make a first request
 
-Ask Claude for your feature. Claude decides whether to load the rules. To make sure it applies them, say so:
+Ask Claude for whatever you need, as usual. Claude decides for itself when to load the rules, and sometimes it doesn't think of it. While you are getting used to the plugin, it helps to say so:
 
 > Add a page that lists the orders. Apply Green Claude.
 
-## 3. Audit a file
+Look at what changes in the code. The list should be paginated, and the query should ask only for the columns on screen.
+
+## Audit a file
+
+You can also start from code that already exists:
 
 > Eco-design audit of `src/api.js`
 
-Claude runs the audit and comments on the findings. [Read an audit](read-an-audit.md) helps you sort them.
+Claude runs the audit script and comments on what it found. Not everything will need fixing, and [Read an audit](read-an-audit.md) helps you decide.
 
-## 4. Audit each write (optional)
+## Audit what Claude writes automatically
 
-The plugin enables no hook. To audit each code file Claude writes, clone the repository and run the installer:
+By default, the audit runs only when you ask for it. If you would rather have it run after each code file Claude writes, you need to turn on a hook. The plugin leaves that choice to you, and the install script takes care of it:
 
 ```bash
 git clone https://github.com/Institut-du-Numerique-Responsable/green-claude.git ~/green-claude
@@ -46,10 +50,8 @@ cd ~/green-claude
 ./install.sh
 ```
 
-The installer asks its questions in French. Answer `o` (yes) to the one about the audit hook (`hook d'audit`), then restart Claude Code. The installer detects the plugin and does not copy the skill a second time.
+The script asks its questions in French. Answer `o` (yes) when it offers the audit hook (`hook d'audit`), then restart Claude Code. It notices that the plugin is already there and doesn't install the rules a second time.
 
-## Next
+## Where to go from here
 
-- [How it works](how-it-works.md)
-- [Recipes](recipes.md): repository score, pre-commit, team decisions
-- [RGESN evaluation](rgesn-evaluation.md) of a project
+[How it works](how-it-works.md) describes what happens behind the scenes. If you mostly want commands to copy, go to the [recipes](recipes.md), which also cover repository scores and team decisions.

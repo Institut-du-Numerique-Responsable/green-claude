@@ -5,13 +5,13 @@ ref: architecture
 order: 13
 section: contributors
 nav: "Architecture"
-title: "Architecture de Green Claude : skill, moteur d'audit et hooks"
-description: "Organisation du dépôt, étapes du moteur d'audit eco-audit.sh, hooks et fichiers générés : le fonctionnement interne pour les contributeurs."
+title: "L'architecture de Green Claude pour les contributeurs"
+description: "Comment Green Claude est construit : le skill que lit Claude, les étapes du moteur d'audit en Bash, les hooks facultatifs et les fichiers générés."
 ---
 
-Green Claude réunit trois éléments : un skill que Claude lit, un moteur d'audit en Bash et des hooks facultatifs. Cette page décrit leurs dossiers, le parcours d'un audit et les choix de conception.
+Green Claude réunit un skill que Claude lit, un moteur d'audit écrit en Bash et quelques hooks facultatifs. Rien n'est compilé : Bash, awk et jq suffisent à l'exécution, et Python ne sert qu'à générer des documents. Cette page aide les contributeurs à trouver où intervenir et à comprendre certains choix.
 
-## Le dépôt
+## Où trouver quoi
 
 | Dossier | Contenu |
 | ------- | ------- |
@@ -24,31 +24,31 @@ Green Claude réunit trois éléments : un skill que Claude lit, un moteur d'aud
 | `annuaire/` | L'édition Markdown pour l'annuaire de plugins d'Anthropic, générée |
 | `scripts/` | Les générateurs et les contrôles de cohérence |
 
-Le projet n'a pas d'étape de compilation. Il utilise Bash, awk et jq à l'exécution, et Python pour les générateurs.
+## Ce qui se passe pendant un audit
 
-## Le parcours d'un audit
+Pour chaque fichier, `eco-audit.sh` enchaîne cinq étapes :
 
-`eco-audit.sh` traite un fichier en cinq étapes :
+1. Il choisit les règles d'après l'extension. Un `.tsx` charge ainsi celles de JavaScript, React, Solid et Angular.
+2. Il retire les commentaires et, dans le HTML, le texte entre les balises, en gardant les numéros de ligne d'origine.
+3. Il cherche les `patterns` avec `grep -E`. Quand un défaut s'étale sur plusieurs lignes, un détecteur `detect-*.awk` lit le fichier d'origine.
+4. Pour les images et les polices, un script `inspect-*.sh` va lire le poids réel du fichier, s'il le trouve.
+5. Il écarte les fichiers listés dans `.green-claude/ignore` et les défauts marqués `ACCEPTED` dans `.green-claude/decisions.md`.
 
-1. **Choix des règles.** L'extension désigne les langages. Un `.tsx` charge JavaScript, React, Solid et Angular.
-2. **Nettoyage.** Le script retire les commentaires et, dans le HTML, le texte entre les balises. Il garde les numéros de ligne d'origine.
-3. **Détection.** `grep -E` cherche les `patterns`. Un détecteur `detect-*.awk` lit le fichier d'origine quand un défaut couvre plusieurs lignes.
-4. **Mesure.** Pour les images et les polices, un script `inspect-*.sh` lit le poids réel du fichier quand il le trouve.
-5. **Filtrage.** Le script retire les fichiers de `.green-claude/ignore` et les défauts `ACCEPTED` de `.green-claude/decisions.md`.
+Le moteur n'appelle jamais de modèle d'IA. Le même fichier donne donc toujours le même résultat, sans coûter de tokens. En contrepartie, un motif ne connaît pas le contexte : l'audit propose des candidats, et le champ `note` de chaque règle dit où elle peut se tromper.
 
-## Les sorties
+## Les sorties de l'audit
 
-| Option | Pour |
-| ------ | ---- |
-| aucune | Lire le détail de chaque défaut |
-| `--compact` | Trier : une ligne par défaut |
-| `--findings` | Un programme : état, règle, fichier, ligne et détail, séparés par des tabulations |
+Sans option, l'audit affiche le détail de chaque défaut. `--compact` le réduit à une ligne, pratique pour trier. `--findings` s'adresse à un programme et sépare par des tabulations l'état, la règle, le fichier, la ligne et le détail. C'est cette sortie que lit `eco-conformite.sh`, avant de rattacher les défauts aux critères grâce à `rgesn_ref`.
 
-`eco-conformite.sh` lit `--findings`, puis rattache les défauts aux critères par `rgesn_ref`.
-
-Codes de sortie de l'audit : `0` s'il a tourné, même avec des défauts ; `1` pour une erreur d'usage ou `jq` absent ; `2` pour un fichier illisible ou une option inconnue.
+| Code de sortie | Sens |
+| -------------- | ---- |
+| `0` | L'audit a tourné, même s'il a trouvé des défauts |
+| `1` | Erreur d'usage, ou `jq` absent |
+| `2` | Fichier illisible ou option inconnue |
 
 ## Les hooks
+
+Installer le plugin n'en active aucun. C'est à l'utilisateur de choisir ceux qu'il veut.
 
 | Script | Événement | Particularité |
 | ------ | --------- | ------------- |
@@ -57,7 +57,7 @@ Codes de sortie de l'audit : `0` s'il a tourné, même avec des défauts ; `1` p
 | `green-claude-cache.sh`, `green-claude-cache-save.sh` | `UserPromptSubmit`, `Stop` | Concernent les demandes préfixées par `[cache] ` |
 | `green-claude-pre-commit.sh` | Git `pre-commit` | Audite le contenu indexé, même si votre copie de travail diffère |
 
-Le hook d'audit lit le texte ajouté plutôt que le fichier entier. Claude ne reçoit donc pas les défauts qui existaient avant sa modification.
+Le hook d'audit ne regarde que le texte ajouté. S'il relisait tout le fichier, Claude recevrait aussi les défauts qui existaient avant sa modification.
 
 ## Les fichiers générés
 
@@ -69,9 +69,4 @@ Le hook d'audit lit le texte ajouté plutôt que le fichier entier. Claude ne re
 | `build-directory-edition.py` | `annuaire/` |
 | `publish-wiki.py` | Le wiki GitHub, à partir de `docs/guide/` |
 
-## Des choix à connaître
-
-- **Aucun modèle dans la détection.** Le même fichier donne le même résultat, sans coût en tokens.
-- **Des candidats, pas des verdicts.** Un motif ne connaît pas le contexte. Le champ `note` donne ses limites.
-- **Des règles chargées à la demande.** Claude lit une vue compacte (`--rules python`), pas les fichiers JSON.
-- **Des hooks facultatifs.** L'installation du plugin n'en active aucun.
+Claude n'ouvre pas lui-même les fichiers JSON des règles : il en demande une vue compacte, langage par langage, avec une option comme `--rules python`, ce qui évite de remplir son contexte pour rien.

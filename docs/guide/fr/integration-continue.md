@@ -6,14 +6,14 @@ order: 9
 section: users
 nav: "Intégration continue"
 title: "Suivre l'écoconception dans GitHub Actions"
-description: "Un workflow GitHub Actions qui calcule le score d'écoconception d'un dépôt à chaque pull request, sans clé d'API."
+description: "Un workflow GitHub Actions à copier pour afficher le score d'écoconception Green Claude à chaque pull request, sans clé d'API ni appel à Claude."
 ---
 
-L'audit a besoin de `bash` et de `jq`. Il n'appelle pas Claude : votre CI n'a besoin d'aucune clé d'API.
+Vous pouvez faire tourner l'audit Green Claude dans votre intégration continue pour voir le score d'écoconception d'un dépôt à chaque pull request. L'audit n'appelle pas Claude : il lui faut seulement `bash` et `jq`, et vous n'avez donc aucune clé d'API à confier à votre CI.
 
-## GitHub Actions
+## Un workflow GitHub Actions
 
-Ce workflow calcule le score du dépôt à chaque pull request et l'affiche dans le résumé du job.
+Celui-ci calcule le score à chaque pull request et l'affiche dans le résumé du job. Copiez-le dans `.github/workflows/` :
 
 ```yaml
 name: Score écoconception
@@ -40,10 +40,16 @@ jobs:
           } | tee -a "$GITHUB_STEP_SUMMARY"
 ```
 
-## À savoir
+La version de Green Claude est fixée par `--branch v1.10.0`, et c'est volontaire. Sans cela, l'arrivée de nouvelles règles ferait bouger votre score alors que votre code n'a pas changé. Quand vous passerez à une version plus récente, attendez-vous à un petit décalage.
 
-- `--branch v1.10.0` fixe la version. De nouvelles règles changeraient votre score sans que le code bouge.
-- `eco-audit.sh` rend le code `0` même quand il trouve des défauts. Il n'a pas d'option pour faire échouer un job. `eco-audit.sh --findings` donne une ligne tabulée par défaut, si vous voulez écrire votre propre seuil.
-- Pour bloquer un défaut, utilisez le [hook pre-commit](recettes.md#auditer-avant-chaque-commit) en mode strict.
-- Les fichiers `.green-claude/decisions.md` et `.green-claude/ignore` de votre dépôt s'appliquent aussi en CI. Versionnez-les.
-- Lancez `eco-conformite.sh` à la main, à la fin d'un développement. Un lancement à chaque commit consomme des ressources pour peu d'information.
+Si votre dépôt contient `.green-claude/decisions.md` ou `.green-claude/ignore`, committez-les : la CI en tiendra compte, comme sur votre machine.
+
+## Peut-on faire échouer le job ?
+
+Pas directement. `eco-audit.sh` rend le code `0` même quand il trouve des défauts, et aucune option ne change ce comportement. Gardez en tête qu'un motif trouvé n'est pas toujours une erreur.
+
+Si vous voulez tout de même un seuil, `eco-audit.sh --findings` écrit une ligne tabulée par défaut, facile à compter dans votre propre script. Pour bloquer plus tôt, sur la machine de chaque développeur, utilisez le [hook pre-commit](recettes.md#auditer-avant-chaque-commit) en mode strict.
+
+## Et l'évaluation RGESN ?
+
+Gardez `eco-conformite.sh` pour la fin d'un développement et lancez-le à la main. La maturité d'un projet ne change pas à chaque commit, et le relancer sans cesse consommerait des ressources pour très peu d'information.
