@@ -6,6 +6,11 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Ajouté
+
+- `ECO-UX-04` signale une `<iframe>` chargée depuis un autre site. La règle ne cherchait que Google Tag Manager et le pixel Facebook : un comparateur tiers de 677 Ko passait sans alerte. Sa note rappelle que `loading="lazy"` retarde le cadre sans le rendre facultatif.
+- `eco-live.sh` signale les cadres tiers de la page servie, contrôle la durée de cache des images du site (10 au plus, en-têtes seuls) et conseille Brotli quand le serveur répond en gzip.
+
 ## [1.11.0] - 2026-12-28
 
 ### Ajouté

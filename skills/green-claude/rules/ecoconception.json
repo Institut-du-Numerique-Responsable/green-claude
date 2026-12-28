@@ -760,9 +760,11 @@
           "patterns": [
             "googletagmanager",
             "gtag\\(",
-            "facebook.*pixel"
+            "facebook.*pixel",
+            "<iframe[^>]*[[:space:]]src=[\"']https?://"
           ],
           "recommendation": "Load third-party services only on user action (a facade); keep analytics to a lightweight solution (Matomo, Plausible).",
+          "note": "A frame given by a full address may be a page of your own site: check the host. loading=\"lazy\" delays a third-party frame without making it optional: whoever scrolls to it downloads it whole. Only a click (a facade) leaves the choice.",
           "example": {
             "bad": "<script src=\"https://maps.googleapis.com/maps/api/js\"></script>",
             "good": "<button onclick=\"loadMap()\">Afficher la carte</button>  <!-- façade -->"

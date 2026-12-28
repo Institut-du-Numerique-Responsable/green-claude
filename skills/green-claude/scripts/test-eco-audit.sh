@@ -1828,6 +1828,15 @@ OUT="$(bash eco-audit.sh "$TMP/form.php")"
 echo "$OUT" | grep -q 'Line           : 2:<select id="langue"> has no label' || fail "champ sans étiquette non détecté (ECO-UX-17)"
 [ "$(echo "$OUT" | grep -c 'has no label')" -eq 1 ] || fail "faux positif ECO-UX-17"
 
+# ECO-UX-04 : cadre d'un autre site chargé avec la page, y compris dans un gabarit JS.
+printf '%s\n' 'const html = `<iframe id="carte" loading="lazy" src="https://tiers.example/carte?v=${n}"></iframe>`;' > "$TMP/cadre.ts"
+OUT="$(bash eco-audit.sh "$TMP/cadre.ts")"
+echo "$OUT" | grep -q 'ECO-UX-04' || fail "cadre tiers non détecté (ECO-UX-04)"
+echo "$OUT" | grep -q 'Only a click' || fail "note ECO-UX-04 absente"
+printf '%s\n' '<iframe src="/carte" data-src="https://tiers.example/"></iframe>' > "$TMP/cadre.html"
+OUT="$(bash eco-audit.sh "$TMP/cadre.html")"
+echo "$OUT" | grep -q 'ECO-UX-04' && fail "faux positif ECO-UX-04 : cadre du site"
+
 # ECO-CONT-03 : police d'icônes complète.
 printf "<?php\nwp_enqueue_style('dashicons');\n" > "$TMP/icones.php"
 OUT="$(bash eco-audit.sh "$TMP/icones.php")"

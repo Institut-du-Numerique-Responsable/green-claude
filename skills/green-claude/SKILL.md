@@ -224,8 +224,9 @@ once it is online:
 
 `bash "$SKILL_DIR/scripts/eco-live.sh" https://example.org/page/`
 
-It fetches the page and its own CSS and JS, then reports responses served
-uncompressed, short or missing cache policies, and full icon fonts. Run it only
+It fetches the page, its own CSS and JS and the headers of its own images, then
+reports responses served uncompressed, short or missing cache policies, full
+icon fonts and third-party frames. Run it only
 on a URL the user named. On a 403, say the page was not read; `--user-agent` is
 for a site the user runs.
 
