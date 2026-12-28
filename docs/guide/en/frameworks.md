@@ -5,28 +5,21 @@ ref: frameworks
 order: 7
 section: users
 nav: "Frameworks"
-title: "RGESN, GR491, RGAA, RIA31, Opquast: the frameworks behind Green Claude"
-description: "What Green Claude checks in code, what Claude applies by reading and what needs a human, framework by framework."
+title: "RGESN, GR491, RGAA, Opquast: what each is for"
+description: "Which frameworks Green Claude checks in your code, which ones Claude consults depending on your request, and what a person still has to verify."
 ---
 
-Green Claude bases its audit rules on RGESN 2024 and GR491. Claude also opens RGAA, RIA31, Opquast and the INR charters when the task calls for them.
+Green Claude's audit rules are based on two eco-design frameworks, RGESN 2024 and GR491. For accessibility, responsible AI or web quality, Claude has other texts at hand, namely RGAA, RIA31 and Opquast, which it consults when your request calls for them. Only the first two feed an automatic check.
 
-## What the audit checks
+## The frameworks behind the audit
 
-The general rules and the language rules point to two frameworks:
+[RGESN 2024](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/) is the French public framework for eco-design, backed by Arcep, Arcom, ADEME, DINUM, CNIL and Inria. Green Claude has at least one rule for each of its 78 criteria. [GR491](https://gr491.isit-europe.org/), published by the Institut du Numérique Responsable (ISIT), covers more ground, and every rule is attached to one of its families. Some rules also draw on the [Green Software Foundation](https://greensoftware.foundation/) and the [W3C Web Sustainability Guidelines](https://w3c.github.io/sustainableweb-wsg/).
 
-| Framework | Publisher | Use in Green Claude |
-| --------- | --------- | ------------------- |
-| [RGESN 2024](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/) | Arcep, Arcom, ADEME, DINUM, CNIL, Inria (France) | At least one rule for each of the 78 criteria |
-| [GR491](https://gr491.isit-europe.org/) | Institut du Numérique Responsable (ISIT) | One family attached to each rule |
+Having a rule for each criterion doesn't mean everything is checked automatically. Many criteria are about how a project is run or where it is hosted, and the code is silent on that. For those, the rule serves as a reminder of what to look at.
 
-Some rules also draw on the [Green Software Foundation](https://greensoftware.foundation/) and the [W3C Web Sustainability Guidelines](https://w3c.github.io/sustainableweb-wsg/).
+## The ones Claude consults for a given task
 
-A rule linked to a criterion is not enough to verify it. Many criteria cover organisation or hosting: for those, the rule serves as a checklist.
-
-## What Claude reads for the task
-
-No script checks the texts below. Claude opens the right file when your request falls in its scope, applies it and cites the entry number. The files are in French.
+No script checks the texts below. Claude opens the relevant file when your request falls within its scope, takes it into account and cites the entry number so you can find it. The files are in French.
 
 | Your task | Framework | Example citation |
 | --------- | --------- | ---------------- |
@@ -36,15 +29,15 @@ No script checks the texts below. Claude opens the right file when your request 
 | Work on e-mail, printing or hardware | [Opquast checklists](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/skills/green-claude/references/opquast-checklists.md) | `Opquast Green IT 53` |
 | Follow an INR commitment | [Digital responsibility and AI charters](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/skills/green-claude/references/chartes-inr.md) | |
 
-For a French accessibility statement, RGAA 4.1.2 remains the version in force.
+If you are preparing a French accessibility statement, note that RGAA 5 is still in beta and RGAA 4.1.2 remains the version in force.
 
-## What needs a human
+## What you still have to check yourself
 
-You measure a contrast, test with a screen reader, ask your provider for a hosting proof. Claude lists these points; you check them.
+Neither the script nor Claude can verify everything. Contrast has to be measured on the rendered page, a screen reader journey has to be tried, and hosting information has to come from your provider. Claude will point these out to you, and checking them is up to you.
 
-## Find the rule behind a criterion
+## From a criterion to a rule, and back
 
-The [RGESN 2024 table](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/skills/green-claude/references/rgesn-2024.md) (in French) gives the Green Claude rules for each criterion. The other way round, `--rules` prints the criterion at the end of each line:
+Starting from an RGESN criterion, [this table](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/skills/green-claude/references/rgesn-2024.md) (in French) gives the matching Green Claude rules. In the other direction, `--rules` prints the criterion at the end of each line. For the backend rules, for instance:
 
 ```bash
 bash ~/green-claude/skills/green-claude/scripts/eco-audit.sh --rules backend

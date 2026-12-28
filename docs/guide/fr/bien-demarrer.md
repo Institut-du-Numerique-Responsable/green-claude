@@ -6,39 +6,43 @@ order: 2
 section: users
 nav: "Bien démarrer"
 title: "Installer Green Claude dans Claude Code"
-description: "Installez le plugin d'écoconception Green Claude, faites une première demande à Claude Code et auditez un fichier."
+description: "Ajoutez le plugin d'écoconception Green Claude à Claude Code en deux commandes, essayez-le sur une première demande, puis auditez un fichier."
 ---
 
-Green Claude s'installe dans Claude Code avec deux commandes `/plugin`. Claude applique ensuite les règles d'écoconception pendant qu'il écrit, et vous pouvez lui demander l'audit d'un fichier.
+Green Claude s'installe depuis Claude Code, avec deux commandes. Vous continuez ensuite à travailler comme avant : Claude tient compte des règles pendant qu'il écrit, et vous pouvez lui demander d'auditer un fichier quand vous le souhaitez.
 
-## 1. Installer
+## Installer le plugin
 
-Il vous faut [Claude Code](https://claude.com/claude-code), et `jq` pour l'audit (`brew install jq` ou `sudo apt install jq`).
+Vous avez besoin de [Claude Code](https://claude.com/claude-code). L'audit utilise aussi `jq`, un petit outil qui lit le JSON. S'il n'est pas sur votre machine, installez-le avec `brew install jq` sur macOS ou `sudo apt install jq` sur Debian et Ubuntu.
 
-Dans Claude Code, tapez ces deux commandes :
+Ouvrez Claude Code et tapez :
 
 ```
 /plugin marketplace add Institut-du-Numerique-Responsable/green-claude
 /plugin install green-claude@green-claude
 ```
 
-Vous utilisez Claude.ai ou l'API ? Suivez [cette section du README](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.fr.md#claudeai-et-api-claude).
+Si vous passez par Claude.ai ou par l'API, l'installation est différente : elle est décrite [dans le README](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.fr.md#claudeai-et-api-claude).
 
-## 2. Travailler comme d'habitude
+## Faire une première demande
 
-Demandez votre fonctionnalité à Claude. Il décide lui-même de charger les règles. Pour être sûr qu'il les applique, dites-le :
+Demandez à Claude ce dont vous avez besoin, comme d'habitude. C'est lui qui décide de charger les règles, et il lui arrive de ne pas y penser. Au début, mieux vaut donc le lui préciser :
 
 > Ajoute une page qui liste les commandes. Applique Green Claude.
 
-## 3. Auditer un fichier
+Regardez ce qui change dans le code : la liste devrait être paginée, et la requête ne demander que les colonnes affichées.
+
+## Auditer un fichier
+
+Vous pouvez aussi partir d'un code qui existe déjà :
 
 > Audit éco-conception de `src/api.js`
 
-Claude lance l'audit et commente les résultats. La page [Lire un audit](lire-un-audit.md) vous aide à les trier.
+Claude lance le script d'audit, puis commente ce qu'il a trouvé. Tout n'est pas forcément à corriger. [Lire un audit](lire-un-audit.md) vous aide à faire le tri.
 
-## 4. Auditer chaque écriture (facultatif)
+## Auditer automatiquement ce que Claude écrit
 
-Le plugin n'active aucun hook. Pour auditer chaque fichier de code que Claude écrit, clonez le dépôt et lancez l'installateur :
+Par défaut, l'audit ne se lance que si vous le demandez. Si vous préférez qu'il passe après chaque fichier de code écrit par Claude, il faut activer un hook. Le plugin ne le fait pas à votre place ; c'est le rôle du script d'installation :
 
 ```bash
 git clone https://github.com/Institut-du-Numerique-Responsable/green-claude.git ~/green-claude
@@ -46,11 +50,8 @@ cd ~/green-claude
 ./install.sh
 ```
 
-Répondez `o` à la question sur le hook d'audit, puis redémarrez Claude Code. L'installateur détecte le plugin et ne copie pas le skill une seconde fois.
+Répondez `o` quand il vous propose le hook d'audit, puis redémarrez Claude Code. Le script voit que le plugin est déjà là et n'installe pas les règles une deuxième fois.
 
-## Ensuite
+## Et ensuite ?
 
-- [Comment ça marche](comment-ca-marche.md)
-- [Recettes](recettes.md) : score d'un dépôt, pre-commit, décisions d'équipe
-- [Évaluer un projet](evaluer-un-projet-rgesn.md) face au RGESN 2024
-- [Tuto pour une première demande, sans écrire de code](https://institut-du-numerique-responsable.github.io/green-claude/)
+Pour comprendre ce qui se passe en coulisses, lisez [Comment ça marche](comment-ca-marche.md). Si vous voulez surtout des commandes prêtes à copier, passez aux [recettes](recettes.md). Et si vous n'écrivez pas de code vous-même, [ce tutoriel](https://institut-du-numerique-responsable.github.io/green-claude/) vous accompagne dans une première demande.

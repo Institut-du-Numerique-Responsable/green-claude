@@ -55,7 +55,7 @@ class DiscoveryTests(unittest.TestCase):
         counts.append(sum(discovery.rule_count(discovery.read_json(p)) for p in (rules / "langages").glob("*.json")))
         for page in (p for p in pages if p["ref"] == "how"):
             for count in counts:
-                self.assertIn(f"| {count} |", page["body"], page["path"].name)
+                self.assertRegex(page["body"], rf"\b{count}\b", page["path"].name)
 
     def test_metadata_is_consistent_and_has_no_unsourced_rating(self):
         generated = discovery.outputs()

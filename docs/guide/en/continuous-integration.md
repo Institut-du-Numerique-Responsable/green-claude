@@ -6,14 +6,14 @@ order: 9
 section: users
 nav: "Continuous integration"
 title: "Track eco-design in GitHub Actions"
-description: "A GitHub Actions workflow that computes a repository's eco-design score on each pull request, with no API key."
+description: "A GitHub Actions workflow to copy: it shows the Green Claude eco-design score on every pull request, with no API key and no call to Claude."
 ---
 
-The audit needs `bash` and `jq`. It does not call Claude, so your CI needs no API key.
+You can run the Green Claude audit in continuous integration to see a repository's eco-design score on every pull request. The audit doesn't call Claude. It needs only `bash` and `jq`, so there is no API key to hand over to your CI.
 
-## GitHub Actions
+## A GitHub Actions workflow
 
-This workflow computes the repository score on each pull request and shows it in the job summary.
+This one computes the score on each pull request and shows it in the job summary. Copy it into `.github/workflows/`:
 
 ```yaml
 name: Eco-design score
@@ -40,10 +40,16 @@ jobs:
           } | tee -a "$GITHUB_STEP_SUMMARY"
 ```
 
-## Good to know
+`--branch v1.10.0` pins the version of Green Claude on purpose. Otherwise, new rules would move your score even though your code hadn't changed. Expect a small shift when you upgrade.
 
-- `--branch v1.10.0` pins the version. New rules would change your score while the code stays the same.
-- `eco-audit.sh` returns `0` even when it finds defects. It has no option to fail a job. `eco-audit.sh --findings` prints one tab-separated line per defect if you want to write your own threshold.
-- To block a defect, use the [pre-commit hook](recipes.md#audit-before-each-commit) in strict mode.
-- The `.green-claude/decisions.md` and `.green-claude/ignore` files of your repository apply in CI too. Commit them.
-- Run `eco-conformite.sh` by hand, at the end of a development. Running it on each commit uses resources for little information.
+If your repository has a `.green-claude/decisions.md` or `.green-claude/ignore` file, commit it. CI will take it into account, just as your own machine does.
+
+## Can it fail the job?
+
+Not directly. `eco-audit.sh` returns `0` even when it finds defects, and no option changes that. Remember that a pattern it finds isn't always a mistake.
+
+If you do want a threshold, `eco-audit.sh --findings` prints one tab-separated line per defect, which is easy to count in a script of your own. To block defects earlier, on each developer's machine, use the [pre-commit hook](recipes.md#audit-before-each-commit) in strict mode.
+
+## What about the RGESN evaluation?
+
+Keep `eco-conformite.sh` for the end of a development, and run it by hand. A project's maturity doesn't change with every commit, and running it each time would use resources for very little information.

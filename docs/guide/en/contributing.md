@@ -5,25 +5,21 @@ ref: contributing
 order: 11
 section: contributors
 nav: "Contributing"
-title: "Contribute to Green Claude"
-description: "Report a false positive, propose an eco-design rule, fix a guide page or translate: where to start and how to open a PR."
+title: "Contribute to Green Claude, with or without code"
+description: "Report a false positive, propose a sourced rule, fix this guide or translate it: how to take part in Green Claude and open a pull request."
 ---
 
-You can help Green Claude by reporting a false positive, proposing a rule with its source or fixing this guide. This page goes from choosing a contribution to the pull request.
+There are several ways to help Green Claude, and not all of them involve code. A clear description of a false positive is very useful to us, and so is rewriting a confusing sentence in this guide. If you want to go further, you can propose a rule, as long as it rests on a public source.
 
-## Choose a contribution
+## Report or suggest something
 
-| You have | Do this |
-| -------- | ------- |
-| A wrong audit finding | [Report a false positive](https://github.com/Institut-du-Numerique-Responsable/green-claude/issues/new/choose), with a minimal example |
-| A rule idea and a public source | Read [Write a rule](write-a-rule.md) |
-| A mistake in this guide | Fix the page in `docs/guide/` and open a PR |
-| A question | [Open a discussion](https://github.com/Institut-du-Numerique-Responsable/green-claude/discussions) |
-| A security flaw | Follow the [security policy](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/SECURITY.md), without a public issue |
+If an audit finding looks wrong, [open an issue](https://github.com/Institut-du-Numerique-Responsable/green-claude/issues/new/choose) with the shortest code example you can. For a question, or an idea that is still vague, a [discussion](https://github.com/Institut-du-Numerique-Responsable/green-claude/discussions) is a better place. Security flaws are reported privately, as described in the [security policy](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/SECURITY.md).
+
+Mistakes in this guide can be fixed directly in `docs/guide/` with a pull request. And if you have a rule in mind, [Write a rule](write-a-rule.md) takes you from the choice of a source to the tests.
 
 ## Set up your machine
 
-You need `bash`, `jq`, `python3` and `ruby`. Fork the repository, then:
+You will need `bash`, `jq`, `python3` and `ruby`. Fork the repository, then clone your copy and create a branch:
 
 ```bash
 git clone https://github.com/YOUR-ACCOUNT/green-claude.git
@@ -31,7 +27,7 @@ cd green-claude
 git checkout -b feature/my-rule
 ```
 
-The scripts run on Bash 3.2, the version shipped with macOS. Avoid associative arrays and GNU-only options.
+The scripts have to run on Bash 3.2, the version that ships with macOS. That rules out associative arrays and options found only in GNU tools.
 
 ## Run the tests
 
@@ -43,25 +39,18 @@ bash hooks/test-cache.sh
 python3 scripts/test-discovery.py
 ```
 
-CI runs these tests on each PR, with other consistency checks.
+Continuous integration runs these again on every pull request, along with other consistency checks. Running them locally first saves you from waiting to discover an error.
 
 ## Open the pull request
 
-1. Cover one topic per PR.
-2. Cite the source of your rule: RGESN, GR491 or another recognised public reference.
-3. Show code that triggers the rule and correct code that does not.
-4. Wait for CI and a maintainer's review.
+Keep to one topic per pull request. It is quicker to review, and one debated point doesn't hold up the others. If you are proposing a rule, cite its source (RGESN, GR491 or another recognised public reference) and show two examples: code that triggers it, and correct code that doesn't. A maintainer will review your work once CI has passed.
 
 ## Edit or translate this guide
 
-The pages live in `docs/guide/fr/` and `docs/guide/en/`. The site publishes them, and a maintainer copies them to the GitHub wiki. Edit the files in the repository: the next copy overwrites any edit made in the wiki.
+The pages are in `docs/guide/fr/` and `docs/guide/en/`. The site publishes them, and a maintainer then copies them to the GitHub wiki. Always work on the files in the repository, because the next copy overwrites anything changed in the wiki itself.
 
-- Each page exists in both languages, with the same `ref` in its header. A test rejects a missing translation.
-- After you add a page, run `python3 scripts/sync-discovery.py` to update the sitemap.
-- After the merge, a maintainer runs `python3 scripts/publish-wiki.py --push`.
+Each page exists in French and in English, with the same `ref` in both headers, and a test reports a missing translation. If you add a page, run `python3 scripts/sync-discovery.py` to update the sitemap. After the merge, a maintainer publishes the wiki with `python3 scripts/publish-wiki.py --push`.
 
-## Licence and conduct
+## Licence and project life
 
-Code is under Apache-2.0, rules and documentation under CC BY 4.0. By taking part, you accept the [code of conduct](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/CODE_OF_CONDUCT.md) and the [governance](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/GOVERNANCE.md) (both in French).
-
-The [contribution guide](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/CONTRIBUTING.md) (in French) also covers releases.
+The code is under Apache-2.0, the rules and documentation under CC BY 4.0. By taking part, you accept the project's [code of conduct](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/CODE_OF_CONDUCT.md) and [governance](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/GOVERNANCE.md). The [contribution guide](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/CONTRIBUTING.md) goes into more detail, including how releases are made. All three are in French.

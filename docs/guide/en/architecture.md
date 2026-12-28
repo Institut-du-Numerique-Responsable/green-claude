@@ -5,13 +5,13 @@ ref: architecture
 order: 13
 section: contributors
 nav: "Engine architecture"
-title: "Green Claude architecture: skill, audit engine and hooks"
-description: "Repository layout, steps of the eco-audit.sh engine, hooks and generated files: the internals for contributors."
+title: "Green Claude architecture for contributors"
+description: "How Green Claude is built: the skill Claude reads, the steps of the Bash audit engine, the optional hooks and the files generated from the rules."
 ---
 
-Green Claude combines three parts: a skill that Claude reads, an audit engine in Bash and optional hooks. This page describes their folders, the path of an audit and the design choices.
+Green Claude is made of a skill that Claude reads, an audit engine written in Bash and a few optional hooks. Nothing is compiled: Bash, awk and jq are enough to run it, and Python only generates documents. This page helps contributors find where to make a change and explains some of the choices behind the code.
 
-## The repository
+## Where things are
 
 | Folder | Content |
 | ------ | ------- |
@@ -24,31 +24,31 @@ Green Claude combines three parts: a skill that Claude reads, an audit engine in
 | `annuaire/` | The Markdown edition for Anthropic's plugin directory, generated |
 | `scripts/` | Generators and consistency checks |
 
-The project has no build step. It uses Bash, awk and jq at runtime, and Python for the generators.
+## What happens during an audit
 
-## The path of an audit
+For each file, `eco-audit.sh` goes through five steps:
 
-`eco-audit.sh` handles a file in five steps:
+1. It picks the rules from the file extension. A `.tsx` file, for example, loads those for JavaScript, React, Solid and Angular.
+2. It removes comments and, in HTML, the text between tags, while keeping the original line numbers.
+3. It searches for the `patterns` with `grep -E`. When a defect spans several lines, a `detect-*.awk` detector reads the original file.
+4. For images and fonts, an `inspect-*.sh` script reads the real weight of the file, if it can find it.
+5. It drops the files listed in `.green-claude/ignore` and the defects marked `ACCEPTED` in `.green-claude/decisions.md`.
 
-1. **Rule selection.** The extension gives the languages. A `.tsx` loads JavaScript, React, Solid and Angular.
-2. **Cleaning.** The script strips comments and, in HTML, the text between tags. It keeps the original line numbers.
-3. **Detection.** `grep -E` searches for the `patterns`. A `detect-*.awk` detector reads the original file when a defect spans several lines.
-4. **Measurement.** For images and fonts, an `inspect-*.sh` script reads the real file weight when it finds the file.
-5. **Filtering.** The script drops the files in `.green-claude/ignore` and the `ACCEPTED` defects in `.green-claude/decisions.md`.
+The engine never calls an AI model, so the same file always gives the same result and costs no tokens. The price is that a pattern knows nothing about context. The audit offers candidates, and the `note` field of each rule says where it can go wrong.
 
-## The outputs
+## What the audit prints
 
-| Option | For |
-| ------ | --- |
-| none | Reading the detail of each defect |
-| `--compact` | Sorting: one line per defect |
-| `--findings` | A program: state, rule, file, line and detail, separated by tabs |
+With no option, you get the detail of each defect. `--compact` reduces it to one line, which is handy for sorting. `--findings` is meant for programs and separates state, rule, file, line and detail with tabs. `eco-conformite.sh` reads that output, then maps the defects to criteria through `rgesn_ref`.
 
-`eco-conformite.sh` reads `--findings`, then maps defects to criteria through `rgesn_ref`.
-
-Audit exit codes: `0` when it ran, even with defects; `1` for a usage error or missing `jq`; `2` for an unreadable file or an unknown option.
+| Exit code | Meaning |
+| --------- | ------- |
+| `0` | The audit ran, even if it found defects |
+| `1` | Usage error, or `jq` missing |
+| `2` | Unreadable file or unknown option |
 
 ## The hooks
+
+Installing the plugin turns none of them on; users pick the ones they want.
 
 | Script | Event | Detail |
 | ------ | ----- | ------ |
@@ -57,7 +57,7 @@ Audit exit codes: `0` when it ran, even with defects; `1` for a usage error or m
 | `green-claude-cache.sh`, `green-claude-cache-save.sh` | `UserPromptSubmit`, `Stop` | Handle requests that start with `[cache] ` |
 | `green-claude-pre-commit.sh` | Git `pre-commit` | Audits the staged content, even if your working copy differs |
 
-The audit hook reads the added text rather than the whole file. Claude therefore does not receive defects that predate its edit.
+The audit hook looks only at the text that was added. If it read the whole file, Claude would also receive defects that were there before its edit.
 
 ## The generated files
 
@@ -69,9 +69,4 @@ The audit hook reads the added text rather than the whole file. Claude therefore
 | `build-directory-edition.py` | `annuaire/` |
 | `publish-wiki.py` | The GitHub wiki, from `docs/guide/` |
 
-## Choices to know
-
-- **No model in detection.** The same file gives the same result, at no token cost.
-- **Candidates, not verdicts.** A pattern does not know the context. The `note` field gives its limits.
-- **Rules loaded on demand.** Claude reads a compact view (`--rules python`), not the JSON files.
-- **Optional hooks.** Installing the plugin enables none of them.
+Claude itself doesn't open the JSON rule files. It asks for a compact view of one language at a time, with an option such as `--rules python`, which keeps its context from filling up for nothing.
