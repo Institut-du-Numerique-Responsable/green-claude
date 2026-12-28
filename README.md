@@ -19,7 +19,7 @@ The skill guides the model when loaded; its application is not guaranteed on eve
 
 The rules draw on RGESN 2024, GR491, the Green Software Foundation and the W3C Web Sustainability Guidelines. A version portable to other assistants is being developed in [regles-ecoconception-ia](https://github.com/Institut-du-Numerique-Responsable/regles-ecoconception-ia).
 
-[Installation](#installation) · [Usage](#usage) · [Languages and frameworks](docs/languages/README.md) · [Limits and hooks](#limits-and-hooks) · [Contributing](CONTRIBUTING.md) · [License](#license)
+[Guide](https://institut-du-numerique-responsable.github.io/green-claude/guide/en/) · [Installation](#installation) · [Usage](#usage) · [Languages and frameworks](docs/languages/README.md) · [Limits and hooks](#limits-and-hooks) · [Contributing](CONTRIBUTING.md) · [License](#license)
 
 ## Installation
 

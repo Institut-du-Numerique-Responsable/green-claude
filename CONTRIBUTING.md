@@ -146,6 +146,17 @@ Le fichier `docs/robots.txt` est un modèle : sous `/green-claude/robots.txt`, i
 
 Références : [sitemaps Google](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [emplacement de robots.txt](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt), [qualité des données structurées](https://developers.google.com/search/docs/appearance/structured-data/sd-policies).
 
+## Modifier le guide et le wiki
+
+Les pages du guide vivent dans `docs/guide/fr/` et `docs/guide/en/`. GitHub Pages les publie. Après la fusion d'une PR qui les modifie, un mainteneur les recopie dans le wiki GitHub :
+
+```bash
+python3 scripts/publish-wiki.py          # liste les pages
+python3 scripts/publish-wiki.py --push   # remplace le contenu du wiki
+```
+
+N'éditez pas le wiki en ligne : la copie suivante écrase ces changements.
+
 ## Ouvrir la Pull Request
 
 Décrivez la source de la règle (lien vers le référentiel), l'impact attendu, et un exemple de code qui déclenche (ou corrige) le motif. Une PR par sujet plutôt qu'un gros lot de changements non liés.

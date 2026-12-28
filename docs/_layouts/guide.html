@@ -1,0 +1,55 @@
+{%- assign guide = site.pages | where: "layout", "guide" -%}
+{%- assign pages = guide | where: "lang", page.lang | sort: "order" -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {%- for p in guide %}{% if p.ref == page.ref %}
+  <link rel="alternate" hreflang="{{ p.lang }}" href="{{ p.url | absolute_url }}">
+  {%- endif %}{% endfor %}
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0 auto; max-width: 70rem; padding: 1rem; font: 1rem/1.6 system-ui, sans-serif; }
+    a { color: light-dark(#0b6b3a, #7ddba3); }
+    .cols { display: grid; gap: 2rem; }
+    @media (min-width: 60rem) { .cols { grid-template-columns: 14rem minmax(0, 1fr); } }
+    nav ul { padding: 0; list-style: none; }
+    nav li { margin: .4rem 0; }
+    nav [aria-current] { font-weight: 700; }
+    h1, h2 { line-height: 1.25; }
+    img { max-width: 100%; height: auto; }
+    pre, table { display: block; overflow-x: auto; }
+    pre { padding: 1rem; border: 1px solid; border-radius: .4rem; }
+    table { border-collapse: collapse; }
+    th, td { padding: .4rem .7rem; border: 1px solid; text-align: left; vertical-align: top; }
+  </style>
+</head>
+<body>
+  <a href="#content">{% if page.lang == "fr" %}Aller au contenu{% else %}Skip to content{% endif %}</a>
+  <header>
+    <p><a href="{{ '/' | relative_url }}">Green Claude</a>
+    {%- for p in guide %}{% if p.ref == page.ref and p.lang != page.lang %}
+    · <a href="{{ p.url | relative_url }}" lang="{{ p.lang }}" hreflang="{{ p.lang }}">{% if page.lang == "fr" %}English{% else %}Français{% endif %}</a>
+    {%- endif %}{% endfor %}</p>
+  </header>
+  <div class="cols">
+    <nav aria-label="{% if page.lang == "fr" %}Pages du guide{% else %}Guide pages{% endif %}">
+      <ul>
+      {%- for p in pages %}
+        <li><a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.nav }}</a></li>
+      {%- endfor %}
+      </ul>
+    </nav>
+    <main id="content">
+      <h1>{{ page.title }}</h1>
+      {{ content }}
+    </main>
+  </div>
+  <footer>
+    <p><a href="https://institutnr.org/">Institut du Numérique Responsable</a> · <a href="https://github.com/Institut-du-Numerique-Responsable/green-claude">GitHub</a> · CC BY 4.0</p>
+  </footer>
+</body>
+</html>
