@@ -15,3 +15,4 @@
 [Medium] ECO-UX-14 State the expected file weight and format before upload — Display the accepted formats and the maximum size before the user picks a file, and check both in the browser (accept attribute, file size) before sending. [RGESN 4.11]
 [Medium] ECO-UX-15 Few notifications, chosen by the user — Send notifications only after the user opts in, only for what they asked for, and let them choose the channel and the frequency or turn them off in one step. [RGESN 4.13]
 [Low] ECO-UX-16 Let users track and reduce their own usage — Give users a view of their usage (time spent, data stored, data transferred) and simple ways to reduce it: delete old content, lower video quality, pause features. [RGESN 4.15]
+[Medium] ECO-UX-17 Every form field has a label — Point <label for> at the field's id, or wrap the field in its label. Use aria-label only when no visible text can serve. A placeholder is not a label. [RGESN 4.3]

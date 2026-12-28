@@ -1794,4 +1794,47 @@ echo "$OUT" | grep -q 'Broken pipe' && fail "écriture coupée sur une règle à
 echo "$OUT" | grep -q 'Recommendation :' || fail "le rapport s'arrête avant la recommandation (#83)"
 true
 
+# ECO-HEB-02 : compression activée, mais types essentiels oubliés.
+printf 'AddOutputFilterByType DEFLATE image/svg+xml application/json\n' > "$TMP/.htaccess"
+OUT="$(bash eco-audit.sh "$TMP/.htaccess")"
+echo "$OUT" | grep -q 'not for: HTML, CSS, JavaScript' || fail "compression Apache incomplète non détectée (ECO-HEB-02)"
+printf 'AddOutputFilterByType DEFLATE image/svg+xml\nAddOutputFilterByType DEFLATE text/html text/css \\\n  application/javascript\n' > "$TMP/.htaccess"
+OUT="$(bash eco-audit.sh "$TMP/.htaccess")"
+echo "$OUT" | grep -q 'ECO-HEB-02' && fail "faux positif ECO-HEB-02 : tous les types sont là"
+printf '# AddOutputFilterByType DEFLATE image/svg+xml\nOptions -Indexes\n' > "$TMP/.htaccess"
+OUT="$(bash eco-audit.sh "$TMP/.htaccess")"
+echo "$OUT" | grep -q 'ECO-HEB-02' && fail "faux positif ECO-HEB-02 : aucune directive active"
+printf 'gzip on;\n' > "$TMP/nginx.conf"
+OUT="$(bash eco-audit.sh "$TMP/nginx.conf")"
+echo "$OUT" | grep -q 'not for: CSS, JavaScript' || fail "gzip nginx sans gzip_types non détecté"
+printf 'gzip on;\ngzip_types text/css\n  application/javascript;\n' > "$TMP/nginx.conf"
+OUT="$(bash eco-audit.sh "$TMP/nginx.conf")"
+echo "$OUT" | grep -q 'ECO-HEB-02' && fail "faux positif ECO-HEB-02 : gzip_types complet"
+true
+
+# ECO-UX-17 : champs sans étiquette, dans du PHP comme dans du HTML.
+cat > "$TMP/form.php" <<'EOF'
+<label><?php _e("Langue") ?></label>
+<select name='l' id='langue'><option>fr</option></select>
+<label for="ok"><?php if ($a > 1) echo "x" ?></label> <input type="text"
+  id="ok">
+<label>Nom <input name="nom"></label>
+<input type="hidden" name="h"> <input type="submit">
+<input id="q" aria-label="Recherche"> <input id="<?php echo $id ?>">
+<!-- <input id="commente"> -->
+<script>var s = '<input id="js">';</script>
+EOF
+OUT="$(bash eco-audit.sh "$TMP/form.php")"
+echo "$OUT" | grep -q 'Line           : 2:<select id="langue"> has no label' || fail "champ sans étiquette non détecté (ECO-UX-17)"
+[ "$(echo "$OUT" | grep -c 'has no label')" -eq 1 ] || fail "faux positif ECO-UX-17"
+
+# ECO-CONT-03 : police d'icônes complète.
+printf "<?php\nwp_enqueue_style('dashicons');\n" > "$TMP/icones.php"
+OUT="$(bash eco-audit.sh "$TMP/icones.php")"
+echo "$OUT" | grep -q 'ECO-CONT-03' || fail "police d'icônes complète non détectée"
+printf "<?php\nwp_enqueue_style('charte-icones', \$u);\n" > "$TMP/icones.php"
+OUT="$(bash eco-audit.sh "$TMP/icones.php")"
+echo "$OUT" | grep -q 'ECO-CONT-03' && fail "faux positif ECO-CONT-03 : sous-ensemble du thème"
+true
+
 echo "OK - suite complete"

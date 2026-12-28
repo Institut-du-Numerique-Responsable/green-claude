@@ -4,7 +4,7 @@ Version générée par `scripts/build-directory-edition.py` à partir de
 `skills/green-claude/` pour l'annuaire de plugins d'Anthropic. Ne modifiez pas
 ce dossier à la main : modifiez la source puis relancez le script.
 
-Cette édition contient le skill et ses 311 règles en
+Cette édition contient le skill et ses 312 règles en
 Markdown. Elle ne contient ni script d'audit ni hook.
 
 Données : ce plugin n'envoie aucune donnée et n'appelle aucun serveur. Il ne

@@ -35,7 +35,7 @@ code you leave behind runs on every user's machine, on every request, for years.
 Both matter; only one of them stops when the conversation does.
 
 Four rule sets, each a Markdown file of one line per rule: `rules/<family>.md`
-(131 rules, RGESN 2024 / GR491 / Green Software Foundation / W3C WSG) while
+(132 rules, RGESN 2024 / GR491 / Green Software Foundation / W3C WSG) while
 you write or modify code, `rules/langages/<language>.md` (137 rules across
 24 languages and frameworks) for the language you're working in, and,
 during the conversation itself, `rules/usage.md` (13 responsible-use

@@ -58,6 +58,7 @@ jobs:
       - name: Lancer la suite de tests
         run: |
           bash skills/green-claude/scripts/test-eco-audit.sh
+          bash skills/green-claude/scripts/test-eco-live.sh
           bash skills/green-claude/scripts/test-eco-conformite.sh
 
       - name: Vérifier les hooks et le score

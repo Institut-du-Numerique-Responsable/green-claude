@@ -20,7 +20,7 @@
 
 The project brings responsible digital, or green IT, *by design*: Claude applies the rules while it writes the code, when the choices are made and still cost nothing to change. An audit after launch finds the same defects when fixing them costs far more. Many of these rules are plain farmer's common sense, which software has often lost along the way: you don't take the tractor out to plant three radishes (a whole library for a single function), and you don't walk back to the well for every bucket (one SQL query per row displayed).
 
-A project by the [Institut du Numérique Responsable](https://institutnr.org): **131 general rules, 137 rules for 24 languages and frameworks, 13 responsible-use practices and 30 token sobriety rules**. The approach is presented on the INR website (in French): [Écoconcevoir avec un assistant de code](https://institutnr.org/ecoconcevoir-avec-un-assistant-de-code).
+A project by the [Institut du Numérique Responsable](https://institutnr.org): **132 general rules, 137 rules for 24 languages and frameworks, 13 responsible-use practices and 30 token sobriety rules**. The approach is presented on the INR website (in French): [Écoconcevoir avec un assistant de code](https://institutnr.org/ecoconcevoir-avec-un-assistant-de-code).
 
 The skill guides the model when loaded; its application is not guaranteed on every response. The audit flags candidates for review, without certifying RGESN compliance or measuring energy savings. Optional hooks run the audit after supported code-writing operations.
 
@@ -127,11 +127,11 @@ The skill can help Claude avoid these patterns while writing; use the audit to c
 
 ---
 
-## The rules: 131 rules aligned with the 9 RGESN 2024 families
+## The rules: 132 rules aligned with the 9 RGESN 2024 families
 
 [`skills/green-claude/rules/ecoconception.json`](skills/green-claude/rules/ecoconception.json) covers all **9 families** of [RGESN 2024](https://www.arcep.fr/mes-demarches-et-services/entreprises/fiches-pratiques/referentiel-general-ecoconception-services-numeriques.html) (78 official criteria) **plus a new "Hosting for AI" category**. Every rule carries an RGESN reference (`rgesn_ref`) and a [GR491](https://gr491.isit-europe.org/) family (`gr491_famille`).
 
-How precise that reference is: all **131 rules** cite at least one specific criterion (e.g. `4.8`). Every one of the 78 RGESN criteria maps to at least one rule: [`references/rgesn-2024.md`](skills/green-claude/references/rgesn-2024.md) transcribes the RGESN (CC BY-SA 4.0) with the criterion-to-rule table, and `scripts/rgesn-crosswalk.py --check` fails in CI if a criterion loses its rule.
+How precise that reference is: all **132 rules** cite at least one specific criterion (e.g. `4.8`). Every one of the 78 RGESN criteria maps to at least one rule: [`references/rgesn-2024.md`](skills/green-claude/references/rgesn-2024.md) transcribes the RGESN (CC BY-SA 4.0) with the criterion-to-rule table, and `scripts/rgesn-crosswalk.py --check` fails in CI if a criterion loses its rule.
 
 | RGESN family | Rules | Examples |
 |---|---|---|
@@ -152,7 +152,7 @@ Rules with no detectable pattern (process, governance) are skipped by the audit 
 
 ## Language rules: 137 rules loaded on demand
 
-The 131 rules above hold whatever the language. They set the goal without saying how to reach it in Python or in Java: "avoid N+1 queries" doesn't choose between `select_related`, `JOIN FETCH`, `Include` and `with()`.
+The 132 rules above hold whatever the language. They set the goal without saying how to reach it in Python or in Java: "avoid N+1 queries" doesn't choose between `select_related`, `JOIN FETCH`, `Include` and `with()`.
 
 [`skills/green-claude/rules/langages/`](skills/green-claude/rules/langages/) goes one level down, with one file per language, applied **only to files of that language**:
 

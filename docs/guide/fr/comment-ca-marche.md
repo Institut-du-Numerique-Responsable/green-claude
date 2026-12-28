@@ -15,7 +15,7 @@ Les deux se complètent. Claude comprend votre demande et peut adapter une règl
 
 ## Les règles
 
-Green Claude contient 131 règles générales. Elles valent pour n'importe quel projet : paginer une liste, compresser les images, se demander si une fonction a vraiment besoin d'IA. S'y ajoutent 137 règles propres à un langage ou à un framework, par exemple pour éviter les requêtes N+1 de Django. Claude ne charge que celles du langage sur lequel il travaille.
+Green Claude contient 132 règles générales. Elles valent pour n'importe quel projet : paginer une liste, compresser les images, se demander si une fonction a vraiment besoin d'IA. S'y ajoutent 137 règles propres à un langage ou à un framework, par exemple pour éviter les requêtes N+1 de Django. Claude ne charge que celles du langage sur lequel il travaille.
 
 Les règles générales suivent les neuf thématiques du [RGESN 2024](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/), le référentiel public français, avec une famille en plus sur l'hébergement de l'IA. Chacune cite le critère du RGESN et la famille du [GR491](https://gr491.isit-europe.org/) dont elle s'inspire, pour que vous puissiez remonter à la source.
 

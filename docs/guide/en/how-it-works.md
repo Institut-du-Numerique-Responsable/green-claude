@@ -15,7 +15,7 @@ You need both. Claude understands what you are asking for and can adapt a rule t
 
 ## The rules
 
-There are 131 general rules, which apply to any project: paginate a list, compress images, ask whether a feature really needs AI. Another 137 belong to a particular language or framework, such as the one that helps you avoid N+1 queries in Django. Claude loads only those for the language it is working on.
+There are 132 general rules, which apply to any project: paginate a list, compress images, ask whether a feature really needs AI. Another 137 belong to a particular language or framework, such as the one that helps you avoid N+1 queries in Django. Claude loads only those for the language it is working on.
 
 The general rules follow the nine themes of [RGESN 2024](https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/), the French public framework for eco-designed digital services, plus one more on AI hosting. Each rule cites the RGESN criterion and the [GR491](https://gr491.isit-europe.org/) family it comes from, so you can go back to the source.
 

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "name": "Ecodesign of digital services — RGESN 2024 / GR491 / GSF",
-    "description": "131 ecodesign rules covering the 9 families of the RGESN 2024, plus a Hosting for AI category (Référentiel Général d'Écoconception de Services Numériques, 78 criteria). Every rule carries an RGESN reference (rgesn_ref field) and a GR491 family (gr491_famille field); that reference names at least one exact criterion, see coverage_note.",
+    "description": "132 ecodesign rules covering the 9 families of the RGESN 2024, plus a Hosting for AI category (Référentiel Général d'Écoconception de Services Numériques, 78 criteria). Every rule carries an RGESN reference (rgesn_ref field) and a GR491 family (gr491_famille field); that reference names at least one exact criterion, see coverage_note.",
     "version": "3.0.0",
     "sources": [
       "https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/",
@@ -9,8 +9,8 @@
       "https://greensoftware.foundation/",
       "https://github.com/Institut-du-Numerique-Responsable/green-codex"
     ],
-    "coverage_note": "The RGESN 2024 has 78 criteria across 9 families; the GR491 has 61 recommendations and 516 criteria across 8 families. This file selects 131 actionable rules without reproducing the full referential: every RGESN family is represented, and rgesn_ref points at the official criterion for further reading. Every rgesn_ref names at least one exact criterion; an added 'N.x' says the rule also belongs to family N without matching one of its criteria.",
-    "count": 131,
+    "coverage_note": "The RGESN 2024 has 78 criteria across 9 families; the GR491 has 61 recommendations and 516 criteria across 8 families. This file selects 132 actionable rules without reproducing the full referential: every RGESN family is represented, and rgesn_ref points at the official criterion for further reading. Every rgesn_ref names at least one exact criterion; an added 'N.x' says the rule also belongs to family N without matching one of its criteria.",
+    "count": 132,
     "type": "code_audit",
     "type_note": "Rules with 'patterns' are found in code by the audit (grep). Rules with 'detector' use a dedicated multi-line detector (scripts/detect-*.awk) where line-by-line grep is not enough. Rules with neither are design or process rules: they serve as a checklist through --list-rules.",
     "three_u_note": "The three_u field marks which of the three conditions of a sober digital service a rule serves, as framed by the Institut du Numerique Responsable: useful (it answers a real need, and that need calls for something digital), usable (by everyone, on modest hardware and constrained networks), used (someone actually uses it, and what nobody uses gets retired). The three hold together: a useful service nobody can use goes unused, and a used service that is not useful consumes for nothing. It is the design-review lens to apply before any code exists; rgesn_ref stays the pointer to the official criterion.",
@@ -1053,6 +1053,39 @@
             "usage",
             "control"
           ]
+        },
+        {
+          "id": "ECO-UX-17",
+          "title": "Every form field has a label",
+          "description": "RGAA 11.1. A screen reader announces an unlabelled list as \"combo box\" and nothing else. Whoever cannot tell what the field asks gives up, calls, or sends a form that comes back. A <label> with no for attribute next to the field looks right on screen and names nothing.",
+          "impact": "Medium",
+          "patterns": [],
+          "detector": "unlabelled_fields",
+          "extensions": [
+            "html",
+            "htm",
+            "php",
+            "vue",
+            "svelte"
+          ],
+          "recommendation": "Point <label for> at the field's id, or wrap the field in its label. Use aria-label only when no visible text can serve. A placeholder is not a label.",
+          "example": {
+            "bad": "<label>Language</label> <select id=\"lang\">",
+            "good": "<label for=\"lang\">Language</label> <select id=\"lang\">"
+          },
+          "note": "The detector reads one file: a label printed by another template, or added by JavaScript, looks missing here. Fields with a computed id are skipped. Hidden fields count, since a script may reveal them.",
+          "rgesn_ref": "4.3",
+          "gr491_famille": "UX/UI",
+          "source_note": "RGAA 4.1.2, criterion 11.1; WCAG 2.1, 1.3.1 and 4.1.2.",
+          "three_u": [
+            "usable"
+          ],
+          "tags": [
+            "accessibility",
+            "rgaa",
+            "forms",
+            "html"
+          ]
         }
       ]
     },
@@ -1147,9 +1180,12 @@
           "description": "An inline SVG of a few hundred bytes replaces a PNG of several kilobytes, and stays sharp at every size.",
           "impact": "Low",
           "patterns": [
-            "icon.*\\.png"
+            "icon.*\\.png",
+            "wp_enqueue_style\\([[:space:]]*[\"']dashicons[\"'][[:space:]]*\\)",
+            "(href|src|import|url).*(font-?awesome|material-icons|bootstrap-icons)[^[:space:]]*\\.css"
           ],
-          "recommendation": "Use inline SVG or an SVG sprite; avoid a full icon font for three pictograms.",
+          "recommendation": "Use inline SVG or an SVG sprite; avoid a full icon font for three pictograms. If class names must stay, subset the font to the icons in use.",
+          "note": "An icon font hit says the whole font is loaded, not how many icons the page uses. Count them before proposing a subset.",
           "rgesn_ref": "5.1",
           "gr491_famille": "Contenus",
           "tags": [
@@ -2137,7 +2173,17 @@
           "description": "GZIP and Brotli commonly divide the weight of text responses (HTML, CSS, JS, JSON) by three to five.",
           "impact": "Medium",
           "patterns": [],
-          "recommendation": "Enable Brotli, or GZIP failing that, on the web server or the reverse proxy.",
+          "detector": "compression_types",
+          "extensions": [
+            "htaccess",
+            "conf"
+          ],
+          "recommendation": "Enable Brotli, or GZIP failing that, on the web server or the reverse proxy, for HTML, CSS, JavaScript, JSON and SVG. Then measure the deployed page with eco-live.sh: a directive in a file proves nothing about the response.",
+          "example": {
+            "bad": "AddOutputFilterByType DEFLATE image/svg+xml application/json",
+            "good": "AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/json"
+          },
+          "note": "The detector reads one file: a type compressed by another file or by the host's defaults looks missing here. A file with no compression directive at all stays silent. Only eco-live.sh, on the deployed page, settles it.",
           "rgesn_ref": "6.3",
           "gr491_famille": "Hébergement",
           "tags": [
