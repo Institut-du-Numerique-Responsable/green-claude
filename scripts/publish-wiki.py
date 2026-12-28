@@ -35,6 +35,9 @@ def load():
 def build():
     pages = load()
     names = {(p["lang"], p["path"].name): p["wiki"] for p in pages}
+    # `nav` becomes a file name: refuse path separators and the reserved `_` prefix.
+    if bad := [name for name in names.values() if not re.fullmatch(r"[^\W_][\w'’-]*", name)]:
+        raise ValueError(f"Invalid wiki names: {bad}")
     if len({name.lower() for name in names.values()}) != len(pages):
         raise ValueError("Two guide pages share the same wiki name")
     files = {}
