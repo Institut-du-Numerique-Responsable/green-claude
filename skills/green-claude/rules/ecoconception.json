@@ -2178,7 +2178,7 @@
             "htaccess",
             "conf"
           ],
-          "recommendation": "Enable Brotli, or GZIP failing that, on the web server or the reverse proxy, for HTML, CSS, JavaScript, JSON and SVG. Then measure the deployed page with eco-live.sh: a directive in a file proves nothing about the response.",
+          "recommendation": "Enable Brotli, or GZIP failing that, on the web server or the reverse proxy, for HTML, CSS, JavaScript, JSON and SVG. Then check content-encoding on the deployed page: a directive in a file proves nothing about the response.",
           "example": {
             "bad": "AddOutputFilterByType DEFLATE image/svg+xml application/json",
             "good": "AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/json"

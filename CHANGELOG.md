@@ -6,6 +6,10 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Corrigé
+
+- Édition annuaire : `ECO-HEB-02` ne renvoie plus vers `eco-live.sh`, que cette édition ne contient pas.
+
 ## [1.11.0] - 2026-12-28
 
 ### Ajouté
