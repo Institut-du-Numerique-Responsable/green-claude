@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Récupérer Green Claude
-        run: git clone --depth 1 --branch v1.10.0 https://github.com/Institut-du-Numerique-Responsable/green-claude.git "$RUNNER_TEMP/green-claude"
+        run: git clone --depth 1 --branch v1.11.0 https://github.com/Institut-du-Numerique-Responsable/green-claude.git "$RUNNER_TEMP/green-claude"
       - name: Calculer le score
         run: |
           set -o pipefail
@@ -40,7 +40,7 @@ jobs:
           } | tee -a "$GITHUB_STEP_SUMMARY"
 ```
 
-La version de Green Claude est fixée par `--branch v1.10.0`, et c'est volontaire. Sans cela, l'arrivée de nouvelles règles ferait bouger votre score alors que votre code n'a pas changé. Quand vous passerez à une version plus récente, attendez-vous à un petit décalage.
+La version de Green Claude est fixée par `--branch v1.11.0`, et c'est volontaire. Sans cela, l'arrivée de nouvelles règles ferait bouger votre score alors que votre code n'a pas changé. Quand vous passerez à une version plus récente, attendez-vous à un petit décalage.
 
 Si votre dépôt contient `.green-claude/decisions.md` ou `.green-claude/ignore`, committez-les : la CI en tiendra compte, comme sur votre machine.
 

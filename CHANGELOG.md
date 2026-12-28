@@ -6,6 +6,8 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-28
+
 ### Ajouté
 
 - `eco-live.sh <url>` mesure une page en ligne : réponses servies sans compression, cache absent ou trop court, police d'icônes complète. L'audit statique ne lit que le code et ne voyait pas la réponse du serveur.
@@ -290,7 +292,8 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 - Règles d'écoconception alignées sur le RGESN 2024 et le GR491.
 - Site GitHub Pages et documentation initiale.
 
-[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.10.0...HEAD
+[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.11.0...HEAD
+[1.11.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.7.0...v1.8.0
