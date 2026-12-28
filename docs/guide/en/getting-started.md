@@ -9,6 +9,8 @@ title: "Install Green Claude in Claude Code"
 description: "Install the Green Claude eco-design plugin, make a first request to Claude Code and audit a file."
 ---
 
+You install Green Claude in Claude Code with two `/plugin` commands. Claude then applies the eco-design rules while it writes, and you can ask it to audit a file.
+
 ## 1. Install
 
 You need [Claude Code](https://claude.com/claude-code), and `jq` for the audit (`brew install jq` or `sudo apt install jq`).

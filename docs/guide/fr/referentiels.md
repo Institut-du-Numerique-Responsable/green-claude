@@ -9,6 +9,8 @@ title: "RGESN, GR491, RGAA, RIA31, Opquast : les référentiels de Green Claude"
 description: "Ce que Green Claude vérifie dans le code, ce que Claude applique à la lecture et ce qui demande un humain, référentiel par référentiel."
 ---
 
+Green Claude s'appuie sur le RGESN 2024 et le GR491 pour ses règles d'audit. Claude ouvre aussi le RGAA, le RIA31, Opquast et les chartes de l'INR quand la tâche le demande.
+
 ## Ce que l'audit vérifie
 
 Les règles générales et les règles par langage renvoient à deux référentiels :

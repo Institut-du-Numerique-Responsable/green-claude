@@ -5,31 +5,33 @@ ref: faq
 order: 10
 section: users
 nav: "FAQ"
-title: "Green Claude FAQ"
+title: "Green Claude FAQ: rules, audit, privacy, RGESN"
 description: "False positives, tokens, privacy, licence, RGESN compliance: answers to common questions about Green Claude."
 ---
 
-## Claude does not apply the rules
+This page answers common questions about Green Claude: rules not applied, an audit that fails, false positives, privacy, tokens and RGESN compliance.
+
+## Why does Claude not apply the rules?
 
 Claude chooses whether to load the skill. Tell it "apply Green Claude", or [add a line to your `CLAUDE.md`](recipes.md#load-the-rules-more-often). The [audit hook](getting-started.md#4-audit-each-write-optional) checks the code without waiting for that choice.
 
-## The audit does not start
+## Why does the audit not start?
 
 Check that `jq` answers: `jq --version`. If not, install it with `brew install jq` or `sudo apt install jq`.
 
-## The audit prints `File not found or unreadable`
+## What if the audit prints `File not found or unreadable`?
 
 You gave a folder or a wrong path. `eco-audit.sh` expects files. For a whole repository, use `eco-score.sh`.
 
-## The audit reports correct code
+## What if the audit reports correct code?
 
 The audit searches for patterns and can be wrong. [Record your decision](recipes.md#accept-a-defect) to hide this finding, then [report the false positive](https://github.com/Institut-du-Numerique-Responsable/green-claude/issues/new/choose).
 
-## The skill appears twice
+## Why does the skill appear twice?
 
 You installed the plugin and a copy in `~/.claude/skills/green-claude`. Keep the plugin and delete the copy.
 
-## My hook ignores new features
+## Why does my hook ignore new features?
 
 `install.sh` copies the hooks to `~/.claude/hooks/`. After you update the repository, run `./install.sh` again.
 
@@ -53,7 +55,7 @@ Yes. The Apache-2.0 (code) and CC BY 4.0 (rules and documentation) licences allo
 
 INR develops [regles-ecoconception-ia](https://github.com/Institut-du-Numerique-Responsable/regles-ecoconception-ia), a portable version of the rules.
 
-## My question is not here
+## Where can I ask another question?
 
 - Usage question: [open a discussion](https://github.com/Institut-du-Numerique-Responsable/green-claude/discussions)
 - Bug or new rule: [open an issue](https://github.com/Institut-du-Numerique-Responsable/green-claude/issues/new/choose)

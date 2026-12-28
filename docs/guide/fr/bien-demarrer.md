@@ -9,6 +9,8 @@ title: "Installer Green Claude dans Claude Code"
 description: "Installez le plugin d'écoconception Green Claude, faites une première demande à Claude Code et auditez un fichier."
 ---
 
+Green Claude s'installe dans Claude Code avec deux commandes `/plugin`. Claude applique ensuite les règles d'écoconception pendant qu'il écrit, et vous pouvez lui demander l'audit d'un fichier.
+
 ## 1. Installer
 
 Il vous faut [Claude Code](https://claude.com/claude-code), et `jq` pour l'audit (`brew install jq` ou `sudo apt install jq`).

@@ -9,6 +9,8 @@ title: "RGESN, GR491, RGAA, RIA31, Opquast: the frameworks behind Green Claude"
 description: "What Green Claude checks in code, what Claude applies by reading and what needs a human, framework by framework."
 ---
 
+Green Claude bases its audit rules on RGESN 2024 and GR491. Claude also opens RGAA, RIA31, Opquast and the INR charters when the task calls for them.
+
 ## What the audit checks
 
 The general rules and the language rules point to two frameworks:

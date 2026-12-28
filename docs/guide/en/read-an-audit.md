@@ -9,6 +9,8 @@ title: "Read a code eco-design audit"
 description: "Understand each field of a Green Claude finding, choose what to fix first and know the limits of the audit."
 ---
 
+A Green Claude audit lists likely eco-design defects, each with its impact, file, line and a sample fix. You still need to check each result in its context.
+
 ## A finding, line by line
 
 ```

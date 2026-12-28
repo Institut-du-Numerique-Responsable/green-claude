@@ -9,6 +9,8 @@ title: "Comment Green Claude réduit l'impact du code écrit par l'IA"
 description: "Skill, règles d'écoconception, audit local et hooks : ce que contient Green Claude et ce qu'il ne fait pas."
 ---
 
+Green Claude agit à deux moments : il donne à Claude des règles d'écoconception avant l'écriture du code, puis un script cherche sur votre machine les défauts connus.
+
 ## Deux moments
 
 | Moment | Qui agit | Ce qui se passe |

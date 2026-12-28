@@ -9,6 +9,8 @@ title: "Architecture de Green Claude : skill, moteur d'audit et hooks"
 description: "Organisation du dépôt, étapes du moteur d'audit eco-audit.sh, hooks et fichiers générés : le fonctionnement interne pour les contributeurs."
 ---
 
+Green Claude réunit trois éléments : un skill que Claude lit, un moteur d'audit en Bash et des hooks facultatifs. Cette page décrit leurs dossiers, le parcours d'un audit et les choix de conception.
+
 ## Le dépôt
 
 | Dossier | Contenu |

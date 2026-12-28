@@ -9,27 +9,29 @@ title: "Questions fréquentes sur Green Claude"
 description: "Faux positifs, tokens, confidentialité, licence, conformité RGESN : les réponses aux questions courantes sur Green Claude."
 ---
 
-## Claude n'applique pas les règles
+Cette page répond aux questions courantes sur Green Claude : règles non appliquées, audit en panne, faux positifs, confidentialité, tokens et conformité au RGESN.
+
+## Pourquoi Claude n'applique-t-il pas les règles ?
 
 Claude choisit de charger ou non le skill. Demandez-lui « applique Green Claude », ou [ajoutez une ligne à votre `CLAUDE.md`](recettes.md#charger-les-règles-plus-souvent). Le [hook d'audit](bien-demarrer.md#4-auditer-chaque-écriture-facultatif) vérifie le code sans attendre ce choix.
 
-## L'audit ne démarre pas
+## Pourquoi l'audit ne démarre-t-il pas ?
 
 Vérifiez que `jq` répond : `jq --version`. Sinon, installez-le avec `brew install jq` ou `sudo apt install jq`.
 
-## L'audit affiche `File not found or unreadable`
+## Que faire si l'audit affiche `File not found or unreadable` ?
 
 Vous avez donné un dossier ou un chemin faux. `eco-audit.sh` attend des fichiers. Pour un dépôt entier, utilisez `eco-score.sh`.
 
-## L'audit signale du code correct
+## Que faire si l'audit signale du code correct ?
 
 L'audit cherche des motifs et peut se tromper. [Notez votre décision](recettes.md#accepter-un-défaut) pour ne plus voir ce résultat, puis [signalez le faux positif](https://github.com/Institut-du-Numerique-Responsable/green-claude/issues/new/choose).
 
-## Le skill apparaît deux fois
+## Pourquoi le skill apparaît-il deux fois ?
 
 Vous avez installé le plugin et une copie dans `~/.claude/skills/green-claude`. Gardez le plugin et supprimez la copie.
 
-## Mon hook ignore les nouveautés
+## Pourquoi mon hook ignore-t-il les nouveautés ?
 
 `install.sh` copie les hooks dans `~/.claude/hooks/`. Après une mise à jour du dépôt, relancez `./install.sh`.
 
@@ -53,7 +55,7 @@ Oui. Les licences Apache-2.0 (code) et CC BY 4.0 (règles et documentation) auto
 
 L'INR développe [regles-ecoconception-ia](https://github.com/Institut-du-Numerique-Responsable/regles-ecoconception-ia), une version portable des règles.
 
-## Ma question n'est pas ici
+## Où poser une autre question ?
 
 - Question d'utilisation : [ouvrir une discussion](https://github.com/Institut-du-Numerique-Responsable/green-claude/discussions)
 - Bug ou nouvelle règle : [ouvrir une issue](https://github.com/Institut-du-Numerique-Responsable/green-claude/issues/new/choose)

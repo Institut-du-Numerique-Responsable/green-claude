@@ -9,6 +9,8 @@ title: "Écrire une règle d'écoconception pour Green Claude"
 description: "Du choix de la source aux tests : ajoutez une règle d'audit à Green Claude, avec un exemple commenté et les commandes à lancer."
 ---
 
+Une règle Green Claude est une entrée JSON : un identifiant, un motif à chercher, une recommandation, un exemple et une source publique. Cette page la construit, du choix du fichier au test.
+
 ## 1. Choisir le fichier
 
 | Votre règle vaut pour | Fichier |

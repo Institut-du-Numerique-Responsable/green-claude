@@ -9,6 +9,8 @@ title: "How Green Claude reduces the impact of AI-written code"
 description: "Skill, eco-design rules, local audit and hooks: what Green Claude contains and what it does not do."
 ---
 
+Green Claude acts at two moments: it gives Claude eco-design rules before the code is written, then a script on your machine searches for known defects.
+
 ## Two moments
 
 | Moment | Who acts | What happens |

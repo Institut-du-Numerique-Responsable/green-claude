@@ -9,6 +9,8 @@ title: "Green Claude architecture: skill, audit engine and hooks"
 description: "Repository layout, steps of the eco-audit.sh engine, hooks and generated files: the internals for contributors."
 ---
 
+Green Claude combines three parts: a skill that Claude reads, an audit engine in Bash and optional hooks. This page describes their folders, the path of an audit and the design choices.
+
 ## The repository
 
 | Folder | Content |

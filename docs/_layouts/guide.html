@@ -9,6 +9,15 @@
   {%- for p in guide %}{% if p.ref == page.ref %}
   <link rel="alternate" hreflang="{{ p.lang }}" href="{{ p.url | absolute_url }}">
   {%- endif %}{% endfor %}
+  {%- assign home = pages | where: "ref", "home" | first %}
+  <link rel="alternate" hreflang="x-default" href="{% for p in guide %}{% if p.ref == page.ref and p.lang == "fr" %}{{ p.url | absolute_url }}{% endif %}{% endfor %}">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Green Claude", "item": {{ '/' | absolute_url | jsonify }}},
+    {"@type": "ListItem", "position": 2, "name": "Guide", "item": {{ home.url | absolute_url | jsonify }}}{% if page.ref != "home" %},
+    {"@type": "ListItem", "position": 3, "name": {{ page.nav | jsonify }}, "item": {{ page.url | absolute_url | jsonify }}}{% endif %}
+  ]}
+  </script>
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <style>
     :root { color-scheme: light dark; }

@@ -9,6 +9,8 @@ title: "Lire un audit d'écoconception de code"
 description: "Comprenez chaque champ d'un résultat Green Claude, choisissez quoi corriger et connaissez les limites de l'audit."
 ---
 
+Un audit Green Claude liste des défauts d'écoconception probables, avec leur impact, leur fichier, leur ligne et une correction type. Chaque résultat reste à vérifier dans son contexte.
+
 ## Un résultat, ligne par ligne
 
 L'audit écrit ses résultats en anglais :

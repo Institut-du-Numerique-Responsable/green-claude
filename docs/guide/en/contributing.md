@@ -9,6 +9,8 @@ title: "Contribute to Green Claude"
 description: "Report a false positive, propose an eco-design rule, fix a guide page or translate: where to start and how to open a PR."
 ---
 
+You can help Green Claude by reporting a false positive, proposing a rule with its source or fixing this guide. This page goes from choosing a contribution to the pull request.
+
 ## Choose a contribution
 
 | You have | Do this |

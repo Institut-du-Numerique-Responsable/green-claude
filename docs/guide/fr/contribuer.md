@@ -9,6 +9,8 @@ title: "Contribuer à Green Claude"
 description: "Signaler un faux positif, proposer une règle d'écoconception, corriger une page du guide ou traduire : par où commencer et comment ouvrir une PR."
 ---
 
+Vous pouvez aider Green Claude en signalant un faux positif, en proposant une règle sourcée ou en corrigeant ce guide. Cette page va du choix d'une contribution à la pull request.
+
 ## Choisir une contribution
 
 | Vous avez | Faites |

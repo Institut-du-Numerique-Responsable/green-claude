@@ -9,6 +9,8 @@ title: "Write an eco-design rule for Green Claude"
 description: "From the source to the tests: add an audit rule to Green Claude, with a commented example and the commands to run."
 ---
 
+A Green Claude rule is a JSON entry: an identifier, a pattern to search for, a recommendation, an example and a public source. This page builds one, from choosing the file to the test.
+
 ## 1. Choose the file
 
 | Your rule applies to | File |
