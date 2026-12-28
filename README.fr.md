@@ -23,7 +23,7 @@ Le skill guide le modèle lorsqu’il est chargé ; son application n’est pas 
 
 Les règles s’appuient sur le RGESN 2024, le GR491, la Green Software Foundation et les W3C Web Sustainability Guidelines. Une version portable vers d’autres assistants est développée dans [regles-ecoconception-ia](https://github.com/Institut-du-Numerique-Responsable/regles-ecoconception-ia).
 
-[Installation](#installation) · [Utilisation](#utilisation) · [Langages et frameworks](docs/languages/README.md) · [Limites et hooks](#limites-et-hooks) · [Contribuer](CONTRIBUTING.md) · [Licence](#licence)
+[Guide](https://institut-du-numerique-responsable.github.io/green-claude/guide/fr/) · [Installation](#installation) · [Utilisation](#utilisation) · [Langages et frameworks](docs/languages/README.md) · [Limites et hooks](#limites-et-hooks) · [Contribuer](CONTRIBUTING.md) · [Licence](#licence)
 
 ## Installation
 

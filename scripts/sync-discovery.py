@@ -67,6 +67,8 @@ def outputs():
     for name in ("water-electricity-detection", "security-audit"):
         if (ROOT / f"docs/{name}.md").is_file():
             pages.append(name + ".html")
+    for path in sorted((ROOT / "docs/guide").glob("*/*.md")):
+        pages.append(f"guide/{path.parent.name}/" + ("" if path.stem == "index" else path.stem + ".html"))
     pages.append("languages/")
     for path in languages:
         if not (ROOT / "docs/languages" / (path.stem + ".md")).is_file():

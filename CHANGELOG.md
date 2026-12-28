@@ -6,6 +6,10 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Ajouté
+
+- Guide en français et en anglais dans `docs/guide/` : 13 pages par langue pour les utilisateurs et les contributeurs, publiées sur le site et ajoutées au sitemap. `scripts/publish-wiki.py` les recopie dans le wiki GitHub.
+
 ### Modifié
 
 - Page web et SKILL.md : phrases ajoutées en 1.10.0 réécrites à la voix active, sans énumération à trois termes.

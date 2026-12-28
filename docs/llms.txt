@@ -8,6 +8,10 @@ Les résultats du script sont des candidats à vérifier en contexte, pas une ce
 
 ## Installation et utilisation
 
+- [Guide en français](https://institut-du-numerique-responsable.github.io/green-claude/guide/fr/): prise en main, lecture d'un audit, évaluation RGESN, contribution.
+- [Guide in English](https://institut-du-numerique-responsable.github.io/green-claude/guide/en/): getting started, reading an audit, RGESN evaluation, contributing.
+- [Questions fréquentes](https://institut-du-numerique-responsable.github.io/green-claude/guide/fr/questions-frequentes.html): faux positifs, confidentialité, tokens, conformité au RGESN.
+- [FAQ in English](https://institut-du-numerique-responsable.github.io/green-claude/guide/en/faq.html): false positives, privacy, tokens, RGESN compliance.
 - [README français](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.fr.md): installation, audit, hooks et limites.
 - [English README](https://github.com/Institut-du-Numerique-Responsable/green-claude/blob/main/README.md): installation and usage.
 - [Instructions du skill](https://raw.githubusercontent.com/Institut-du-Numerique-Responsable/green-claude/main/skills/green-claude/SKILL.md): modes, sélection des règles et interprétation des alertes.

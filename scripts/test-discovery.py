@@ -17,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("discovery", ROOT / "scripts/sync-discovery.py")
 discovery = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(discovery)
+spec = importlib.util.spec_from_file_location("wiki", ROOT / "scripts/publish-wiki.py")
+wiki = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(wiki)
 
 
 class DiscoveryTests(unittest.TestCase):
@@ -32,11 +35,27 @@ class DiscoveryTests(unittest.TestCase):
             self.assertFalse(path.startswith("docs/"))
             self.assertNotIn("superpowers", path)
             source = "index.html" if path == "" else (
-                path + "README.md" if path.endswith("/") else path.replace(".html", ".md")
+                path + ("index.md" if path.startswith("guide/") else "README.md") if path.endswith("/") else path.replace(".html", ".md")
             )
             self.assertTrue((ROOT / "docs" / source).is_file(), source)
         for rule in (ROOT / "skills/green-claude/rules/langages").glob("*.json"):
             self.assertIn(discovery.SITE + f"languages/{rule.stem}.html", urls)
+
+    def test_guide_is_translated_linked_and_in_sync_with_the_rules(self):
+        pages = wiki.load()
+        refs = {lang: sorted(p["ref"] for p in pages if p["lang"] == lang) for lang in wiki.LANGS}
+        self.assertEqual(refs["fr"], refs["en"], "a guide page has no translation")
+        files = wiki.build()  # raises on a link to a missing guide page
+        self.assertEqual(len(files), len(pages) + 2)
+        for page in pages:
+            self.assertEqual(page["path"].parent.name, page["lang"])
+        rules = ROOT / "skills/green-claude/rules"
+        counts = [discovery.rule_count(discovery.read_json(rules / f"{name}.json"))
+                  for name in ("ecoconception", "usage", "tokens")]
+        counts.append(sum(discovery.rule_count(discovery.read_json(p)) for p in (rules / "langages").glob("*.json")))
+        for page in (p for p in pages if p["ref"] == "how"):
+            for count in counts:
+                self.assertIn(f"| {count} |", page["body"], page["path"].name)
 
     def test_metadata_is_consistent_and_has_no_unsourced_rating(self):
         generated = discovery.outputs()
