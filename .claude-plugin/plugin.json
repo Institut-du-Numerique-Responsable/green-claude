@@ -1,6 +1,6 @@
 {
   "name": "ecodesign",
-  "description": "Green IT et éco-conception par l'Institut du Numérique Responsable (INR) : 311 règles RGESN 2024 / GR491 appliquées pendant que Claude écrit ou revoit du code. Anciennement Green Claude. Édition annuaire, règles en texte ; édition complète avec audit et hooks : https://github.com/Institut-du-Numerique-Responsable/green-claude",
+  "description": "Green IT et éco-conception par l'Institut du Numérique Responsable (INR) : 312 règles RGESN 2024 / GR491 appliquées pendant que Claude écrit ou revoit du code. Anciennement Green Claude. Édition annuaire, règles en texte ; édition complète avec audit et hooks : https://github.com/Institut-du-Numerique-Responsable/green-claude",
   "keywords": [
     "eco-design",
     "sustainable AI",
@@ -20,7 +20,7 @@
     "responsible digital",
     "numérique responsable"
   ],
-  "version": "1.10.0",
+  "version": "1.12.0",
   "author": {
     "name": "Institut du Numérique Responsable"
   },

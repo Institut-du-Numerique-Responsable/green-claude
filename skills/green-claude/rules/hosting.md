@@ -1,6 +1,6 @@
 ## 8. Hosting
 [High] ECO-HEB-01 Choose sober hosting — Favour hosts that are transparent about their PUE and energy mix (ISO 50001/14001 certification, the Green Web Foundation directory), with data centres close to your audience. Ask the host for its figures and keep them: an environmental policy, how it manages servers through their life (repair, reuse, recycling), its PUE, its WUE, and whether it reuses the heat its servers produce. [RGESN 8.1, 8.2, 8.3, 8.4, 8.7]
-[Medium] ECO-HEB-02 Enable HTTP compression — Enable Brotli, or GZIP failing that, on the web server or the reverse proxy. [RGESN 6.3]
+[Medium] ECO-HEB-02 Enable HTTP compression — Enable Brotli, or GZIP failing that, on the web server or the reverse proxy, for HTML, CSS, JavaScript, JSON and SVG. Then check content-encoding on the deployed page: a directive in a file proves nothing about the response. [RGESN 6.3]
 [Medium] ECO-HEB-03 Configure HTTP caching — Set Cache-Control with long durations for versioned assets, plus ETag/Last-Modified for the rest. [RGESN 6.2]
 [Medium] ECO-HEB-04 Use HTTPS rather than HTTP — Use https:// everywhere, including for third-party resources and outbound links. [RGESN 3.3]
 [Medium] ECO-HEB-05 No obsolete TLS/SSL protocol — Configure a minimum of TLS 1.2, ideally 1.3, on the server or in outbound connection options. [RGESN 3.3]
