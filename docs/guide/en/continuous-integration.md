@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch Green Claude
-        run: git clone --depth 1 --branch v1.11.0 https://github.com/Institut-du-Numerique-Responsable/green-claude.git "$RUNNER_TEMP/green-claude"
+        run: git clone --depth 1 --branch v1.12.0 https://github.com/Institut-du-Numerique-Responsable/green-claude.git "$RUNNER_TEMP/green-claude"
       - name: Compute the score
         run: |
           set -o pipefail
@@ -40,7 +40,7 @@ jobs:
           } | tee -a "$GITHUB_STEP_SUMMARY"
 ```
 
-`--branch v1.11.0` pins the version of Green Claude on purpose. Otherwise, new rules would move your score even though your code hadn't changed. Expect a small shift when you upgrade.
+`--branch v1.12.0` pins the version of Green Claude on purpose. Otherwise, new rules would move your score even though your code hadn't changed. Expect a small shift when you upgrade.
 
 If your repository has a `.green-claude/decisions.md` or `.green-claude/ignore` file, commit it. CI will take it into account, just as your own machine does.
 

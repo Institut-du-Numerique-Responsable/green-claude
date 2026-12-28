@@ -6,6 +6,8 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-28
+
 ### Ajouté
 
 - `ECO-UX-04` signale une `<iframe>` chargée depuis un autre site. La règle ne cherchait que Google Tag Manager et le pixel Facebook : un comparateur tiers de 677 Ko passait sans alerte. Sa note rappelle que `loading="lazy"` retarde le cadre sans le rendre facultatif.
@@ -301,7 +303,8 @@ nouvelles versions suivent [Semantic Versioning](https://semver.org/lang/fr/).
 - Règles d'écoconception alignées sur le RGESN 2024 et le GR491.
 - Site GitHub Pages et documentation initiale.
 
-[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.11.0...HEAD
+[Unreleased]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.12.0...HEAD
+[1.12.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/Institut-du-Numerique-Responsable/green-claude/compare/v1.8.0...v1.9.0
