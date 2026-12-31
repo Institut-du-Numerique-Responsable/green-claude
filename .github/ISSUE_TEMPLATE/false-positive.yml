@@ -31,3 +31,11 @@ body:
       description: Green Claude, OS, Bash et jq.
     validations:
       required: true
+  - type: input
+    id: ia
+    attributes:
+      label: IA utilisée pour préparer cette issue
+      description: Outil et modèle avec sa version. Sans IA, écrivez « aucune ».
+      placeholder: Claude Code, Claude Opus 5.6
+    validations:
+      required: true
