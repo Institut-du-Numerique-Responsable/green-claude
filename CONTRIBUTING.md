@@ -7,6 +7,8 @@ En participant, vous acceptez le [code de conduite](CODE_OF_CONDUCT.md) et la
 [SUPPORT.md](SUPPORT.md) et les vulnérabilités doivent être signalées en privé
 selon [SECURITY.md](SECURITY.md).
 
+> **Double authentification (2FA) obligatoire.** L'INR la demande à tous les membres et collaborateurs de ses dépôts, et la recommande à toute personne qui contribue. Activez-la sur votre compte GitHub : [mode d'emploi](https://docs.github.com/fr/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
+
 ## Avant de commencer
 
 1. Forkez ce dépôt.
